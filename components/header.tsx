@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import type { Site } from "@/content/schema";
@@ -72,8 +73,10 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
           </button>
         </div>
       </div>
-      {menuOpen && <nav aria-label={locale === "en" ? "Page sections" : "Bagian halaman"} className="border-t border-line px-4 py-6 lg:hidden">
-        {labels.map((label, i) => <a key={hrefs[i]} href={hrefs[i]} onClick={() => setMenuOpen(false)} className="meta-label block min-h-11 py-3 text-muted">{label}</a>)}
+      {menuOpen && <nav aria-label={locale === "en" ? "Page sections" : "Bagian halaman"} className="mobile-menu border-t border-line px-4 py-8 lg:hidden">
+        <div className="mx-auto max-w-[1200px]">
+          {labels.map((label, i) => <a key={hrefs[i]} href={hrefs[i]} onClick={() => setMenuOpen(false)} style={{ "--menu-index": i } as CSSProperties} className="mobile-menu-link meta-label block min-h-12 py-4 text-2xl text-muted">{label}</a>)}
+        </div>
       </nav>}
     </header>
   );
