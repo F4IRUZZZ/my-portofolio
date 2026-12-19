@@ -3,15 +3,9 @@
 import { useState } from "react";
 import { ChevronDown, ExternalLink, ArrowUpRight } from "lucide-react";
 import type { Site } from "@/content/schema";
+import type { ProjectDoc } from "@/lib/content";
 
-const karya = [
-  ["Web", "2026", "Sistem Izin Sekolah", "Menggantikan formulir kertas dan rekap manual dengan alur persetujuan digital."],
-  ["Aplikasi", "2025", "Aplikasi Kasir Warung", "Pencatatan transaksi yang tetap jalan saat offline dan tersinkron ketika koneksi kembali."],
-  ["Web", "2025", "Situs Profil Komunitas", "Halaman informasi kegiatan dengan pendaftaran peserta lewat formulir."],
-  ["Web", "2024", "Dasbor Data Akademik", "Ringkasan kehadiran dan nilai dalam satu tampilan untuk wali kelas."],
-] as const;
-
-export function HomeSections({ site }: { site: Site }) {
+export function HomeSections({ site, proyek }: { site: Site; proyek: ProjectDoc[] }) {
   const [terbuka, setTerbuka] = useState<number | null>(null);
   return (
     <>
@@ -27,10 +21,30 @@ export function HomeSections({ site }: { site: Site }) {
       <section id="karya" className="mx-auto max-w-[1200px] border-t border-line px-4 py-20 md:px-6 md:py-28">
         <SectionHead nomor="03" judul="Karya" catatan="4 proyek unggulan" />
         <div className="grid gap-5 md:grid-cols-2">
-          {karya.map(([jenis, tahun, judul, ringkas]) => <a href="#kontak" key={judul} className="group overflow-hidden rounded-[2px] border border-line bg-surface transition-transform duration-[160ms] ease-out hover:-translate-y-0.5 hover:border-signal focus-visible:-translate-y-0.5">
-            <div className="flex aspect-[16/10] items-center justify-center bg-surface-2 text-muted transition-transform duration-[400ms] group-hover:scale-[1.03]"><span className="meta-label">▧ &nbsp; Gambar 16:10</span></div>
-            <div className="relative bg-surface p-6"><div className="meta-label flex justify-between text-muted"><span>{jenis}</span><span>{tahun}</span></div><h3 className="mt-5 font-serif text-3xl text-text">{judul}</h3><p className="mt-3 text-muted">{ringkas}</p><span className="mt-7 inline-flex items-center gap-2 font-sans text-sm font-semibold text-text">Lihat proyek <ArrowUpRight size={16} aria-hidden="true" /></span></div>
-          </a>)}
+          {proyek
+            .filter((p) => p.frontmatter.featured)
+            .map((p) => (
+              <a
+                href={`/karya/${p.frontmatter.slug}`}
+                key={p.frontmatter.slug}
+                className="group overflow-hidden rounded-[2px] border border-line bg-surface transition-transform duration-[160ms] ease-out hover:-translate-y-0.5 hover:border-signal focus-visible:-translate-y-0.5"
+              >
+                <div className="flex aspect-[16/10] items-center justify-center bg-surface-2 text-muted transition-transform duration-[400ms] group-hover:scale-[1.03]">
+                  <span className="meta-label">▧ &nbsp; Gambar 16:10</span>
+                </div>
+                <div className="relative bg-surface p-6">
+                  <div className="meta-label flex justify-between text-muted">
+                    <span>{p.frontmatter.type}</span>
+                    <span>{String(p.frontmatter.year)}</span>
+                  </div>
+                  <h3 className="mt-5 font-serif text-3xl text-text">{p.frontmatter.title}</h3>
+                  <p className="mt-3 text-muted">{p.frontmatter.summary.id}</p>
+                  <span className="mt-7 inline-flex items-center gap-2 font-sans text-sm font-semibold text-text">
+                    Lihat proyek <ArrowUpRight size={16} aria-hidden="true" />
+                  </span>
+                </div>
+              </a>
+            ))}
         </div>
       </section>
 

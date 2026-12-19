@@ -146,11 +146,14 @@ export const projectSchema = z
       .max(4),
     seoTitle: z.string().trim().min(1).max(60),
   })
-  .refine((v) => v.cover === `/img/projects/${v.slug}/cover.webp`, {
-    message: "cover harus /img/projects/<slug>/cover.webp",
+  .refine((v) => coverEkstensiDiizinkan.some((ext) => v.cover === `/img/projects/${v.slug}/cover${ext}`), {
+    message: "cover harus /img/projects/<slug>/cover.webp atau cover.svg",
     path: ["cover"],
   });
 
 export type Site = z.infer<typeof siteSchema>;
 export type ProjectFrontmatter = z.infer<typeof projectSchema>;
 export type Dwibahasa = { id: string; en: string };
+
+/** Ekstensi cover yang diizinkan (WebP disarankan; SVG fallback saat gambar belum siap). */
+export const coverEkstensiDiizinkan = [".webp", ".svg"] as const;

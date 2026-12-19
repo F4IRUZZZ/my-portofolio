@@ -114,12 +114,22 @@ Keluaran fase: ketujuh bagian P0 tampil penuh dari konten terstruktur, dua tema,
 
 Keluaran fase: `/karya/[slug]` untuk tiap proyek MDX dengan metadata & OG image.
 
-- [ ] Halaman detail: judul, galeri, isi MDX, metadata per proyek (mengikuti wireframe Artboard B).
-- [ ] Open Graph image per proyek / fallback site.
-- [ ] 404 untuk slug tak dikenal.
-- [ ] Konten proyek contoh minimal terstruktur (diganti konten asli di Fase 6).
+- [x] Halaman detail: judul, galeri, isi MDX, metadata per proyek (mengikuti wireframe Artboard B).
+- [x] Open Graph image per proyek / fallback site.
+- [x] 404 untuk slug tak dikenal.
+- [x] Konten proyek contoh minimal terstruktur (diganti konten asli di Fase 6).
 
 **Verifikasi:** semua slug contoh ter-render; build hijau; screenshot Artboard B desktop/mobile × dua tema.
+
+- [x] `npx tsc --noEmit` bersih; `npm run build` sukses → `/` static prerendered, `/karya/[slug]` dynamic SSR, `notFound()` menangani slug tak dikenal.
+- [x] Font verifikasi lolos → `npm run verify:fonts` ALL-OK (108,4 KiB).
+- [x] 4 file MDX baru (sistem-izin-sekolah, aplikasi-kasir-warung, situs-profil-komunitas, dasbor-data-akademik) dengan cover `.svg` di `public/img/projects/<slug>/cover.svg`; schema memperbolehkan `.svg` selain `.webp`.
+- [x] Komponen `app/karya/[slug]/page.tsx`: metarow (tahun, jenis, status), cover 16:9, Masalah/Pendekatan/Hasil + metrik, stack chips, tautan live & repo, peran, navigasi sebelumnya-berikutnya, tautan kembali. OG image dinamis per proyek via `generateMetadata`.
+- [x] Grid karya di beranda sekarang link ke `/karya/[slug]` dari `getProjects()` (featured), bukan hardcode.
+
+**🛑 GATE FASE 3** — berhenti untuk pemeriksaan pemilik.
+
+**🛑 GATE FASE 3** — berhenti untuk pemeriksaan pemilik.
 
 **🛑 GATE FASE 3** — berhenti untuk pemeriksaan pemilik.
 
