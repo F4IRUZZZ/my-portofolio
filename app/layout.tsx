@@ -58,6 +58,7 @@ export function generateMetadata(): Metadata {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   const kelasFont = `${serif.variable} ${serifItalic.variable} ${sans.variable} ${mono.variable}`;
+  const site = getSite();
 
   return (
     <html lang="id" data-theme="dark" suppressHydrationWarning className={kelasFont}>
@@ -71,7 +72,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Lewati ke konten utama
         </a>
-        <Header />
+        <Header site={site} />
         <main id="konten">{children}</main>
       </body>
     </html>

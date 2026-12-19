@@ -11,10 +11,10 @@ import { text } from "@/lib/i18n";
 export function Hero({ site, locale = "id" }: { site: Site; locale?: Locale }) {
   const t = text(locale);
   const baris: { label: string; nilai: ReactNode }[] = [
-    { label: locale === "en" ? "Location" : "Lokasi", nilai: site.location },
-    { label: locale === "en" ? "Institution" : "Institusi", nilai: site.institution },
-    { label: locale === "en" ? "Focus" : "Fokus", nilai: site.focus[locale] },
-    { label: locale === "en" ? "Learning" : "Sedang mempelajari", nilai: site.learning[locale] },
+    { label: t.location, nilai: site.location },
+    { label: t.institution, nilai: site.institution },
+    { label: t.focus, nilai: site.focus[locale] },
+    { label: t.learning, nilai: site.learning[locale] },
     {
       label: "Email",
       nilai: (
@@ -35,7 +35,7 @@ export function Hero({ site, locale = "id" }: { site: Site; locale?: Locale }) {
         <div className="lg:col-span-7">
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5">
             <span className="h-2 w-2 rounded-full bg-signal" aria-hidden="true" />
-            <span className="meta-label text-muted">{site.status.id}</span>
+            <span className="meta-label text-muted">{site.status[locale]}</span>
           </p>
 
           <h1 className="mt-8 font-serif text-[clamp(2.75rem,8vw,7rem)] leading-[0.95] font-normal text-text">
@@ -73,7 +73,7 @@ export function Hero({ site, locale = "id" }: { site: Site; locale?: Locale }) {
         </div>
 
         <aside className="self-start rounded-[2px] border border-line bg-surface p-6 lg:col-span-5 lg:mt-16">
-          <h2 className="sr-only">Profil singkat</h2>
+          <h2 className="sr-only">{t.profileSummary}</h2>
           <dl className="divide-y divide-line">
             {baris.map((b) => (
               <div key={b.label} className="grid gap-1 py-3.5 first:pt-1 last:pb-1 sm:grid-cols-[172px_1fr] sm:gap-4">

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Header } from "@/components/header";
 import { getSite } from "@/lib/content";
 
 export function generateMetadata(): Metadata {
@@ -12,10 +11,5 @@ export function generateMetadata(): Metadata {
 }
 
 export default function EnLayout({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <Header locale="en" />
-      <main id="konten">{children}</main>
-    </>
-  );
+  return children;
 }
