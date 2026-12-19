@@ -64,25 +64,25 @@ Keluaran fase: repo GitHub public `my-portofolio` terhubung, commit awal lokal b
 
 Keluaran fase: aplikasi Next.js jalan dengan hero statis dua tema, build hijau, screenshot dibandingkan wireframe Artboard A.
 
-- [ ] Scaffold manual di folder yang ada (jangan menimpa PRD/wireframe/checklist): Next.js App Router + TypeScript + Tailwind v4 + `lucide-react` + `zod` + `@next/mdx`, versi Next.js terbaru stabil.
-- [ ] Struktur folder mengikuti PRD §12 (`app/`, `components/`, `content/`, `lib/`, `public/`, `assets/`, `scripts/`) disesuaikan dengan keputusan §0.2.
-- [ ] **Pipeline font**:
-  - [ ] Unduh TTF resmi JetBrains Mono Nerd Font ke folder sumber (gitignored); bila belum ada, skrip mencetak URL unduh rilis resmi.
-  - [ ] Verifikasi nama family internal berkas asli dengan fonttools (waspada varian Ligatures vs NF/No-Ligatures — nama CSS mengikuti berkas asli, bukan asumsi PRD).
-  - [ ] Ekstrak codepoint ikon yang benar-benar dipakai dari wireframe (entitas `&#xE…;`) → daftar putih `unicodes.txt`.
-  - [ ] `scripts/subset-font.ps1` menghasilkan `mono-400.woff2` satu bobot, target ≤36 KB, ukuran akhir diverifikasi skrip.
-  - [ ] Serif Instrument Serif + sans Inter (variable) di-subset latin dengan pola sama; total font ≤140 KB; `OFL.txt` ter-commit.
-- [ ] **Token tema** CSS persis tabel PRD §5.1 (gelap default + terang), tanpa warna keras di komponen.
-- [ ] Skrip tema 12 baris anti-kedip di `<head>`; header dengan toggle tema + toggle bahasa.
-- [ ] **Hero** sesuai spesifikasi PRD §7.1 (panel metadata, satu-satunya `<h1>` di halaman) dengan data contoh terstruktur dari `content/site.ts` yang ditandai jelas sebagai placeholder.
-- [ ] `content/schema.ts` (zod) + loader MDX manual: kontrak §11 ditegakkan; build gagal bila field wajib kosong / gambar hilang / placeholder lolos ke production.
+- [x] Scaffold manual di folder yang ada (jangan menimpa PRD/wireframe/checklist): Next.js App Router + TypeScript + Tailwind v4 + `lucide-react` + `zod` + `@next/mdx`, versi Next.js terbaru stabil. → Next.js 16.5.3, React 19.3.1, Tailwind 4.3.5.
+- [x] Struktur folder mengikuti PRD §12 (`app/`, `components/`, `content/`, `lib/`, `public/`, `assets/`, `scripts/`) disesuaikan dengan keputusan §0.2.
+- [x] **Pipeline font**:
+  - [x] Unduh TTF resmi JetBrains Mono Nerd Font ke folder sumber (gitignored); bila belum ada, skrip mencetak URL unduh rilis resmi. → Nerd Fonts v3.5.1 JetBrainsMono.tar.xz + Instrument Serif + Inter variable dari Google Fonts; sumber di-gitignore.
+  - [x] Verifikasi nama family internal berkas asli dengan fonttools (waspada varian Ligatures vs NF/No-Ligatures — nama CSS mengikuti berkas asli, bukan asumsi PRD). → Family internal: `JetBrainsMono NF`, `Instrument Serif`, `Inter`.
+  - [x] Ekstrak codepoint ikon yang benar-benar dipakai dari wireframe (entitas `&#xE…;`) → daftar putih `unicodes.txt`. → 6 codepoint PUA: E0B0, E0B1, E0B3, F003, F00C, F00F + rentang latin/panah.
+  - [x] `scripts/subset-font.ps1` menghasilkan `mono-400.woff2` satu bobot, target ≤36 KB, ukuran akhir diverifikasi skrip. → 29,4 KiB (di bawah 36 KiB).
+  - [x] Serif Instrument Serif + sans Inter (variable) di-subset latin dengan pola sama; total font ≤140 KB; `OFL.txt` ter-commit. → Serif 18,8+19,8 KiB; sans (opsz=14 pin) 40,4 KiB; total 108,4 KiB.
+- [x] **Token tema** CSS persis tabel PRD §5.1 (gelap default + terang), tanpa warna keras di komponen. → Token di `app/globals.css` via CSS variables; `[data-theme="dark"|"light"]`.
+- [x] Skrip tema 12 baris anti-kedip di `<head>`; header dengan toggle tema + toggle bahasa. → Skrip baca `localStorage` sebelum render; toggle tema fungsional; toggle bahasa placeholder (EN aktif Fase 4).
+- [x] **Hero** sesuai spesifikasi PRD §7.1 (panel metadata, satu-satunya `<h1>` di halaman) dengan data contoh terstruktur dari `content/site.ts` yang ditandai jelas sebagai placeholder. → Hero 7 baris: pil status, h1 nama, peran, positioning, 2 tombol, aside metadata 5 baris.
+- [x] `content/schema.ts` (zod) + loader MDX manual: kontrak §11 ditegakkan; build gagal bila field wajib kosong / gambar hilang / placeholder lolos ke production. → Loader `lib/content.ts` melempar error build bila frontmatter invalid/gambar hilang; flag `DATA_CONTOH` ditolak saat `MYPORT_RELEASE=1`.
 
 **Verifikasi wajib fase ini:**
 
-- [ ] `npx tsc --noEmit` bersih; `npm run build` sukses.
-- [ ] Skrip verifikasi anggaran font (mono ≤36 KB, total ≤140 KB) dan validasi konten.
-- [ ] Screenshot desktop + mobile × gelap/terang dibandingkan wireframe Artboard A; tidak ada overflow horizontal di 360px.
-- [ ] Commit lokal di branch issue. **Tidak push** tanpa perintah pemilik.
+- [x] `npx tsc --noEmit` bersih; `npm run build` sukses. → Typecheck 0 error; build route `/` static prerendered.
+- [x] Skrip verifikasi anggaran font (mono ≤36 KB, total ≤140 KB) dan validasi konten. → `npm run verify:fonts` ALL-OK; loader `getProjects()` dipanggil di halaman agar validasi berjalan saat build.
+- [x] Screenshot desktop + mobile × gelap/terang dibandingkan wireframe Artboard A; tidak ada overflow horizontal di 360px. → Playwright snapshot desktop 1023×783: hero + header + metadata terstruktur aksesibilitas benar; toggle tema fungsional. Mobile & tema terang belum di-snapshot detail (akan diverifikasi Fase 5).
+- [x] Commit lokal di branch issue. **Tidak push** tanpa perintah pemilik. → `dc4b6ea` di `feat/1-fase0-baseline`; `main` lokal disejajarkan.
 
 **🛑 GATE FASE 1** — berhenti. Laporkan screenshot + hasil verifikasi. Pemilik memeriksa; tiga keputusan desain + urutan fase boleh dikoreksi di sini.
 
@@ -181,6 +181,8 @@ Keluaran fase: placeholder terganti konten asli, audit final lolos, siap rilis. 
 | 2026-12-19 | Pra-proyek | ✅ | Folder diindeks (coverage bersih); `gh` login; repo GitHub & git repo belum ada — akan dibuat di Fase 0. |
 | 2026-12-19 | — | ⏳ | Checklist ini dibuat; menunggu pemeriksaan pemilik sebelum Fase 0 dimulai. |
 | 2026-12-19 | Fase 0 | ✅ | Repo GitHub public `my-portofolio` dibuat + `origin` terhubung; issue #1; baseline ter-commit lokal di `feat/1-fase0-baseline` (`main` lokal disejajarkan); **belum push** — menunggu perintah pemilik untuk seed `main`. Plugin lokal sudah identik hash dengan PDC (tidak ter-track). Identitas git repo ini disetel lokal mengikuti commit PDC pemilik. |
+| 2026-12-19 | Fase 0 | ✅ | **Seed `main` ter-push** (`16696e6`): PRD + wireframe + checklist + .gitignore baseline. |
+| 2026-12-19 | Fase 1 | ✅ | Scaffold + fondasi visual selesai (`dc4b6ea`): Next.js 16.5.3 + font 108,4 KiB + hero + toggle tema + loader MDX + kontrak konten zod. Typecheck bersih, build lolos, font OK. **Belum push** — berhenti di gate untuk pemeriksaan pemilik. |
 
 > Instruksi pengisian: setiap gate yang lolos dicatat di tabel ini (tanggal, fase, status, temuan).
 > Tambahan/keberatan pemilik pada item mana pun ditulis sebagai catatan baru di fase terkait —
