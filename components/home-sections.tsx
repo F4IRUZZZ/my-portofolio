@@ -12,12 +12,16 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
   const [terbuka, setTerbuka] = useState<number | null>(null);
   useEffect(() => {
     const items = document.querySelectorAll<HTMLElement>("[data-reveal], [data-stagger], .section-rule");
+    const thresholds = Array.from({ length: 11 }, (_, index) => index / 10);
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      const item = entry.target as HTMLElement;
+      const progress = Math.min(1, Math.max(0, entry.intersectionRatio));
+      item.style.setProperty("--reveal-progress", progress.toFixed(2));
       if (entry.isIntersecting) {
-        observer.unobserve(entry.target);
-        entry.target.classList.add("is-visible");
+        item.classList.add("is-visible");
+        observer.unobserve(item);
       }
-    }), { threshold: 0.12 });
+    }), { threshold: thresholds });
     items.forEach((item) => observer.observe(item));
     return () => observer.disconnect();
   }, []);
