@@ -12,16 +12,9 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
   const [terbuka, setTerbuka] = useState<number | null>(null);
   useEffect(() => {
     const items = document.querySelectorAll<HTMLElement>("[data-reveal], [data-stagger], .section-rule");
-    const thresholds = Array.from({ length: 11 }, (_, index) => index / 10);
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      const item = entry.target as HTMLElement;
-      const progress = Math.min(1, Math.max(0, entry.intersectionRatio));
-      item.style.setProperty("--reveal-progress", progress.toFixed(2));
-      if (entry.isIntersecting) {
-        item.classList.add("is-visible");
-        observer.unobserve(item);
-      }
-    }), { threshold: thresholds });
+      entry.target.classList.toggle("is-visible", entry.isIntersecting);
+    }), { threshold: 0.12 });
     items.forEach((item) => observer.observe(item));
     return () => observer.disconnect();
   }, []);
@@ -83,4 +76,4 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
   );
 }
 
-function SectionHead({ nomor, judul, catatan }: { nomor: string; judul: string; catatan?: string }) { return <div className="section-heading mb-12 flex items-baseline gap-4"><span className="section-number meta-label text-signal">{nomor}</span><h2 className="section-title font-serif text-5xl font-normal leading-none text-text md:text-6xl">{judul}</h2>{catatan && <span className="meta-label ml-auto text-muted">{catatan}</span>}</div>; }
+function SectionHead({ nomor, judul, catatan }: { nomor: string; judul: string; catatan?: string }) { return <div className="section-heading mb-12 flex items-baseline gap-4"><span className="section-number meta-label text-signal">{nomor}</span><h2 className="section-title font-serif text-5xl font-normal leading-none text-text md:text-6xl">{judul}</h2>{catatan && <span className="section-heading-note meta-label ml-auto text-muted">{catatan}</span>}</div>; }
