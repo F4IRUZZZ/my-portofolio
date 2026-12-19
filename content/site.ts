@@ -71,4 +71,27 @@ export const site: Site = {
     id: "Kode yang baik dibaca manusia dulu, mesin kemudian.",
     en: "Good code is read by humans first, machines second.",
   },
+  about: {
+    paragraphs: [
+      "Saya belajar rekayasa perangkat lunak dan mengerjakan situs untuk kebutuhan nyata: sekolah, komunitas, dan warung di sekitar.",
+      "Bagian yang paling saya sukai bukan menulis kode pertama, melainkan merapikan alur sampai orang lain bisa memakainya tanpa diajari.",
+    ],
+    facts: [
+      { label: "Lokasi", value: "Kota, Provinsi" },
+      { label: "Fokus", value: "Fullstack web" },
+      { label: "Sedang belajar", value: "Pengujian & CI" },
+    ],
+  },
+  skills: [
+    { name: "Bahasa & Framework", context: "Fondasi aplikasi web", items: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Node.js", "PHP"] },
+    { name: "Basis Data", context: "Data yang terstruktur", items: ["PostgreSQL", "MySQL", "Prisma"] },
+    { name: "Alat & Alur Kerja", context: "Kerja yang bisa ditelusuri", items: ["Git", "GitHub", "Figma", "Vercel"] },
+    { name: "Sedang Dipelajari", context: "Menambah kedalaman teknis", items: ["Docker", "Pengujian otomatis"] },
+  ],
+  journey: [
+    { year: 2026, title: "Magang pengembangan web", organization: "PT Contoh · 3 bulan · tim produk", description: "Mengerjakan fitur web dari basis data sampai antarmuka." },
+    { year: 2025, title: "Proyek klien pertama", organization: "Sistem izin sekolah · 6 minggu", description: "Mengganti rekap manual dengan alur persetujuan digital." },
+    { year: 2025, title: "Juara harapan lomba web design", organization: "Tingkat kabupaten", description: "Menyusun antarmuka informasi dengan fokus keterbacaan." },
+    { year: 2024, title: "Mulai belajar rekayasa perangkat lunak", organization: "Sekolah · Jurusan RPL", description: "Membangun dasar pemrograman, basis data, dan Git." },
+  ],
 };
