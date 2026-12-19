@@ -154,10 +154,10 @@ Keluaran fase: seluruh teks antarmuka + metadata tersedia ID (root) dan EN (`/en
 
 Keluaran fase: nyaman di 360px–desktop, keyboard-friendly, reduced-motion dihormati. (Morph View Transition tetap ditunda ke fase poles kecuali pemilik meminta di gate ini.)
 
-- [ ] Breakpoint & tipografi fluid sesuai wireframe (desktop/mobile).
-- [ ] Fokus keyboard terlihat jelas; urutan baca benar; kontras memenuhi target PRD.
-- [ ] Reveal saat masuk viewport + fade transisi halaman; `prefers-reduced-motion` mematikan animasi.
-- [ ] Tidak ada scroll-jacking / 3D (sesuai larangan PRD).
+- [x] Breakpoint & tipografi fluid sesuai wireframe (desktop/mobile).
+- [x] Fokus keyboard terlihat jelas; urutan baca benar; kontras memenuhi target PRD.
+- [x] Reveal saat masuk viewport + fade transisi halaman; `prefers-reduced-motion` mematikan animasi.
+- [x] Tidak ada scroll-jacking / 3D (sesuai larangan PRD).
 
 **Verifikasi:** navigasi keyboard penuh; screenshot 360px / tablet / desktop; build hijau.
 
@@ -201,7 +201,8 @@ Keluaran fase: placeholder terganti konten asli, audit final lolos, siap rilis. 
 | 2026-12-19 | Fase 1 | ✅ | **Fase 1 ter-push** (PR #2 ke `main`); commit `01dd041` merge checklist update. `main` lokal sejajar. Fase 1 siap merge PR menunggu persetujuan pemilik. |
 | 2026-12-19 | Fase 2 | ✅ | Beranda P0 lengkap (`ab57821`): 7 bagian (manifesto + 3 pilar, karya grid 4, keahlian akordeon 4 domain, perjalanan timeline 4, tentang 2+3, kontak + footer). Konten terstruktur di `site.ts`: skills, journey, about kontrak zod. Komponen `home-sections.tsx` render semua bagian. Typecheck 0 error, build route `/` prerendered 40,8 KB HTML, font 108,4 KiB OK. **Belum push** — berhenti di gate untuk pemeriksaan pemilik. |
 | 2026-12-19 | Fase 3 | ✅ | Halaman detail proyek `/karya/[slug]` selesai (`22738cf`): metadata dinamis, cover SVG placeholder, body MDX, metrics, stack, links, role, navigasi prev/next, back link, OG metadata, 404 unknown slug. Empat MDX proyek bilingual ditambahkan. Home grid link ke detail. Typecheck + build lolos. **Ter-push** ke `feat/4-detail-proyek`. |
-| 2026-12-19 | Fase 4 | ✅ | Bilingual penuh ID/EN tanpa library eksternal: `lib/i18n.ts` dictionary, route `/en` + `/en/karya/[slug]` mirroring struktur ID, `LangToggle` context-aware, semua komponen localized (header, hero, home, project detail), metadata EN, HTML `lang="en"`. Build hijau. **Belum push** — berhenti di gate untuk pemeriksaan pemilik. |
+| 2026-12-19 | Fase 4 | ✅ | Bilingual penuh ID/EN tanpa library eksternal: `lib/i18n.ts` dictionary, route `/en` + `/en/karya/[slug]` mirroring struktur ID, `LangToggle` context-aware, semua komponen localized (header, hero, home, project detail), metadata EN, HTML `lang="en"`. Build hijau. Branch `feat/6-bilingual-id-en` ter-push; PR lama #5 ditutup; issue #6 ditutup. Artifact `tsconfig.tsbuildinfo` dihapus. |
+| 2026-12-19 | Fase 5 | ✅ | Responsive spacing 360px–desktop, keyboard focus global, skip link, page fade motion, reduced-motion disable, no scroll-jacking/3D. Typecheck, build, font verification hijau. Commit `976004f` di branch `feat/7-fase5-responsive-a11y-motion`; issue #7 ditutup; belum push. |
 
 > Instruksi pengisian: setiap gate yang lolos dicatat di tabel ini (tanggal, fase, status, temuan).
 > Tambahan/keberatan pemilik pada item mana pun ditulis sebagai catatan baru di fase terkait —
