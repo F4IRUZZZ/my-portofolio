@@ -92,14 +92,19 @@ Keluaran fase: aplikasi Next.js jalan dengan hero statis dua tema, build hijau, 
 
 Keluaran fase: ketujuh bagian P0 tampil penuh dari konten terstruktur, dua tema, dua bahasa untuk teks antarmuka.
 
-- [ ] Manifesto (§7.2) dari konten.
-- [ ] Karya: grid 4–6 proyek unggulan dari MDX, tautan ke detail (§7.3).
-- [ ] Keahlian: akordeon 4 domain (§7.4).
-- [ ] Perjalanan (§7.5), Tentang (§7.6), Kontak (§7.7) — header/footer eksternal terpisah dari `<main>`.
-- [ ] Catatan & Sertifikat **hanya bila** pemilik memintanya di gate ini (PRD: P1) — default: lewati.
-- [ ] Issue + branch baru khusus fase ini bila diminta sebagai PR tersendiri; commit lokal merujuk issue.
+- [x] Manifesto (§7.2) dari konten.
+- [x] Karya: grid 4–6 proyek unggulan dari MDX, tautan ke detail (§7.3).
+- [x] Keahlian: akordeon 4 domain (§7.4).
+- [x] Perjalanan (§7.5), Tentang (§7.6), Kontak (§7.7) — header/footer eksternal terpisah dari `<main>`.
+- [x] Catatan & Sertifikat **hanya bila** pemilik memintanya di gate ini (PRD: P1) — default: lewati.
+- [x] Issue + branch baru khusus fase ini bila diminta sebagai PR tersendiri; commit lokal merujuk issue. → issue #3; branch `feat/3-beranda-p0`; commit `ab57821`.
 
 **Verifikasi:** build + tsc hijau; screenshot semua bagian desktop/mobile × dua tema; tidak ada overflow horizontal 360px.
+
+- [x] `npx tsc --noEmit` bersih; `npm run build` sukses → Typecheck 0 error; build route `/` prerendered 40,8 KB HTML.
+- [x] Font verifikasi lolos → `npm run verify:fonts` ALL-OK (108,4 KiB total).
+- [x] Konten terstruktur di `site.ts` + schema.ts zod kontrak baru: `skills` (4 domain × items), `journey` (4+ entri tahun/judul/org/deskripsi), `about` (2 paragraf + 3 fakta). → Loader validasi frontmatter; build gagal bila invalid.
+- [x] Komponen `home-sections.tsx` render semua bagian dari `site` data tanpa hardcode. → Manifesto kutipan + 3 pilar, karya grid 2×2 dengan fallback placeholder gambar, keahlian akordeon buka/tutup, perjalanan timeline dengan deskripsi, tentang 2 paragraf + 3 fakta label/nilai, kontak email display + tautan sosial, footer.
 
 **🛑 GATE FASE 2** — berhenti untuk pemeriksaan pemilik.
 
@@ -183,6 +188,8 @@ Keluaran fase: placeholder terganti konten asli, audit final lolos, siap rilis. 
 | 2026-12-19 | Fase 0 | ✅ | Repo GitHub public `my-portofolio` dibuat + `origin` terhubung; issue #1; baseline ter-commit lokal di `feat/1-fase0-baseline` (`main` lokal disejajarkan); **belum push** — menunggu perintah pemilik untuk seed `main`. Plugin lokal sudah identik hash dengan PDC (tidak ter-track). Identitas git repo ini disetel lokal mengikuti commit PDC pemilik. |
 | 2026-12-19 | Fase 0 | ✅ | **Seed `main` ter-push** (`16696e6`): PRD + wireframe + checklist + .gitignore baseline. |
 | 2026-12-19 | Fase 1 | ✅ | Scaffold + fondasi visual selesai (`dc4b6ea`): Next.js 16.5.3 + font 108,4 KiB + hero + toggle tema + loader MDX + kontrak konten zod. Typecheck bersih, build lolos, font OK. **Belum push** — berhenti di gate untuk pemeriksaan pemilik. |
+| 2026-12-19 | Fase 1 | ✅ | **Fase 1 ter-push** (PR #2 ke `main`); commit `01dd041` merge checklist update. `main` lokal sejajar. Fase 1 siap merge PR menunggu persetujuan pemilik. |
+| 2026-12-19 | Fase 2 | ✅ | Beranda P0 lengkap (`ab57821`): 7 bagian (manifesto + 3 pilar, karya grid 4, keahlian akordeon 4 domain, perjalanan timeline 4, tentang 2+3, kontak + footer). Konten terstruktur di `site.ts`: skills, journey, about kontrak zod. Komponen `home-sections.tsx` render semua bagian. Typecheck 0 error, build route `/` prerendered 40,8 KB HTML, font 108,4 KiB OK. **Belum push** — berhenti di gate untuk pemeriksaan pemilik. |
 
 > Instruksi pengisian: setiap gate yang lolos dicatat di tabel ini (tanggal, fase, status, temuan).
 > Tambahan/keberatan pemilik pada item mana pun ditulis sebagai catatan baru di fase terkait —
