@@ -10,7 +10,7 @@ out/
 
 # Folder sumber font (TTF ~2,5 MB — tidak ikut repo publik; lihat PRD §5.2.1
 # dan scripts/subset-font.ps1 untuk instruksi unduh dari rilis resmi)
-assets/fonts-src/
+assets/fonts/src/
 
 # Konfigurasi mesin lokal OpenCode (plugin pdc-presence adalah salinan lokal)
 .opencode/
