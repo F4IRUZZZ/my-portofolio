@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* Token warna PRD §5.1 — gelap adalah default; terang via [data-theme="light"]. */
+:root,
+:root[data-theme="dark"] {
+  --bg: #0b0b0c;
+  --surface: #141416;
+  --surface-2: #1c1c1f;
+  --text: #f2f1ec;
+  --muted: #a6a49d;
+  --border: rgba(255, 255, 255, 0.14);
+  --signal: #e0b15c;
+  --focus: #7fb4ff;
+  --on-signal: #171310;
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f2ec;
+  --surface: #fbfaf6;
+  --surface-2: #efede4;
+  --text: #12120f;
+  --muted: #55544e;
+  --border: rgba(18, 18, 15, 0.16);
+  --signal: #8a5a12;
+  --focus: #1f4fd8;
+  --on-signal: #fff8ec;
+}
+
+/* Token gerak PRD §8.2 */
+:root {
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 400ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-signal: var(--signal);
+  --color-focus: var(--focus);
+  --color-on-signal: var(--on-signal);
+  --font-serif: var(--font-serif);
+  --font-serif-italic: var(--font-serif-italic);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--signal);
+    color: var(--on-signal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  section[id] {
+    scroll-margin-top: 88px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+    .hero-noise {
+      display: none;
+    }
+  }
+}
+
+@layer components {
+  /* Label meta mono PRD §5.2 — ligatur dimatikan agar "->" tidak berubah (PRD §5.2.1 aturan 6). */
+  .meta-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-variant-ligatures: none;
+    font-weight: 400;
+  }
+
+  /* Butiran halus latar hero (PRD §5.1) — SVG noise kecil, bukan gambar besar. */
+  .hero-noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    opacity: 0.03;
+  }
+}
