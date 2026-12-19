@@ -1,0 +1,186 @@
+# Checklist Pembangunan — Portofolio Pribadi (`my-portofolio`)
+
+> File ini adalah peta kerja proyek. Setiap fase **berhenti di titik pemeriksaan** (*gate*):
+> AI tidak lanjut ke fase berikutnya sebelum pemilik proyek memeriksa hasil fase itu
+> dan secara eksplisit memerintahkan lanjut — pemilik boleh menambah/mengubah item kapan pun.
+>
+> Sumber kebenaran: `PRD-Portofolio-v0.3.md` + `wireframe-portofolio-v2.html`.
+> Bila checklist ini dan PRD bertentangan, PRD yang menang — kecuali keputusan yang
+> tercatat di §0.2 (keputusan yang sudah diambil menyimpang dari PRD atas persetujuan pemilik).
+
+---
+
+## 0. Aturan main & keputusan yang sudah terkunci
+
+### 0.1 Aturan workflow (dari `AGENTS.md` global pemilik)
+
+- [ ] Folder proyek diindeks ke codebase-memory **sebelum** pekerjaan dimulai, dan diindeks ulang setelah scaffold jadi.
+- [ ] Nama repo GitHub = nama folder persis: `my-portofolio` — visibilitas **public** (sudah diputuskan pemilik).
+- [ ] Setiap request perubahan → buat **issue GitHub** dulu di repo ini → kerjakan di **branch lokal** `feat/<nomor>-<slug>` / `fix/<nomor>-<slug>` → commit lokal merujuk issue.
+- [ ] **Push/PR hanya setelah perintah eksplisit pemilik** ("push" / "push dan buat PR" / "push dan merge sekaligus"). Merge juga hanya setelah perintah eksplisit terpisah.
+- [ ] Pengecualian praktis sekali di awal: repo baru yang kosong belum punya `main` di GitHub, jadi push pertama menjadi seed `main` (PRD + wireframe + checklist ini). Tanpa seed, PR tidak punya base.
+- [ ] Setelah kandidat file diketahui: `check_index_coverage` untuk fileevidence itu sebelum klaim berbasis graph.
+- [ ] Jangan mengarang nama repo, nomor issue/PR, atau URL. Keraguan soal repo aktif → tanya pemilik dulu.
+
+### 0.2 Keputusan desain yang sudah diambil pemilik (menyimpang dari PRD v0.3)
+
+- [x] **Next.js terbaru stabil** (bukan Next 15 di tabel stack PRD) — selaras dengan PDC (Next 16.x). Flag `viewTransition` diverifikasi ulang di versi final.
+- [x] **MDX manual + zod** (bukan contentlayer2 yang tidak terpelihara): `@next/mdx` untuk render, loader `fs` buatan sendiri membaca frontmatter, zod sebagai validator kontrak §11 yang menggagalkan build bila konten invalid.
+- [x] **TTF sumber JetBrains Mono Nerd Font di-gitignore** (tidak ikut repo public); skrip subset mencetak URL unduh resmi bila berkas belum ada. `OFL.txt` tetap ikut ter-commit.
+- [x] Script subset memakai **PowerShell** (`scripts/subset-font.ps1`), bukan bash — mesin pemilik Windows/PowerShell.
+- [x] **Analytics ditunda ke P1** — tidak masuk anggaran JS Fase 1.
+- [x] **Morph View Transition ditunda ke fase poles** — Fase 1 cukup fallback fade.
+- [x] **i18n tanpa library tambahan** (tanpa next-intl) — pola kamus sendiri seperti di PDC; root = Indonesia, `/en` = Inggris.
+- [x] Konten identitas awal memakai **data contoh terstruktur** di `content/site.ts`, ditandai jelas untuk diganti pemilik sebelum rilis; validator **tidak boleh** meloloskan placeholder ke production build.
+
+### 0.3 Status awal terverifikasi (19 Desember 2026)
+
+- [x] Folder `D:\Project Developments\GITHUB\my-portofolio` sudah berisi PRD, wireframe, dan `.opencode/plugins/pdc-presence.js`.
+- [x] Folder sudah diindeks codebase-memory (project `D-Project-Developments-GITHUB-my-portofolio`, mode fast) — coverage PRD & wireframe bersih.
+- [x] `gh auth status`: sudah login sebagai `F4IRUZZZ`.
+- [x] Repo GitHub `F4IRUZZZ/my-portofolio` **belum ada**; folder **belum** `git init`, belum ada remote.
+- [ ] Plugin pdc-presence di folder ini diselaraskan ke versi terbaru dari PDC (`2026.12.19.2`) dan diverifikasi hash — dilakukan di Fase 0.
+
+---
+
+## FASE 0 — Persiapan & integrasi GitHub  *(gate: hasil diperiksa pemilik sebelum scaffold)*
+
+Keluaran fase: repo GitHub public `my-portofolio` terhubung, commit awal lokal berisi PRD + wireframe + checklist + `.gitignore` awal, push menunggu perintah pemilik.
+
+- [ ] Buat issue setup/fondasi di GitHub (setelah repo dibuat) — judul & deskripsi: scaffold + fondasi visual Fase 1 sesuai PRD v0.3 dengan keputusan §0.2.
+- [ ] `git init` di folder proyek; cek tidak ada remote lama.
+- [ ] Buat repo GitHub **public** `my-portofolio` (nama = nama folder) lewat `gh repo create`; hubungkan sebagai `origin`. Jangan buat repo duplikat.
+- [ ] Tulis `.gitignore` awal: `node_modules/`, `.next/`, folder sumber TTF (mis. `assets/fonts-src/`), file subset mentah bila ada, `.env*` (kecuali contoh), log.
+- [ ] Selaraskan `.opencode/plugins/pdc-presence.js` ke versi terbaru PDC; verifikasi hash identik dengan sumber di PDC.
+- [ ] Commit lokal baseline (PRD + wireframe + checklist ini + `.gitignore`) di branch lokal untuk issue setup. **Tidak push** tanpa perintah pemilik.
+- [ ] Catat: repo public ini akan muncul di PDC sebagai proyek aktif pada sync berikutnya (perilaku normal, bukan bug).
+- [ ] Index ulang folder setelah baseline (agar graph mencakup file baru).
+
+**🛑 GATE FASE 0** — berhenti. Laporkan ke pemilik: URL repo, nomor issue, nama branch, hash commit lokal. Tunggu pemeriksaan + perintah lanjut (dan perintah push bila ingin seed `main`).
+
+---
+
+## FASE 1 — Scaffold + fondasi visual  *(gate)*
+
+Keluaran fase: aplikasi Next.js jalan dengan hero statis dua tema, build hijau, screenshot dibandingkan wireframe Artboard A.
+
+- [ ] Scaffold manual di folder yang ada (jangan menimpa PRD/wireframe/checklist): Next.js App Router + TypeScript + Tailwind v4 + `lucide-react` + `zod` + `@next/mdx`, versi Next.js terbaru stabil.
+- [ ] Struktur folder mengikuti PRD §12 (`app/`, `components/`, `content/`, `lib/`, `public/`, `assets/`, `scripts/`) disesuaikan dengan keputusan §0.2.
+- [ ] **Pipeline font**:
+  - [ ] Unduh TTF resmi JetBrains Mono Nerd Font ke folder sumber (gitignored); bila belum ada, skrip mencetak URL unduh rilis resmi.
+  - [ ] Verifikasi nama family internal berkas asli dengan fonttools (waspada varian Ligatures vs NF/No-Ligatures — nama CSS mengikuti berkas asli, bukan asumsi PRD).
+  - [ ] Ekstrak codepoint ikon yang benar-benar dipakai dari wireframe (entitas `&#xE…;`) → daftar putih `unicodes.txt`.
+  - [ ] `scripts/subset-font.ps1` menghasilkan `mono-400.woff2` satu bobot, target ≤36 KB, ukuran akhir diverifikasi skrip.
+  - [ ] Serif Instrument Serif + sans Inter (variable) di-subset latin dengan pola sama; total font ≤140 KB; `OFL.txt` ter-commit.
+- [ ] **Token tema** CSS persis tabel PRD §5.1 (gelap default + terang), tanpa warna keras di komponen.
+- [ ] Skrip tema 12 baris anti-kedip di `<head>`; header dengan toggle tema + toggle bahasa.
+- [ ] **Hero** sesuai spesifikasi PRD §7.1 (panel metadata, satu-satunya `<h1>` di halaman) dengan data contoh terstruktur dari `content/site.ts` yang ditandai jelas sebagai placeholder.
+- [ ] `content/schema.ts` (zod) + loader MDX manual: kontrak §11 ditegakkan; build gagal bila field wajib kosong / gambar hilang / placeholder lolos ke production.
+
+**Verifikasi wajib fase ini:**
+
+- [ ] `npx tsc --noEmit` bersih; `npm run build` sukses.
+- [ ] Skrip verifikasi anggaran font (mono ≤36 KB, total ≤140 KB) dan validasi konten.
+- [ ] Screenshot desktop + mobile × gelap/terang dibandingkan wireframe Artboard A; tidak ada overflow horizontal di 360px.
+- [ ] Commit lokal di branch issue. **Tidak push** tanpa perintah pemilik.
+
+**🛑 GATE FASE 1** — berhenti. Laporkan screenshot + hasil verifikasi. Pemilik memeriksa; tiga keputusan desain + urutan fase boleh dikoreksi di sini.
+
+---
+
+## FASE 2 — Beranda P0 lengkap  *(gate)*
+
+Keluaran fase: ketujuh bagian P0 tampil penuh dari konten terstruktur, dua tema, dua bahasa untuk teks antarmuka.
+
+- [ ] Manifesto (§7.2) dari konten.
+- [ ] Karya: grid 4–6 proyek unggulan dari MDX, tautan ke detail (§7.3).
+- [ ] Keahlian: akordeon 4 domain (§7.4).
+- [ ] Perjalanan (§7.5), Tentang (§7.6), Kontak (§7.7) — header/footer eksternal terpisah dari `<main>`.
+- [ ] Catatan & Sertifikat **hanya bila** pemilik memintanya di gate ini (PRD: P1) — default: lewati.
+- [ ] Issue + branch baru khusus fase ini bila diminta sebagai PR tersendiri; commit lokal merujuk issue.
+
+**Verifikasi:** build + tsc hijau; screenshot semua bagian desktop/mobile × dua tema; tidak ada overflow horizontal 360px.
+
+**🛑 GATE FASE 2** — berhenti untuk pemeriksaan pemilik.
+
+---
+
+## FASE 3 — Halaman detail proyek  *(gate)*
+
+Keluaran fase: `/karya/[slug]` untuk tiap proyek MDX dengan metadata & OG image.
+
+- [ ] Halaman detail: judul, galeri, isi MDX, metadata per proyek (mengikuti wireframe Artboard B).
+- [ ] Open Graph image per proyek / fallback site.
+- [ ] 404 untuk slug tak dikenal.
+- [ ] Konten proyek contoh minimal terstruktur (diganti konten asli di Fase 6).
+
+**Verifikasi:** semua slug contoh ter-render; build hijau; screenshot Artboard B desktop/mobile × dua tema.
+
+**🛑 GATE FASE 3** — berhenti untuk pemeriksaan pemilik.
+
+---
+
+## FASE 4 — Bilingual penuh  *(gate)*
+
+Keluaran fase: seluruh teks antarmuka + metadata tersedia ID (root) dan EN (`/en`), tanpa library i18n tambahan.
+
+- [ ] Kamus teks ID/EN untuk semua string antarmuka.
+- [ ] Routing `/en` mirroring struktur ID; toggle bahasa mempertahankan konteks halaman.
+- [ ] Metadata, `<html lang>`, OG per bahasa benar.
+- [ ] Konten MDX proyek: field dwibahasa sesuai kontrak §11.
+
+**Verifikasi:** crawl manual kedua bahasa; tidak ada string nyasar satu bahasa; build hijau.
+
+**🛑 GATE FASE 4** — berhenti untuk pemeriksaan pemilik.
+
+---
+
+## FASE 5 — Responsive, aksesibilitas & motion dasar  *(gate)*
+
+Keluaran fase: nyaman di 360px–desktop, keyboard-friendly, reduced-motion dihormati. (Morph View Transition tetap ditunda ke fase poles kecuali pemilik meminta di gate ini.)
+
+- [ ] Breakpoint & tipografi fluid sesuai wireframe (desktop/mobile).
+- [ ] Fokus keyboard terlihat jelas; urutan baca benar; kontras memenuhi target PRD.
+- [ ] Reveal saat masuk viewport + fade transisi halaman; `prefers-reduced-motion` mematikan animasi.
+- [ ] Tidak ada scroll-jacking / 3D (sesuai larangan PRD).
+
+**Verifikasi:** navigasi keyboard penuh; screenshot 360px / tablet / desktop; build hijau.
+
+**🛑 GATE FASE 5** — berhenti untuk pemeriksaan pemilik.
+
+---
+
+## FASE 6 — Konten asli pemilik & QA akhir  *(gate)*
+
+Keluaran fase: placeholder terganti konten asli, audit final lolos, siap rilis. **Bagian ini membutuhkan data dari pemilik** (tidak menghalangi Fase 0–5).
+
+- [ ] Pemilik menyediakan: nama tampilan final, lokasi, institusi, email, tautan sosial media, isi manifesto & pilar, daftar proyek asli + gambarnya, PDF CV.
+- [ ] Ganti seluruh data contoh di `content/site.ts` & MDX; pastikan validator menolak placeholder yang tertinggal.
+- [ ] Audit Lighthouse mobile (target PRD §14: ≥90; font total ≤140 KB; JS awal ≤120 KB gzip).
+- [ ] Semua skrip verifikasi yang ada di repo dijalankan; `npx tsc --noEmit`; `npm run build`.
+- [ ] Pemeriksaan PDC: repo ini terdeteksi sebagai proyek aktif yang benar (bukan duplikat baris lama).
+
+**🛑 GATE FASE 6** — berhenti. Rilis/deploy (Vercel) hanya setelah perintah eksplisit pemilik.
+
+---
+
+## FASE 7 — Rilis & poles (opsional, hanya bila diminta pemilik)
+
+- [ ] Deploy Vercel dari `main` sesudah PR merge (push/merge tetap menunggu perintah).
+- [ ] Analytics (P1) bila diminta — periksa dampaknya ke anggaran JS.
+- [ ] Morph View Transition bila diminta — verifikasi flag di versi Next.js final + fallback fade.
+- [ ] Catatan (blog) & Sertifikat (P1) bila diminta.
+- [ ] Domain kustom bila diminta.
+
+---
+
+## Log kemajuan
+
+| Tanggal | Fase | Status | Catatan / temuan baru |
+| --- | --- | --- | --- |
+| 2026-12-19 | Pra-proyek | ✅ | Folder diindeks (coverage bersih); `gh` login; repo GitHub & git repo belum ada — akan dibuat di Fase 0. |
+| 2026-12-19 | — | ⏳ | Checklist ini dibuat; menunggu pemeriksaan pemilik sebelum Fase 0 dimulai. |
+
+> Instruksi pengisian: setiap gate yang lolos dicatat di tabel ini (tanggal, fase, status, temuan).
+> Tambahan/keberatan pemilik pada item mana pun ditulis sebagai catatan baru di fase terkait —
+> jangan diam-diam mengubah item yang sudah dicentang; coret dan tulis koreksinya.
