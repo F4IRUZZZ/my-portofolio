@@ -47,14 +47,14 @@
 
 Keluaran fase: repo GitHub public `my-portofolio` terhubung, commit awal lokal berisi PRD + wireframe + checklist + `.gitignore` awal, push menunggu perintah pemilik.
 
-- [ ] Buat issue setup/fondasi di GitHub (setelah repo dibuat) — judul & deskripsi: scaffold + fondasi visual Fase 1 sesuai PRD v0.3 dengan keputusan §0.2.
-- [ ] `git init` di folder proyek; cek tidak ada remote lama.
-- [ ] Buat repo GitHub **public** `my-portofolio` (nama = nama folder) lewat `gh repo create`; hubungkan sebagai `origin`. Jangan buat repo duplikat.
-- [ ] Tulis `.gitignore` awal: `node_modules/`, `.next/`, folder sumber TTF (mis. `assets/fonts-src/`), file subset mentah bila ada, `.env*` (kecuali contoh), log.
-- [ ] Selaraskan `.opencode/plugins/pdc-presence.js` ke versi terbaru PDC; verifikasi hash identik dengan sumber di PDC.
-- [ ] Commit lokal baseline (PRD + wireframe + checklist ini + `.gitignore`) di branch lokal untuk issue setup. **Tidak push** tanpa perintah pemilik.
-- [ ] Catat: repo public ini akan muncul di PDC sebagai proyek aktif pada sync berikutnya (perilaku normal, bukan bug).
-- [ ] Index ulang folder setelah baseline (agar graph mencakup file baru).
+- [x] Buat issue setup/fondasi di GitHub (setelah repo dibuat) — judul & deskripsi: scaffold + fondasi visual Fase 1 sesuai PRD v0.3 dengan keputusan §0.2. → issue #1.
+- [x] `git init` di folder proyek; cek tidak ada remote lama.
+- [x] Buat repo GitHub **public** `my-portofolio` (nama = nama folder) lewat `gh repo create`; hubungkan sebagai `origin`. Jangan buat repo duplikat. → https://github.com/F4IRUZZZ/my-portofolio
+- [x] Tulis `.gitignore` awal: `node_modules/`, `.next/`, folder sumber TTF (mis. `assets/fonts-src/`), file subset mentah bila ada, `.env*` (kecuali contoh), log. (+ `.opencode/` lokal diabaikan, mengikuti preseden kedai-seruni yang tidak men-track plugin.)
+- [x] Selaraskan `.opencode/plugins/pdc-presence.js` ke versi terbaru PDC; verifikasi hash identik dengan sumber di PDC. → sudah identik (versi `2026.12.19.2`, hash `82DF27EF…C06DD6`); tidak ikut ter-track.
+- [x] Commit lokal baseline (PRD + wireframe + checklist ini + `.gitignore`) di branch lokal untuk issue setup. **Tidak push** tanpa perintah pemilik. → branch `feat/1-fase0-baseline`; `main` lokal disejajarkan ke commit yang sama sebagai kandidat seed; remote terverifikasi masih kosong.
+- [x] Catat: repo public ini akan muncul di PDC sebagai proyek aktif pada sync berikutnya (perilaku normal, bukan bug).
+- [x] Index ulang folder setelah baseline (agar graph mencakup file baru). → terindeks; coverage keempat file baseline bersih.
 
 **🛑 GATE FASE 0** — berhenti. Laporkan ke pemilik: URL repo, nomor issue, nama branch, hash commit lokal. Tunggu pemeriksaan + perintah lanjut (dan perintah push bila ingin seed `main`).
 
@@ -180,6 +180,7 @@ Keluaran fase: placeholder terganti konten asli, audit final lolos, siap rilis. 
 | --- | --- | --- | --- |
 | 2026-12-19 | Pra-proyek | ✅ | Folder diindeks (coverage bersih); `gh` login; repo GitHub & git repo belum ada — akan dibuat di Fase 0. |
 | 2026-12-19 | — | ⏳ | Checklist ini dibuat; menunggu pemeriksaan pemilik sebelum Fase 0 dimulai. |
+| 2026-12-19 | Fase 0 | ✅ | Repo GitHub public `my-portofolio` dibuat + `origin` terhubung; issue #1; baseline ter-commit lokal di `feat/1-fase0-baseline` (`main` lokal disejajarkan); **belum push** — menunggu perintah pemilik untuk seed `main`. Plugin lokal sudah identik hash dengan PDC (tidak ter-track). Identitas git repo ini disetel lokal mengikuti commit PDC pemilik. |
 
 > Instruksi pengisian: setiap gate yang lolos dicatat di tabel ini (tanggal, fase, status, temuan).
 > Tambahan/keberatan pemilik pada item mana pun ditulis sebagai catatan baru di fase terkait —
