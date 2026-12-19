@@ -1,17 +1,20 @@
 import type { ReactNode } from "react";
 import type { Site } from "@/content/schema";
+import type { Locale } from "@/lib/i18n";
+import { text } from "@/lib/i18n";
 
 /**
  * Hero sesuai PRD §7.1: satu-satunya <h1> (nama), peran tepat di bawahnya,
  * pil status dengan titik --signal, dua tombol, dan panel metadata 5 baris.
  * Teks tampil tanpa animasi penunda (tidak ada fade-in -> LCP adalah teks nama).
  */
-export function Hero({ site }: { site: Site }) {
+export function Hero({ site, locale = "id" }: { site: Site; locale?: Locale }) {
+  const t = text(locale);
   const baris: { label: string; nilai: ReactNode }[] = [
-    { label: "Lokasi", nilai: site.location },
-    { label: "Institusi", nilai: site.institution },
-    { label: "Fokus", nilai: site.focus.id },
-    { label: "Sedang mempelajari", nilai: site.learning.id },
+    { label: locale === "en" ? "Location" : "Lokasi", nilai: site.location },
+    { label: locale === "en" ? "Institution" : "Institusi", nilai: site.institution },
+    { label: locale === "en" ? "Focus" : "Fokus", nilai: site.focus[locale] },
+    { label: locale === "en" ? "Learning" : "Sedang mempelajari", nilai: site.learning[locale] },
     {
       label: "Email",
       nilai: (
@@ -42,7 +45,7 @@ export function Hero({ site }: { site: Site }) {
           <p className="mt-5 font-sans text-xl font-medium text-text md:text-2xl">{site.role}</p>
 
           <p className="mt-5 max-w-[60ch] text-base leading-[1.65] text-muted md:text-[17px]">
-            {site.positioning.id}
+            {site.positioning[locale]}
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -50,7 +53,7 @@ export function Hero({ site }: { site: Site }) {
               href="#karya"
               className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-signal px-6 font-sans text-base font-semibold text-on-signal transition-transform duration-[160ms] ease-out hover:-translate-y-px"
             >
-              Lihat karya
+              {t.view}
               <span className="font-mono" aria-hidden="true">
                 →
               </span>
@@ -61,7 +64,7 @@ export function Hero({ site }: { site: Site }) {
               rel="noopener noreferrer"
               className="inline-flex h-12 items-center gap-2 rounded-[2px] border border-line px-6 font-sans text-base font-medium text-text transition-colors duration-[160ms] ease-out hover:border-signal hover:text-signal"
             >
-              Unduh CV
+              {t.cv}
               <span className="font-mono" aria-hidden="true">
                 →
               </span>

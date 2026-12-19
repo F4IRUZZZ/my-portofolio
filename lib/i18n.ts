@@ -1,0 +1,6 @@
+export type Locale = "id" | "en";
+export const copy = {
+  id: { home: "Beranda", projects: "Karya", skills: "Keahlian", journey: "Perjalanan", about: "Tentang", contact: "Kontak", skip: "Lewati ke konten utama", view: "Lihat karya", cv: "Unduh CV", back: "Kembali ke semua karya", all: "Semua karya", problem: "Masalah", approach: "Pendekatan", outcome: "Hasil", details: "Rincian teknis", stack: "Stack", links: "Tautan", live: "Situs langsung", repo: "Repositori", role: "Peran", previous: "Sebelumnya", next: "Berikutnya", top: "Ke atas ↑", contactLead: "Ada pekerjaan atau proyek yang cocok? Kirim satu paragraf saja sudah cukup." },
+  en: { home: "Home", projects: "Projects", skills: "Skills", journey: "Journey", about: "About", contact: "Contact", skip: "Skip to main content", view: "View projects", cv: "Download CV", back: "Back to all projects", all: "All projects", problem: "Problem", approach: "Approach", outcome: "Outcome", details: "Technical details", stack: "Stack", links: "Links", live: "Live site", repo: "Repository", role: "Role", previous: "Previous", next: "Next", top: "Back to top ↑", contactLead: "Have a suitable project? One paragraph is enough." },
+} as const;
+export function text(locale: Locale) { return copy[locale]; }

@@ -139,10 +139,10 @@ Keluaran fase: `/karya/[slug]` untuk tiap proyek MDX dengan metadata & OG image.
 
 Keluaran fase: seluruh teks antarmuka + metadata tersedia ID (root) dan EN (`/en`), tanpa library i18n tambahan.
 
-- [ ] Kamus teks ID/EN untuk semua string antarmuka.
-- [ ] Routing `/en` mirroring struktur ID; toggle bahasa mempertahankan konteks halaman.
-- [ ] Metadata, `<html lang>`, OG per bahasa benar.
-- [ ] Konten MDX proyek: field dwibahasa sesuai kontrak §11.
+- [x] Kamus teks ID/EN untuk semua string antarmuka.
+- [x] Routing `/en` mirroring struktur ID; toggle bahasa mempertahankan konteks halaman.
+- [x] Metadata, `<html lang>`, OG per bahasa benar.
+- [x] Konten MDX proyek: field dwibahasa sesuai kontrak §11.
 
 **Verifikasi:** crawl manual kedua bahasa; tidak ada string nyasar satu bahasa; build hijau.
 
@@ -200,6 +200,8 @@ Keluaran fase: placeholder terganti konten asli, audit final lolos, siap rilis. 
 | 2026-12-19 | Fase 1 | ✅ | Scaffold + fondasi visual selesai (`dc4b6ea`): Next.js 16.5.3 + font 108,4 KiB + hero + toggle tema + loader MDX + kontrak konten zod. Typecheck bersih, build lolos, font OK. **Belum push** — berhenti di gate untuk pemeriksaan pemilik. |
 | 2026-12-19 | Fase 1 | ✅ | **Fase 1 ter-push** (PR #2 ke `main`); commit `01dd041` merge checklist update. `main` lokal sejajar. Fase 1 siap merge PR menunggu persetujuan pemilik. |
 | 2026-12-19 | Fase 2 | ✅ | Beranda P0 lengkap (`ab57821`): 7 bagian (manifesto + 3 pilar, karya grid 4, keahlian akordeon 4 domain, perjalanan timeline 4, tentang 2+3, kontak + footer). Konten terstruktur di `site.ts`: skills, journey, about kontrak zod. Komponen `home-sections.tsx` render semua bagian. Typecheck 0 error, build route `/` prerendered 40,8 KB HTML, font 108,4 KiB OK. **Belum push** — berhenti di gate untuk pemeriksaan pemilik. |
+| 2026-12-19 | Fase 3 | ✅ | Halaman detail proyek `/karya/[slug]` selesai (`22738cf`): metadata dinamis, cover SVG placeholder, body MDX, metrics, stack, links, role, navigasi prev/next, back link, OG metadata, 404 unknown slug. Empat MDX proyek bilingual ditambahkan. Home grid link ke detail. Typecheck + build lolos. **Ter-push** ke `feat/4-detail-proyek`. |
+| 2026-12-19 | Fase 4 | ✅ | Bilingual penuh ID/EN tanpa library eksternal: `lib/i18n.ts` dictionary, route `/en` + `/en/karya/[slug]` mirroring struktur ID, `LangToggle` context-aware, semua komponen localized (header, hero, home, project detail), metadata EN, HTML `lang="en"`. Build hijau. **Belum push** — berhenti di gate untuk pemeriksaan pemilik. |
 
 > Instruksi pengisian: setiap gate yang lolos dicatat di tabel ini (tanggal, fase, status, temuan).
 > Tambahan/keberatan pemilik pada item mana pun ditulis sebagai catatan baru di fase terkait —
