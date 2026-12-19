@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import type { Site } from "@/content/schema";
 import type { Locale } from "@/lib/i18n";
@@ -10,6 +13,12 @@ import { text } from "@/lib/i18n";
  */
 export function Hero({ site, locale = "id" }: { site: Site; locale?: Locale }) {
   const t = text(locale);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const baris: { label: string; nilai: ReactNode }[] = [
     { label: t.location, nilai: site.location },
     { label: t.institution, nilai: site.institution },
@@ -32,23 +41,23 @@ export function Hero({ site, locale = "id" }: { site: Site; locale?: Locale }) {
     <section id="beranda" className="relative overflow-hidden">
       <div className="hero-noise pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-[1200px] gap-12 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-7">
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5">
+        <div className={`lg:col-span-7 ${mounted ? "animate-hero-content" : "opacity-0"}`}>
+          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5" style={{ animationDelay: "120ms" }}>
             <span className="h-2 w-2 rounded-full bg-signal" aria-hidden="true" />
             <span className="meta-label text-muted">{site.status[locale]}</span>
           </p>
 
-          <h1 className="mt-8 font-serif text-[clamp(2.75rem,8vw,7rem)] leading-[0.95] font-normal text-text">
+          <h1 className="mt-8 font-serif text-[clamp(2.75rem,8vw,7rem)] leading-[0.95] font-normal text-text" style={{ animationDelay: "220ms" }}>
             {site.name}
           </h1>
 
-          <p className="mt-5 font-sans text-xl font-medium text-text md:text-2xl">{site.role}</p>
+          <p className="mt-5 font-sans text-xl font-medium text-text md:text-2xl" style={{ animationDelay: "320ms" }}>{site.role}</p>
 
-          <p className="mt-5 max-w-[60ch] text-base leading-[1.65] text-muted md:text-[17px]">
+          <p className="mt-5 max-w-[60ch] text-base leading-[1.65] text-muted md:text-[17px]" style={{ animationDelay: "420ms" }}>
             {site.positioning[locale]}
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-3">
+          <div className="mt-10 flex flex-wrap items-center gap-3" style={{ animationDelay: "520ms" }}>
             <a
               href="#karya"
               className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-signal px-6 font-sans text-base font-semibold text-on-signal transition-transform duration-[160ms] ease-out hover:-translate-y-px"
@@ -72,7 +81,7 @@ export function Hero({ site, locale = "id" }: { site: Site; locale?: Locale }) {
           </div>
         </div>
 
-        <aside className="self-start rounded-[2px] border border-line bg-surface p-6 lg:col-span-5 lg:mt-16">
+        <aside className={`self-start rounded-[2px] border border-line bg-surface p-6 lg:col-span-5 lg:mt-16 ${mounted ? "animate-hero-panel" : "opacity-0"}`} style={{ animationDelay: "620ms" }}>
           <h2 className="sr-only">{t.profileSummary}</h2>
           <dl className="divide-y divide-line">
             {baris.map((b) => (

@@ -30,9 +30,11 @@
 :root {
   --dur-fast: 160ms;
   --dur-base: 240ms;
-  --dur-slow: 400ms;
+  --dur-slow: 560ms;
+  --dur-expressive: 760ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-inout: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
@@ -68,8 +70,8 @@
 
   .reveal {
     opacity: 0;
-    transform: translateY(12px);
-    transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+    transform: translate3d(0, 28px, 0) scale(0.985);
+    transition: opacity var(--dur-expressive) var(--ease-spring), transform var(--dur-expressive) var(--ease-spring);
   }
 
   .reveal.is-visible {
@@ -77,11 +79,67 @@
     transform: none;
   }
 
+  [data-stagger] > * {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    transition: opacity 620ms var(--ease-spring), transform 620ms var(--ease-spring);
+    transition-delay: calc(var(--stagger-index, 0) * 90ms);
+  }
+
+  [data-stagger].is-visible > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  .section-rule {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 900ms var(--ease-spring);
+  }
+
+  .section-rule.is-visible { transform: scaleX(1); }
+
+  .motion-underline { position: relative; }
+  .motion-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: -4px;
+    height: 2px;
+    background: var(--signal);
+    transition: right 420ms var(--ease-spring);
+  }
+  .motion-underline:hover::after,
+  .motion-underline:focus-visible::after { right: 0; }
+
   @media (hover: hover) and (pointer: fine) {
+    .interactive-hover { transition: transform 460ms var(--ease-spring), border-color 300ms ease, box-shadow 460ms var(--ease-spring); }
     .interactive-hover:hover {
-      transform: translateY(-2px);
+      transform: translate3d(0, -8px, 0);
       border-color: var(--signal);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24);
     }
+    .interactive-hover:hover .project-media { transform: scale(1.06); }
+  }
+
+  .accordion-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 520ms var(--ease-spring), opacity 360ms ease;
+    opacity: 0;
+  }
+  .accordion-panel > div { overflow: hidden; }
+  .accordion-panel[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+
+  @keyframes float-in {
+    from { opacity: 0; transform: translate3d(0, 24px, 0) rotate(1deg); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .animate-hero-content > *,
+  .animate-hero-panel {
+    animation: float-in 760ms var(--ease-spring) both;
   }
 
   @keyframes page-fade {
@@ -125,9 +183,13 @@
     .hero-noise {
       display: none;
     }
-    .reveal {
+    .reveal,
+    [data-stagger] > *,
+    .animate-hero-content > *,
+    .animate-hero-panel {
       opacity: 1;
       transform: none;
+      animation: none !important;
     }
   }
 
