@@ -162,9 +162,37 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
 
       <section data-reveal data-scroll-section className="scroll-section mx-auto max-w-[1200px] border-t border-line px-4 py-16 md:px-6 md:py-28" id="perjalanan"><SectionHead nomor="05" judul={t.journey} /><div className="timeline-line border-l border-line pl-6 md:ml-6 md:pl-10">{site.journey.map((item, idx) => <article key={`${item.year}-${item.title}`} style={{ "--journey-index": idx } as CSSProperties} className="journey-item relative border-b border-line py-6 first:pt-0 last:border-0"><span className="absolute -left-[2.05rem] top-7 h-2 w-2 rounded-full bg-signal first:top-1 md:-left-[2.9rem]" /><span className="meta-label text-signal">{item.year}</span><h3 className="mt-2 text-xl text-text">{item.title}</h3><p className="mt-1 text-muted">{item.organization}</p><p className="mt-2 text-sm text-muted">{item.description}</p></article>)}</div></section>
 
-      <section data-reveal data-scroll-section className="scroll-section mx-auto max-w-[1200px] border-t border-line px-4 py-16 md:px-6 md:py-28" id="tentang"><SectionHead nomor="06" judul={t.about} /><div className="grid gap-12 lg:grid-cols-2"><div data-stagger className="space-y-5 text-lg text-muted">{site.about.paragraphs.map((p, i) => <p key={p} style={{ "--stagger-index": i } as CSSProperties}>{p}</p>)}</div><dl className="divide-y divide-line border-y border-line">{site.about.facts.map((f) => <div key={f.label} className="flex justify-between gap-4 py-4"><dt className="meta-label text-muted">{f.label}</dt><dd className="text-right text-text">{f.value}</dd></div>)}</dl></div></section>
+      <section data-reveal data-scroll-section className="scroll-section mx-auto max-w-[1200px] border-t border-line px-4 py-16 md:px-6 md:py-28" id="penghargaan">
+        <SectionHead nomor="06" judul={t.awards} catatan={locale === "en" ? `${site.awards.length} awards · 2026` : `${site.awards.length} penghargaan · 2026`} />
+        <div className="grid gap-14 lg:gap-20">
+          {site.awards.map((a) => (
+            <article key={a.number} className="award-item grid items-center gap-6 border-t border-line pt-10 first:border-t-0 first:pt-0 md:grid-cols-12 md:gap-10">
+              <a href={a.image} target="_blank" rel="noopener noreferrer" aria-label={`${t.viewCertificate}: ${a.rank} — ${a.field} (${a.year})`} className="award-media group relative block overflow-hidden border border-line bg-surface-2 md:col-span-7">
+                <img src={a.image} alt={a.alt[locale]} width={a.width} height={a.height} loading="lazy" className="h-full w-full object-cover" />
+                <span className="meta-label absolute left-4 top-4 bg-bg/85 px-2.5 py-1.5 text-signal">{a.rank}</span>
+              </a>
+              <div className="md:col-span-5">
+                <p className="meta-label text-signal">{a.rank} · {a.year}</p>
+                <h3 className="mt-3 font-serif text-3xl text-text">{a.field}</h3>
+                <p className="mt-1.5 text-lg text-text">{a.competition[locale]}</p>
+                <p className="mt-3 text-muted">{a.description[locale]}</p>
+                <dl className="mt-6 divide-y divide-line border-y border-line text-sm">
+                  <div className="flex items-baseline justify-between gap-4 py-3"><dt className="meta-label text-muted">{t.awardOrganizer}</dt><dd className="text-right text-text">{a.organizer}</dd></div>
+                  <div className="flex items-baseline justify-between gap-4 py-3"><dt className="meta-label text-muted">{t.awardDate}</dt><dd className="text-right text-text">{a.date[locale]}</dd></div>
+                  <div className="flex items-baseline justify-between gap-4 py-3"><dt className="meta-label text-muted">{t.awardNumber}</dt><dd className="break-all text-right font-mono text-[13px] text-text">{a.number}</dd></div>
+                </dl>
+                <a href={a.image} target="_blank" rel="noopener noreferrer" className="motion-underline mt-6 inline-flex items-center gap-2 font-sans text-sm font-semibold text-text transition-colors duration-200 hover:text-signal">
+                  {t.viewCertificate} <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
-      <section data-reveal data-scroll-section className="scroll-section mx-auto max-w-[1200px] border-t border-line px-4 py-16 md:px-6 md:py-28" id="kontak"><SectionHead nomor="07" judul={t.contact} /><p className="text-muted">{t.contactLead}</p><a href={`mailto:${site.email}`} className="motion-underline mt-8 block break-all font-serif text-[clamp(2rem,6vw,5rem)] leading-none text-text">{site.email}</a><div className="mt-10 flex flex-wrap gap-5">{site.socials.map((s) => <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-text hover:text-signal"><span>{s.label}</span><ExternalLink size={15} aria-hidden="true" /></a>)}<a href={site.cv} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-text hover:text-signal">{t.downloadCV} <ArrowUpRight size={15} aria-hidden="true" /></a></div></section>
+      <section data-reveal data-scroll-section className="scroll-section mx-auto max-w-[1200px] border-t border-line px-4 py-16 md:px-6 md:py-28" id="tentang"><SectionHead nomor="07" judul={t.about} /><div className="grid gap-12 lg:grid-cols-2"><div data-stagger className="space-y-5 text-lg text-muted">{site.about.paragraphs.map((p, i) => <p key={p} style={{ "--stagger-index": i } as CSSProperties}>{p}</p>)}</div><dl className="divide-y divide-line border-y border-line">{site.about.facts.map((f) => <div key={f.label} className="flex justify-between gap-4 py-4"><dt className="meta-label text-muted">{f.label}</dt><dd className="text-right text-text">{f.value}</dd></div>)}</dl></div></section>
+
+      <section data-reveal data-scroll-section className="scroll-section mx-auto max-w-[1200px] border-t border-line px-4 py-16 md:px-6 md:py-28" id="kontak"><SectionHead nomor="08" judul={t.contact} /><p className="text-muted">{t.contactLead}</p><a href={`mailto:${site.email}`} className="motion-underline mt-8 block break-all font-serif text-[clamp(2rem,6vw,5rem)] leading-none text-text">{site.email}</a><div className="mt-10 flex flex-wrap gap-5">{site.socials.map((s) => <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-text hover:text-signal"><span>{s.label}</span><ExternalLink size={15} aria-hidden="true" /></a>)}<a href={site.cv} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-text hover:text-signal">{t.downloadCV} <ArrowUpRight size={15} aria-hidden="true" /></a></div></section>
       <footer className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-4 border-t border-line px-4 py-8 text-sm text-muted md:px-6"><span>{site.name} · 2026</span><span>{t.builtWith}</span><a href="#beranda" className="hover:text-text">{t.top}</a></footer>
     </>
   );

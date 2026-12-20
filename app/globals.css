@@ -284,6 +284,13 @@
   .karya-card:focus-visible .karya-copy::before { transform: scaleX(1); }
   .karya-card:focus-visible .karya-cta svg { transform: translate3d(2px, -2px, 0); }
 
+  /* Penghargaan: zoom gambar hanya di dalam frame (overflow ter-clip), tanpa modal. */
+  .award-media img { transition: transform 880ms var(--ease-cinematic); }
+  @media (hover: hover) and (pointer: fine) {
+    .award-media:hover img,
+    .award-media:focus-visible img { transform: scale(1.03); }
+  }
+
   /* Navigasi: hover underline signal + indicator arah, active section, pressed state. */
   .nav-link {
     position: relative;
@@ -714,7 +721,10 @@
     .karya-cta,
     .karya-card:hover .karya-cta,
     .karya-card:hover .karya-cta svg,
-    .karya-card:focus-visible .karya-cta svg { transform: none; }
+    .karya-card:focus-visible .karya-cta svg,
+    .award-media img,
+    .award-media:hover img,
+    .award-media:focus-visible img { transform: none; }
     .page-loader { 
       transition-duration: 0.01ms !important;
       opacity: 0 !important; 

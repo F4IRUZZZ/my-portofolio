@@ -10,8 +10,8 @@ import { text } from "@/lib/i18n";
 import { LangToggle } from "./lang-toggle";
 import { ThemeToggle } from "./theme-toggle";
 
-const KEYS = ["home", "projects", "skills", "journey", "about", "contact"] as const;
-const HREFS = ["#beranda", "#karya", "#keahlian", "#perjalanan", "#tentang", "#kontak"];
+const KEYS = ["home", "projects", "skills", "journey", "awards", "about", "contact"] as const;
+const HREFS = ["#beranda", "#karya", "#keahlian", "#perjalanan", "#penghargaan", "#tentang", "#kontak"];
 
 /** Header menempel (PRD §7.7) — perilaku mengecil/sembunyi saat scroll di Fase 5. */
 export function Header({ site, locale: requestedLocale }: { site: Site; locale?: Locale }) {
@@ -96,7 +96,7 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
     return () => document.removeEventListener("keydown", close);
   }, [menuOpen]);
   
-  const labels = [t.home, t.projects, t.skills, t.journey, t.about, t.contact];
+  const labels = [t.home, t.projects, t.skills, t.journey, t.awards, t.about, t.contact];
   const prefix = locale === "en" ? "/en" : "";
   const homeHref = prefix || "/";
   const isHome = locale === "en" ? pathname === "/en" : pathname === "/";
@@ -112,7 +112,7 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
           {site.name}
         </a>
 
-        <nav aria-label={locale === "en" ? "Page sections" : "Bagian halaman"} className="hidden items-center gap-7 lg:flex">
+        <nav aria-label={locale === "en" ? "Page sections" : "Bagian halaman"} className="hidden items-center gap-5 lg:flex xl:gap-7">
           {labels.map((label, i) => {
             const aktif = activeSection === HREFS[i].slice(1);
             return (

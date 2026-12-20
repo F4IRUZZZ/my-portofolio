@@ -86,4 +86,52 @@ export const site: Site = {
     { year: 2026, title: "Aplikasi FamVault", organization: "Proyek pribadi · Next.js · famvault-next.vercel.app", description: "Dashboard keuangan keluarga dengan transaksi, produk, hutang, dan rekap saldo mingguan." },
     { year: 2026, title: "PKL di ITS", organization: "Direktorat Pendidikan Sarjana & Pascasarjana ITS · Feb–Apr 2026", description: "Mengerjakan layanan KTM hilang/rusak berbasis PHP CRUD dan layanan akademik mahasiswa." },
   ],
+  awards: [
+    {
+      rank: "Juara 3",
+      field: "Artificial Intelligence",
+      competition: {
+        id: "Lomba Kompetensi Siswa (LKS) Dikmen Kota Surabaya",
+        en: "Surabaya Student Competency Competition (LKS) Dikmen",
+      },
+      organizer: "MKKS Kota Surabaya",
+      date: { id: "14–16 Desember 2026", en: "14–16 December 2026" },
+      number: "50.500.5.7.10 / 6667 / 101.6.25 / 2026",
+      year: 2026,
+      image: "/img/awards/piagam-lks-desember-2026.jpg",
+      width: 2000,
+      height: 1414,
+      alt: {
+        id: "Piagam penghargaan Juara 3 Artificial Intelligence LKS Dikmen Kota Surabaya, Desember 2026",
+        en: "Certificate for 3rd place in Artificial Intelligence at the Surabaya LKS Dikmen competition, December 2026",
+      },
+      description: {
+        id: "Piagam penghargaan Juara 3 bidang Artificial Intelligence untuk SMKN 10 Surabaya pada LKS Dikmen Kota Surabaya, diterbitkan di Surabaya pada 16 Desember 2026.",
+        en: "Certificate of 3rd place in Artificial Intelligence for SMKN 10 Surabaya at the Surabaya LKS Dikmen competition, issued in Surabaya on 16 December 2026.",
+      },
+    },
+    {
+      rank: "Juara 3",
+      field: "Artificial Intelligence",
+      competition: {
+        id: "Lomba Kompetensi Siswa (LKS) Dikmen Kota Surabaya",
+        en: "Surabaya Student Competency Competition (LKS) Dikmen",
+      },
+      organizer: "MKKS Kota Surabaya",
+      date: { id: "9–11 Februari 2026", en: "9–11 February 2026" },
+      number: "29 / 000.6.5.6 / 0720 / 101.6.25 / 2026",
+      year: 2026,
+      image: "/img/awards/piagam-lks-februari-2026.jpg",
+      width: 2027,
+      height: 1475,
+      alt: {
+        id: "Foto piagam penghargaan Juara 3 Artificial Intelligence LKS Dikmen Kota Surabaya, Februari 2026",
+        en: "Photo of the 3rd place Artificial Intelligence certificate from the Surabaya LKS Dikmen competition, February 2026",
+      },
+      description: {
+        id: "Piagam penghargaan Juara 3 bidang Artificial Intelligence untuk SMKN 10 Surabaya pada LKS Dikmen Kota Surabaya, diterbitkan di Surabaya pada 11 Februari 2026.",
+        en: "Certificate of 3rd place in Artificial Intelligence for SMKN 10 Surabaya at the Surabaya LKS Dikmen competition, issued in Surabaya on 11 February 2026.",
+      },
+    },
+  ],
 };
