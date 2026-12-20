@@ -108,7 +108,7 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
 
       <section ref={karyaSectionRef} data-reveal data-scroll-section className="karya-section scroll-section border-t border-line" id="karya" aria-label={t.projects}>
         <div className="karya-sticky">
-          <div className="mx-auto w-full max-w-[1200px] px-4 md:px-6">
+          <div className="karya-head">
             <SectionHead nomor="03" judul={t.projects} catatan={locale === "en" ? `${totalKarya} featured projects` : `${totalKarya} proyek unggulan`} />
           </div>
           <div className="karya-viewport">
@@ -119,18 +119,19 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
                   key={p.frontmatter.slug}
                   onFocus={() => fokusKarya(i)}
                   aria-label={`${t.viewProject}: ${p.frontmatter.title}`}
-                  className={`karya-card interactive-hover group overflow-hidden rounded-[2px] border border-line bg-surface focus-visible:-translate-y-0.5 ${i === karyaAktif ? "is-active" : ""}`}
+                  className={`karya-card interactive-hover group overflow-hidden rounded-[2px] border border-line bg-surface focus-visible:-translate-y-0.5 lg:overflow-visible lg:border-transparent lg:bg-transparent lg:shadow-none ${i === karyaAktif ? "is-active" : ""}`}
                 >
-                  <div className="project-media relative aspect-[16/10] overflow-hidden bg-surface-2">
+                  <div className="karya-card-inner">
+                  <div className="project-media karya-media relative aspect-[3/2] overflow-hidden border border-line bg-surface-2">
                     <img src={p.frontmatter.cover} alt="" width={1600} height={1000} loading={i === 0 ? "eager" : "lazy"} className="h-full w-full object-cover" />
                     <span className="meta-label absolute left-4 top-4 text-text/90">{String(i + 1).padStart(2, "0")}</span>
                   </div>
-                  <div className="project-copy relative bg-surface p-6">
+                  <div className="project-copy karya-copy relative bg-surface p-6 md:bg-transparent md:p-0">
                     <div className="meta-label flex justify-between text-muted">
                       <span>{p.frontmatter.type}</span>
                       <span>{String(p.frontmatter.year)}</span>
                     </div>
-                    <h3 className="mt-5 font-serif text-3xl text-text">{p.frontmatter.title}</h3>
+                    <h3 className="mt-5 font-serif text-3xl text-text lg:text-[2.75rem] lg:leading-[1.05]">{p.frontmatter.title}</h3>
                     <p className="mt-3 text-muted">{p.frontmatter.summary[locale]}</p>
                     <div className="mt-5 flex flex-wrap gap-2">
                       {p.frontmatter.stack.slice(0, 3).map((s) => (
@@ -141,11 +142,12 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
                       {t.viewProject} <ArrowUpRight size={16} aria-hidden="true" />
                     </span>
                   </div>
+                  </div>
                 </a>
               ))}
             </div>
           </div>
-          <div className="mx-auto flex w-full max-w-[1200px] items-center gap-4 px-4 md:px-6" aria-hidden="true">
+          <div className="karya-foot flex items-center gap-4" aria-hidden="true">
             <span className="karya-counter meta-label text-muted"><span className="text-signal">{String(karyaAktif + 1).padStart(2, "0")}</span> / {String(totalKarya).padStart(2, "0")}</span>
             <span className="karya-progress"><span className="karya-progress-fill" /></span>
             <span className="karya-hint meta-label text-muted">{locale === "en" ? "Keep scrolling" : "Lanjutkan scroll"}</span>
