@@ -17,3 +17,6 @@ assets/fonts/src/
 
 # Lainnya
 .DS_Store
+
+.vercel
+.env*
