@@ -8,7 +8,7 @@ import type { Site } from "./schema";
 export const DATA_CONTOH = false;
 
 export const site: Site = {
-  name: "Alfairuz Atthariq Patria",
+  name: "Alfairuz Atthariq Satria",
   role: "Junior Software Engineer / Fullstack Developer",
   positioning: {
     id: "Membangun aplikasi web yang rapi, cepat, dan mudah dirawat untuk kebutuhan nyata",
@@ -29,7 +29,7 @@ export const site: Site = {
     en: "Artificial intelligence and machine learning",
   },
   email: "alfairuzatthariqs@gmail.com",
-  cv: "/cv/alfairuz-atthariq-patria-2026.pdf",
+  cv: "/cv/alfairuz-atthariq-satria-2026.pdf",
   socials: [
     {
       label: "GitHub",
