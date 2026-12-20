@@ -49,7 +49,8 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
   const labels = [t.home, t.projects, t.skills, t.journey, t.about, t.contact];
   const prefix = locale === "en" ? "/en" : "";
   const homeHref = prefix || "/";
-  const hrefs = HREFS.map((href) => `${prefix || ""}/${href}`.replace("/#", "#"));
+  const isHome = locale === "en" ? pathname === "/en" : pathname === "/";
+  const hrefs = HREFS.map((href) => (isHome ? href : `${prefix}/${href}`));
 
   return (
     <header className={`sticky top-0 z-40 border-b border-line bg-bg/95 transition-transform duration-[240ms] ease-in-out ${hidden ? "-translate-y-full" : "translate-y-0"}`}>

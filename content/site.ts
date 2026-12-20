@@ -1,69 +1,62 @@
 import type { Site } from "./schema";
 
 /**
- * ⚠️ DATA CONTOH — bukan identitas asli.
- * File ini sengaja berisi data contoh terstruktur untuk Fase 1 (fondasi).
- * Sebelum rilis (Fase 6), ganti SELURUH isinya dengan data asli pemilik
- * lalu set DATA_CONTOH = false. Loader menolak build rilis
- * (MYPORT_RELEASE=1) selama flag ini masih true.
+ * Data asli pemilik (Fase 6, issue #13) — disusun dari dokumentasi sertifikat,
+ * piagam, dan repositori publik pemilik. Koreksi pemilik tetap dimungkinkan
+ * (lokasi, status, dan teks manifesto adalah draf yang perlu ditinjau).
  */
-export const DATA_CONTOH = true;
+export const DATA_CONTOH = false;
 
 export const site: Site = {
-  name: "Nama Kamu",
+  name: "Alfairuz Atthariq Satria",
   role: "Junior Software Engineer / Fullstack Developer",
   positioning: {
-    id: "Membangun aplikasi web yang rapi, cepat, dan mudah dirawat.",
-    en: "Building web applications that are tidy, fast, and easy to maintain.",
+    id: "Membangun aplikasi web yang rapi, cepat, dan mudah dirawat untuk kebutuhan nyata",
+    en: "Building tidy, fast web applications that stay easy to maintain for real needs",
   },
   status: {
     id: "Terbuka untuk magang dan proyek freelance",
     en: "Open to internships and freelance projects",
   },
-  location: "Kota, Provinsi",
-  institution: "Institusi Pendidikan — Jurusan, Angkatan 20XX",
+  location: "Surabaya, Jawa Timur",
+  institution: "SMKN 10 Surabaya — Rekayasa Perangkat Lunak",
   focus: {
     id: "Aplikasi web fullstack",
     en: "Fullstack web applications",
   },
   learning: {
-    id: "PostgreSQL dan pengujian otomatis",
-    en: "PostgreSQL and automated testing",
+    id: "Kecerdasan buatan dan pembelajaran mesin",
+    en: "Artificial intelligence and machine learning",
   },
-  email: "halo@domainkamu.id",
-  cv: "/cv/nama-kamu-2026.pdf",
+  email: "alfairuzatthariqs@gmail.com",
+  cv: "/cv/alfairuz-atthariq-satria-2026.pdf",
   socials: [
     {
       label: "GitHub",
       url: "https://github.com/F4IRUZZZ",
       handle: "@F4IRUZZZ",
     },
-    {
-      label: "LinkedIn",
-      url: "https://www.linkedin.com/",
-      handle: "nama-kamu",
-    },
   ],
   pillars: [
     {
       title: { id: "Web", en: "Web" },
       desc: {
-        id: "Antarmuka Next.js yang ringan dan terbaca jelas di semua ukuran layar.",
-        en: "Lightweight Next.js interfaces that stay clear on every screen size.",
+        id: "Antarmuka Next.js dan PHP yang ringan dan terbaca jelas di semua ukuran layar.",
+        en: "Lightweight Next.js and PHP interfaces that stay clear on every screen size.",
       },
     },
     {
       title: { id: "Data", en: "Data" },
       desc: {
-        id: "Model data dan SQL yang sederhana, tervalidasi, dan gampang diubah.",
-        en: "Simple data models and SQL that are validated and easy to change.",
+        id: "CRUD dan alur layanan yang sederhana, tervalidasi, dan gampang diubah.",
+        en: "CRUD flows and service processes that are simple, validated, and easy to change.",
       },
     },
     {
-      title: { id: "Alur", en: "Flow" },
+      title: { id: "AI", en: "AI" },
       desc: {
-        id: "Git, issue, dan pull request rapi agar pekerjaan bisa ditelusuri.",
-        en: "Tidy Git, issues, and pull requests so work stays traceable.",
+        id: "Eksperimen kecerdasan buatan tingkat kota: klasifikasi dan otomasi tugas berulang.",
+        en: "City-level AI experiments: classification and automation of repetitive tasks.",
       },
     },
   ],
@@ -73,25 +66,24 @@ export const site: Site = {
   },
   about: {
     paragraphs: [
-      "Saya belajar rekayasa perangkat lunak dan mengerjakan situs untuk kebutuhan nyata: sekolah, komunitas, dan warung di sekitar.",
-      "Bagian yang paling saya sukai bukan menulis kode pertama, melainkan merapikan alur sampai orang lain bisa memakainya tanpa diajari.",
+      "Saya siswa Rekayasa Perangkat Lunak di SMKN 10 Surabaya. Pada awal 2026 saya menjalani PKL di Direktorat Pendidikan Sarjana dan Pascasarjana ITS, mengerjakan layanan KTM pengganti berbasis PHP CRUD untuk kebutuhan akademik nyata.",
+      "Di luar sekolah saya membangun FamVault untuk keuangan keluarga dan Izin Satset untuk layanan perizinan bangunan. Bagian yang paling saya sukai adalah merapikan alur sampai orang lain bisa memakainya tanpa diajari.",
     ],
     facts: [
-      { label: "Lokasi", value: "Kota, Provinsi" },
-      { label: "Fokus", value: "Fullstack web" },
-      { label: "Sedang belajar", value: "Pengujian & CI" },
+      { label: "Lokasi", value: "Surabaya, Jawa Timur" },
+      { label: "Institusi", value: "SMKN 10 Surabaya — RPL" },
+      { label: "Sedang belajar", value: "Kecerdasan buatan" },
     ],
   },
   skills: [
-    { name: "Bahasa & Framework", context: "Fondasi aplikasi web", items: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Node.js", "PHP"] },
-    { name: "Basis Data", context: "Data yang terstruktur", items: ["PostgreSQL", "MySQL", "Prisma"] },
-    { name: "Alat & Alur Kerja", context: "Kerja yang bisa ditelusuri", items: ["Git", "GitHub", "Figma", "Vercel"] },
-    { name: "Sedang Dipelajari", context: "Menambah kedalaman teknis", items: ["Docker", "Pengujian otomatis"] },
+    { name: "Bahasa & Framework", context: "Fondasi aplikasi web", items: ["TypeScript", "Next.js", "React", "PHP"] },
+    { name: "Antarmuka & Data", context: "Tampilan dan alur layanan", items: ["Tailwind CSS", "Dashboard", "CRUD"] },
+    { name: "Alat & Alur Kerja", context: "Pekerjaan yang bisa ditelusuri", items: ["Git", "GitHub", "Vercel"] },
+    { name: "Sedang Dipelajari", context: "Menambah kedalaman teknis", items: ["Kecerdasan buatan", "Pengujian otomatis"] },
   ],
   journey: [
-    { year: 2026, title: "Magang pengembangan web", organization: "PT Contoh · 3 bulan · tim produk", description: "Mengerjakan fitur web dari basis data sampai antarmuka." },
-    { year: 2025, title: "Proyek klien pertama", organization: "Sistem izin sekolah · 6 minggu", description: "Mengganti rekap manual dengan alur persetujuan digital." },
-    { year: 2025, title: "Juara harapan lomba web design", organization: "Tingkat kabupaten", description: "Menyusun antarmuka informasi dengan fokus keterbacaan." },
-    { year: 2024, title: "Mulai belajar rekayasa perangkat lunak", organization: "Sekolah · Jurusan RPL", description: "Membangun dasar pemrograman, basis data, dan Git." },
+    { year: 2026, title: "Juara 3 LKS Artificial Intelligence", organization: "LKS Dikmen Kota Surabaya · tingkat kota", description: "Finalis tiga besar bidang kecerdasan buatan pada Lomba Kompetensi Siswa Dikmen Kota Surabaya 2026." },
+    { year: 2026, title: "Aplikasi FamVault", organization: "Proyek pribadi · Next.js · famvault-next.vercel.app", description: "Dashboard keuangan keluarga dengan transaksi, produk, hutang, dan rekap saldo mingguan." },
+    { year: 2026, title: "PKL di ITS", organization: "Direktorat Pendidikan Sarjana & Pascasarjana ITS · Feb–Apr 2026", description: "Mengerjakan layanan KTM hilang/rusak berbasis PHP CRUD dan layanan akademik mahasiswa." },
   ],
 };

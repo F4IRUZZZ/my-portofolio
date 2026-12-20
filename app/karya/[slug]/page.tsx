@@ -29,9 +29,10 @@ function renderMDXBody(body: string) {
   });
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   const semua = getProjects();
-  const project = semua.find((d) => d.frontmatter.slug === params.slug);
+  const project = semua.find((d) => d.frontmatter.slug === slug);
   const site = getSite();
   if (!project) return {};
   const fm = project.frontmatter;
@@ -47,11 +48,13 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   };
 }
 
-export default function ProjectPage({ params, searchParams }: { params: { slug: string }; searchParams?: { locale?: string } }) {
-  const locale = (searchParams?.locale as Locale) || "id";
+export default async function ProjectPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ locale?: string }> }) {
+  const { slug } = await params;
+  const sp = await searchParams;
+  const locale = (sp?.locale as Locale) || "id";
   const t = text(locale);
   const semua = getProjects();
-  const project = semua.find((d) => d.frontmatter.slug === params.slug);
+  const project = semua.find((d) => d.frontmatter.slug === slug);
   if (!project) notFound();
 
   const fm = project.frontmatter;
@@ -63,7 +66,7 @@ export default function ProjectPage({ params, searchParams }: { params: { slug: 
   return (
     <article className="mx-auto max-w-[1200px] px-4 py-16 md:px-6 md:py-28 lg:py-36">
       <nav className="mb-10 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
-        <a href={en ? "/en/#karya" : "#karya"} className="hover:text-text">{t.all}<span className="mx-2" aria-hidden="true">›</span></a>
+        <a href={en ? "/en/#karya" : "/#karya"} className="hover:text-text">{t.all}<span className="mx-2" aria-hidden="true">›</span></a>
         <span>{fm.title}</span>
       </nav>
 
@@ -124,12 +127,12 @@ export default function ProjectPage({ params, searchParams }: { params: { slug: 
 
       {(sebelumnya != null || berikutnya != null) && (
         <nav className="mt-20 border-t border-line pt-10 grid grid-cols-2 gap-0">
-          {sebelumnya ? (<a href={en ? `/en/karya/${sebelumnya.frontmatter.slug}` : `/karya/${sebelumnya.frontmatter.slug}`} className="flex flex-col gap-2 hover:text-text"><span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">{t.previous}</span><span className="font-serif text-3xl text-text">{sebelumnya.frontmatter.title}</span></a>) : null}
-          {berikutnya ? (<a href={en ? `/en/karya/${berikutnya.frontmatter.slug}` : `/karya/${berikutnya.frontmatter.slug}`} className="flex flex-col gap-2 items-end text-right hover:text-text"><span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">{t.next}</span><span className="font-serif text-3xl text-text">{berikutnya.frontmatter.title}</span></a>) : null}
+          {sebelumnya ? (<a href={en ? `/en/work/${sebelumnya.frontmatter.slug}` : `/karya/${sebelumnya.frontmatter.slug}`} className="flex flex-col gap-2 hover:text-text"><span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">{t.previous}</span><span className="font-serif text-3xl text-text">{sebelumnya.frontmatter.title}</span></a>) : null}
+          {berikutnya ? (<a href={en ? `/en/work/${berikutnya.frontmatter.slug}` : `/karya/${berikutnya.frontmatter.slug}`} className="flex flex-col gap-2 items-end text-right hover:text-text"><span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">{t.next}</span><span className="font-serif text-3xl text-text">{berikutnya.frontmatter.title}</span></a>) : null}
         </nav>
       )}
 
-      <a href={en ? "/en/#karya" : "#karya"} className="mt-20 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-text hover:text-signal border-b border-transparent hover:border-signal pb-1">{t.back}</a>
+      <a href={en ? "/en/#karya" : "/#karya"} className="mt-20 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-text hover:text-signal border-b border-transparent hover:border-signal pb-1">{t.back}</a>
     </article>
   );
 }
