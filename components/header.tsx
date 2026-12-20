@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import type { Site } from "@/content/schema";
@@ -112,7 +113,7 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
           {site.name}
         </a>
 
-        <nav aria-label={locale === "en" ? "Page sections" : "Bagian halaman"} className="hidden items-center gap-5 lg:flex xl:gap-7">
+        <nav aria-label={locale === "en" ? "Page sections" : "Bagian halaman"} className="hidden items-center gap-4 lg:flex xl:gap-5">
           {labels.map((label, i) => {
             const aktif = activeSection === HREFS[i].slice(1);
             return (
@@ -129,6 +130,10 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
           })}
         </nav>
 
+        <nav aria-label={locale === "en" ? "Resources" : "Lainnya"} className="hidden items-center gap-4 lg:flex">
+          <Link href={locale === "en" ? "/en/notes" : "/catatan"} className="nav-link meta-label">{locale === "en" ? "Notes" : "Catatan"}</Link>
+          <Link href={locale === "en" ? "/en/certificates" : "/sertifikat"} className="nav-link meta-label">{locale === "en" ? "Certificates" : "Sertifikat"}</Link>
+        </nav>
         <div className="flex items-center gap-2">
           <LangToggle />
           <ThemeToggle />

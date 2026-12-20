@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { Header } from "@/components/header";
+import { Analytics } from "@/components/analytics";
 import { PageLoader } from "@/components/page-loader";
 import { ScrollProgressBar } from "@/components/scroll-progress-bar";
 import { PageTransition } from "@/components/page-transition";
@@ -64,12 +66,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   const site = getSite();
 
   return (
-    <html lang="id" data-theme="dark" suppressHydrationWarning className={kelasFont}>
+    <html lang="id" data-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning className={kelasFont}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: skripTema }} />
       </head>
       <body className="font-sans antialiased">
         <PageLoader />
+        <Analytics />
         <ScrollProgressBar />
         <a
           href="#konten"
@@ -78,9 +81,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Lewati ke konten utama
         </a>
         <Header site={site} />
-        <main id="konten">
-          <PageTransition>{children}</PageTransition>
-        </main>
+        <main id="konten">{children}</main>
+        <footer className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-4 border-t border-line px-4 py-8 text-sm text-muted md:px-6">
+          <span>{site.name} · 2026</span>
+          <div className="flex gap-4">
+             <Link href="/catatan" className="hover:text-text">Catatan</Link>
+             <Link href="/sertifikat" className="hover:text-text">Sertifikat</Link>
+          </div>
+        </footer>
       </body>
     </html>
   );
