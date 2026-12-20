@@ -119,7 +119,7 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
                   key={p.frontmatter.slug}
                   onFocus={() => fokusKarya(i)}
                   aria-label={`${t.viewProject}: ${p.frontmatter.title}`}
-                  className={`karya-card interactive-hover group overflow-hidden rounded-[2px] border border-line bg-surface focus-visible:-translate-y-0.5 lg:overflow-visible lg:border-transparent lg:bg-transparent lg:shadow-none ${i === karyaAktif ? "is-active" : ""}`}
+                  className={`karya-card group overflow-hidden rounded-[2px] border border-line bg-surface hover:border-signal focus-visible:border-signal lg:bg-transparent ${i === karyaAktif ? "is-active" : ""}`}
                 >
                   <div className="karya-card-inner">
                   <div className="project-media karya-media relative aspect-[16/10] overflow-hidden border border-line bg-surface-2">
@@ -138,7 +138,7 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
                         <span key={s} className="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">{s}</span>
                       ))}
                     </div>
-                    <span className="mt-5 inline-flex items-center gap-2 font-sans text-sm font-semibold text-text">
+                    <span className="karya-cta mt-5 inline-flex items-center gap-2 font-sans text-sm font-semibold text-text group-hover:text-signal group-focus-visible:text-signal">
                       {t.viewProject} <ArrowUpRight size={15} aria-hidden="true" />
                     </span>
                   </div>
