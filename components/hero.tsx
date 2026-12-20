@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import type { Site } from "@/content/schema";
 import type { Locale } from "@/lib/i18n";
+import { Award } from "lucide-react";
 import { text } from "@/lib/i18n";
 
 /**
@@ -43,7 +44,7 @@ export function Hero({ site, locale = "id" }: { site: Site; locale?: Locale }) {
       <div className="relative mx-auto grid max-w-[1200px] gap-12 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-12 lg:gap-10">
         <div className={`lg:col-span-7 ${mounted ? "animate-hero-content" : "opacity-0"}`}>
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5" style={{ animationDelay: "120ms" }}>
-            <span className="h-2 w-2 rounded-full bg-signal" aria-hidden="true" />
+            <span className="hero-status-dot h-2 w-2 rounded-full bg-signal" aria-hidden="true" />
             <span className="meta-label text-muted">{site.status[locale]}</span>
           </p>
 
@@ -60,7 +61,7 @@ export function Hero({ site, locale = "id" }: { site: Site; locale?: Locale }) {
           <div className="mt-10 flex flex-wrap items-center gap-3" style={{ animationDelay: "520ms" }}>
             <a
               href="#karya"
-              className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-signal px-6 font-sans text-base font-semibold text-on-signal transition-transform duration-[160ms] ease-out hover:-translate-y-px"
+              className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-signal px-6 font-sans text-base font-semibold text-on-signal transition-transform duration-[160ms] ease-out hover:-translate-y-px active:translate-y-0"
             >
               {t.view}
               <span className="font-mono" aria-hidden="true">
@@ -71,7 +72,7 @@ export function Hero({ site, locale = "id" }: { site: Site; locale?: Locale }) {
               href={site.cv}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-[2px] border border-line px-6 font-sans text-base font-medium text-text transition-colors duration-[160ms] ease-out hover:border-signal hover:text-signal"
+              className="inline-flex h-12 items-center gap-2 rounded-[2px] border border-line px-6 font-sans text-base font-medium text-text transition-colors duration-[160ms] ease-out hover:border-signal hover:text-signal active:bg-surface-2"
             >
               {t.cv}
               <span className="font-mono" aria-hidden="true">
@@ -79,6 +80,11 @@ export function Hero({ site, locale = "id" }: { site: Site; locale?: Locale }) {
               </span>
             </a>
           </div>
+
+          <a href="#penghargaan" className="motion-underline mt-6 inline-flex items-center gap-2 font-sans text-sm font-semibold text-muted transition-colors duration-200 hover:text-signal" style={{ animationDelay: "620ms" }}>
+            <Award size={15} aria-hidden="true" />
+            {t.awards} · {site.awards.length} · 2026
+          </a>
         </div>
 
         <aside className={`self-start rounded-[2px] border border-line bg-surface p-6 lg:col-span-5 lg:mt-16 ${mounted ? "animate-hero-panel" : "opacity-0"}`} style={{ animationDelay: "620ms" }}>

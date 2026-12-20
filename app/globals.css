@@ -725,6 +725,7 @@
     .award-media img,
     .award-media:hover img,
     .award-media:focus-visible img { transform: none; }
+    .hero-status-dot { animation: none; }
     .page-loader { 
       transition-duration: 0.01ms !important;
       opacity: 0 !important; 
@@ -753,6 +754,15 @@
     text-transform: uppercase;
     font-variant-ligatures: none;
     font-weight: 400;
+  }
+
+  /* Titik status (hero & About): denyut halus; dimatikan total di reduced-motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-status-dot { animation: status-pulse 2.6s var(--ease-in-out) infinite; }
+  }
+  @keyframes status-pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 45%, transparent); }
+    50% { opacity: 0.75; box-shadow: 0 0 0 5px color-mix(in srgb, var(--signal) 0%, transparent); }
   }
 
   /* Butiran halus latar hero (PRD §5.1) — SVG noise kecil, bukan gambar besar. */

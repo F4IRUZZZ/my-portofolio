@@ -95,6 +95,7 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
     };
   }, []);
   const t = text(locale);
+  const statusLabel = { released: t.statusReleased, client: t.statusClient, prototype: t.statusPrototype, wip: t.statusWip } as const;
   return (
     <>
       <section data-reveal data-scroll-section className="scroll-section mx-auto max-w-[1200px] border-t border-line px-4 py-16 md:px-6 md:py-28">
@@ -138,6 +139,10 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
                         <span key={s} className="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">{s}</span>
                       ))}
                     </div>
+                    <p className="meta-label mt-4 flex items-center gap-2 text-muted">
+                      <span className={`h-1.5 w-1.5 rounded-full ${p.frontmatter.status === "released" ? "bg-signal" : "bg-muted/50"}`} aria-hidden="true" />
+                      {statusLabel[p.frontmatter.status]}
+                    </p>
                     <span className="karya-cta mt-5 inline-flex items-center gap-2 font-sans text-sm font-semibold text-text group-hover:text-signal group-focus-visible:text-signal">
                       {t.viewProject} <ArrowUpRight size={15} aria-hidden="true" />
                     </span>
@@ -160,7 +165,25 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
         <div className="border-t border-line">{site.skills.map((d, i) => { const buka = terbuka === i; return <div key={d.name} className="border-b border-line"><button type="button" aria-expanded={buka} aria-controls={`domain-${i}`} onClick={() => setTerbuka(buka ? null : i)} className="flex min-h-20 w-full items-center gap-4 text-left"><span className="meta-label text-signal">0{i + 1}</span><span className="flex-1 text-lg font-medium text-text">{d.name}</span><span className="meta-label hidden text-muted sm:block">{String(d.items.length).padStart(2, "0")} item</span><ChevronDown size={20} className={`text-muted transition-transform duration-[240ms] ${buka ? "rotate-180" : ""}`} aria-hidden="true" /></button><div id={`domain-${i}`} role="region" className="accordion-panel" data-open={buka}><div><div className="pb-6 pl-10"><p className="mb-4 text-sm text-muted">{d.context}</p><div className="flex flex-wrap gap-2">{d.items.map((x) => <span key={x} className="rounded-full border border-line px-3 py-1.5 text-sm text-muted">{x}</span>)}</div></div></div></div></div>; })}</div>
       </section>
 
-      <section data-reveal data-scroll-section className="scroll-section mx-auto max-w-[1200px] border-t border-line px-4 py-16 md:px-6 md:py-28" id="perjalanan"><SectionHead nomor="05" judul={t.journey} /><div className="timeline-line border-l border-line pl-6 md:ml-6 md:pl-10">{site.journey.map((item, idx) => <article key={`${item.year}-${item.title}`} style={{ "--journey-index": idx } as CSSProperties} className="journey-item relative border-b border-line py-6 first:pt-0 last:border-0"><span className="absolute -left-[2.05rem] top-7 h-2 w-2 rounded-full bg-signal first:top-1 md:-left-[2.9rem]" /><span className="meta-label text-signal">{item.year}</span><h3 className="mt-2 text-xl text-text">{item.title}</h3><p className="mt-1 text-muted">{item.organization}</p><p className="mt-2 text-sm text-muted">{item.description}</p></article>)}</div></section>
+      <section data-reveal data-scroll-section className="scroll-section mx-auto max-w-[1200px] border-t border-line px-4 py-16 md:px-6 md:py-28" id="perjalanan">
+        <SectionHead nomor="05" judul={t.journey} />
+        <div className="timeline-line border-l border-line pl-6 md:ml-6 md:pl-10">
+          {site.journey.map((item, idx) => (
+            <article key={`${item.year}-${item.title}`} style={{ "--journey-index": idx } as CSSProperties} className="journey-item group relative border-b border-line py-6 first:pt-0 last:border-0">
+              <span className="absolute -left-[2.05rem] top-7 h-2 w-2 rounded-full bg-signal first:top-1 md:-left-[2.9rem]" />
+              <p className="font-serif text-xl leading-none text-signal">{item.year}</p>
+              <h3 className="mt-2 text-xl text-text transition-colors duration-200 group-hover:text-signal">{item.title}</h3>
+              <p className="mt-1 text-muted">{item.organization}</p>
+              <p className="mt-2 max-w-[62ch] text-sm text-muted">{item.description}</p>
+              {item.title.includes("LKS") && (
+                <a href="#penghargaan" className="motion-underline mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-text transition-colors duration-200 hover:text-signal">
+                  {t.viewCertificate} <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section data-reveal data-scroll-section className="scroll-section mx-auto max-w-[1200px] border-t border-line px-4 py-16 md:px-6 md:py-28" id="penghargaan">
         <SectionHead nomor="06" judul={t.awards} catatan={locale === "en" ? `${site.awards.length} awards · 2026` : `${site.awards.length} penghargaan · 2026`} />
@@ -190,7 +213,7 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
         </div>
       </section>
 
-      <section data-reveal data-scroll-section className="scroll-section mx-auto max-w-[1200px] border-t border-line px-4 py-16 md:px-6 md:py-28" id="tentang"><SectionHead nomor="07" judul={t.about} /><div className="grid gap-12 lg:grid-cols-2"><div data-stagger className="space-y-5 text-lg text-muted">{site.about.paragraphs.map((p, i) => <p key={p} style={{ "--stagger-index": i } as CSSProperties}>{p}</p>)}</div><dl className="divide-y divide-line border-y border-line">{site.about.facts.map((f) => <div key={f.label} className="flex justify-between gap-4 py-4"><dt className="meta-label text-muted">{f.label}</dt><dd className="text-right text-text">{f.value}</dd></div>)}</dl></div></section>
+      <section data-reveal data-scroll-section className="scroll-section mx-auto max-w-[1200px] border-t border-line px-4 py-16 md:px-6 md:py-28" id="tentang"><SectionHead nomor="07" judul={t.about} /><div className="grid gap-12 lg:grid-cols-2"><div data-stagger className="space-y-5 text-lg text-muted">{site.about.paragraphs.map((p, i) => <p key={p} style={{ "--stagger-index": i } as CSSProperties}>{p}</p>)}<p className="flex flex-wrap items-center gap-x-2.5 gap-y-2 pt-2 text-base text-text"><span className="hero-status-dot h-2 w-2 rounded-full bg-signal" aria-hidden="true" />{site.status[locale]}<a href="#kontak" className="motion-underline inline-flex items-center gap-1 font-semibold text-text transition-colors duration-200 hover:text-signal">{t.contact}<ArrowUpRight size={14} aria-hidden="true" /></a></p></div><dl className="divide-y divide-line border-y border-line">{site.about.facts.map((f) => <div key={f.label} className="flex justify-between gap-4 py-4"><dt className="meta-label text-muted">{f.label}</dt><dd className="text-right text-text">{f.value}</dd></div>)}</dl></div></section>
 
       <section data-reveal data-scroll-section className="scroll-section mx-auto max-w-[1200px] border-t border-line px-4 py-16 md:px-6 md:py-28" id="kontak"><SectionHead nomor="08" judul={t.contact} /><p className="text-muted">{t.contactLead}</p><a href={`mailto:${site.email}`} className="motion-underline mt-8 block break-all font-serif text-[clamp(2rem,6vw,5rem)] leading-none text-text">{site.email}</a><div className="mt-10 flex flex-wrap gap-5">{site.socials.map((s) => <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-text hover:text-signal"><span>{s.label}</span><ExternalLink size={15} aria-hidden="true" /></a>)}<a href={site.cv} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-text hover:text-signal">{t.downloadCV} <ArrowUpRight size={15} aria-hidden="true" /></a></div></section>
       <footer className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-4 border-t border-line px-4 py-8 text-sm text-muted md:px-6"><span>{site.name} · 2026</span><span>{t.builtWith}</span><a href="#beranda" className="hover:text-text">{t.top}</a></footer>
