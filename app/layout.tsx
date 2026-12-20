@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Header } from "@/components/header";
 import { PageLoader } from "@/components/page-loader";
 import { ScrollProgressBar } from "@/components/scroll-progress-bar";
+import { PageTransition } from "@/components/page-transition";
 import { getSite } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 import "./globals.css";
@@ -77,7 +78,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Lewati ke konten utama
         </a>
         <Header site={site} />
-        <main id="konten">{children}</main>
+        <main id="konten">
+          <PageTransition>{children}</PageTransition>
+        </main>
       </body>
     </html>
   );
