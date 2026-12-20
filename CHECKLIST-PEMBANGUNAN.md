@@ -169,11 +169,11 @@ Keluaran fase: nyaman di 360px–desktop, keyboard-friendly, reduced-motion diho
 
 Keluaran fase: placeholder terganti konten asli, audit final lolos, siap rilis. **Bagian ini membutuhkan data dari pemilik** (tidak menghalangi Fase 0–5).
 
-- [ ] Pemilik menyediakan: nama tampilan final, lokasi, institusi, email, tautan sosial media, isi manifesto & pilar, daftar proyek asli + gambarnya, PDF CV.
-- [ ] Ganti seluruh data contoh di `content/site.ts` & MDX; pastikan validator menolak placeholder yang tertinggal.
-- [ ] Audit Lighthouse mobile (target PRD §14: ≥90; font total ≤140 KB; JS awal ≤120 KB gzip).
-- [ ] Semua skrip verifikasi yang ada di repo dijalankan; `npx tsc --noEmit`; `npm run build`.
-- [ ] Pemeriksaan PDC: repo ini terdeteksi sebagai proyek aktif yang benar (bukan duplikat baris lama).
+- [x] Pemilik menyediakan: nama tampilan final, lokasi, institusi, email, tautan sosial media, isi manifesto & pilar, daftar proyek asli + gambarnya, PDF CV. → Dari `DOKUMENTASI PORTOFOLIO` (piagam LKS AI, sertifikat PKL ITS, 3 screenshot proyek) + email terverifikasi git/GitHub; CV PDF dibuat satu halaman dari bukti sertifikat (perlu ditinjau pemilik).
+- [x] Ganti seluruh data contoh di `content/site.ts` & MDX; pastikan validator menolak placeholder yang tertinggal. → `DATA_CONTOH=false`; 5 MDX contoh diganti 3 proyek asli (Layanan KTM Pengganti/WIP, FamVault, Izin Satset) + cover galeri `.webp` dari screenshot asli; build `MYPORT_RELEASE=1` hijau. Perbaikan QA: `params`/`searchParams` async di halaman detail ID/EN (sebelumnya 404 di Next 16).
+- [ ] Audit Lighthouse mobile (target PRD §14: ≥90; font total ≤140 KB; JS awal ≤120 KB gzip). → Skor mobile: Performance 96, Accessibility 100, Best Practices 96, SEO 100; font 108,4 KiB OK. **Temuan terbuka:** JS awal 147,7 KB transfer > anggaran 120 KB gzip (runtime React/Next) — belum dioptimalkan.
+- [x] Semua skrip verifikasi yang ada di repo dijalankan; `npx tsc --noEmit`; `npm run build`. → typecheck bersih, build + build rilis hijau, `verify:fonts` ALL-OK; screenshot 360/tablet/desktop × gelap/terang (ID) + desktop terang (EN) tanpa overflow horizontal; route detail 200, slug tak dikenal 404, CV & cover 200.
+- [x] Pemeriksaan PDC: repo ini terdeteksi sebagai proyek aktif yang benar (bukan duplikat baris lama). → Repo `F4IRUZZZ/my-portofolio` PUBLIC terverifikasi via `gh repo view`; satu-satunya repo bernama folder ini.
 
 **🛑 GATE FASE 6** — berhenti. Rilis/deploy (Vercel) hanya setelah perintah eksplisit pemilik.
 
@@ -203,6 +203,7 @@ Keluaran fase: placeholder terganti konten asli, audit final lolos, siap rilis. 
 | 2026-12-19 | Fase 3 | ✅ | Halaman detail proyek `/karya/[slug]` selesai (`22738cf`): metadata dinamis, cover SVG placeholder, body MDX, metrics, stack, links, role, navigasi prev/next, back link, OG metadata, 404 unknown slug. Empat MDX proyek bilingual ditambahkan. Home grid link ke detail. Typecheck + build lolos. **Ter-push** ke `feat/4-detail-proyek`. |
 | 2026-12-19 | Fase 4 | ✅ | Bilingual penuh ID/EN tanpa library eksternal: `lib/i18n.ts` dictionary, route `/en` + `/en/karya/[slug]` mirroring struktur ID, `LangToggle` context-aware, semua komponen localized (header, hero, home, project detail), metadata EN, HTML `lang="en"`. Build hijau. Branch `feat/6-bilingual-id-en` ter-push; PR lama #5 ditutup; issue #6 ditutup. Artifact `tsconfig.tsbuildinfo` dihapus. |
 | 2026-12-19 | Fase 5 | ✅ | Responsive spacing 360px–desktop, keyboard focus global, skip link, page fade motion, reduced-motion disable, no scroll-jacking/3D. Typecheck, build, font verification hijau. Commit `976004f` di branch `feat/7-fase5-responsive-a11y-motion`; issue #7 ditutup; belum push. |
+| 2026-12-20 | Fase 6 | 🛑 gate | Konten asli dari `DOKUMENTASI PORTOFOLIO` + repo publik: Alfairuz Atthariq Patria (SMKN 10 Surabaya RPL), PKL ITS & LKS AI Juara 3 di journey; 3 proyek asli mengganti 5 MDX contoh; `DATA_CONTOH=false`; CV PDF 1 halaman digenerate dari sertifikat. QA: typecheck/build/build-rilis hijau, font 108,4 KiB, Lighthouse mobile 96/100/96/100, tanpa overflow. **Dua temuan:** (1) detail proyek 404 di Next 16 — sudah diperbaiki async params; (2) JS awal 147,7 KB > anggaran 120 KB gzip — terbuka. Commit lokal refs #13, belum push; berhenti di gate. |
 
 > Instruksi pengisian: setiap gate yang lolos dicatat di tabel ini (tanggal, fase, status, temuan).
 > Tambahan/keberatan pemilik pada item mana pun ditulis sebagai catatan baru di fase terkait —

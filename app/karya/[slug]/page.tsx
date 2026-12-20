@@ -29,9 +29,10 @@ function renderMDXBody(body: string) {
   });
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   const semua = getProjects();
-  const project = semua.find((d) => d.frontmatter.slug === params.slug);
+  const project = semua.find((d) => d.frontmatter.slug === slug);
   const site = getSite();
   if (!project) return {};
   const fm = project.frontmatter;
@@ -47,11 +48,13 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   };
 }
 
-export default function ProjectPage({ params, searchParams }: { params: { slug: string }; searchParams?: { locale?: string } }) {
-  const locale = (searchParams?.locale as Locale) || "id";
+export default async function ProjectPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ locale?: string }> }) {
+  const { slug } = await params;
+  const sp = await searchParams;
+  const locale = (sp?.locale as Locale) || "id";
   const t = text(locale);
   const semua = getProjects();
-  const project = semua.find((d) => d.frontmatter.slug === params.slug);
+  const project = semua.find((d) => d.frontmatter.slug === slug);
   if (!project) notFound();
 
   const fm = project.frontmatter;
