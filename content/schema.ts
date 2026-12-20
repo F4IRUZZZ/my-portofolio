@@ -78,6 +78,20 @@ export const siteSchema = z.object({
     organization: z.string().trim().min(1),
     description: z.string().trim().min(1),
   })).min(1).max(8),
+  awards: z.array(z.object({
+    rank: z.string().trim().min(1),
+    field: z.string().trim().min(1),
+    competition: dwibahasa(),
+    organizer: z.string().trim().min(1),
+    date: dwibahasa(),
+    number: z.string().trim().min(1),
+    year: z.number().int().min(1900).max(2100),
+    image: z.string().regex(/^\/img\/awards\/[\w.-]+\.jpg$/, "Gambar piagam harus /img/awards/<nama>.jpg"),
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+    alt: dwibahasa(),
+    description: dwibahasa(30),
+  })).min(1).max(4),
 });
 
 // ---------------------------------------------------------------------------
