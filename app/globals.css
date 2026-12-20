@@ -12,6 +12,9 @@
   --signal: #e0b15c;
   --focus: #7fb4ff;
   --on-signal: #171310;
+  --glass: rgba(20, 20, 22, 0.68);
+  --glass-strong: rgba(20, 20, 22, 0.84);
+  --glass-highlight: rgba(255, 255, 255, 0.1);
 }
 
 :root[data-theme="light"] {
@@ -24,6 +27,9 @@
   --signal: #8a5a12;
   --focus: #1f4fd8;
   --on-signal: #fff8ec;
+  --glass: rgba(251, 250, 246, 0.68);
+  --glass-strong: rgba(251, 250, 246, 0.86);
+  --glass-highlight: rgba(18, 18, 15, 0.1);
 }
 
 /* Token gerak PRD §8.2 — expressive choreography */
@@ -746,6 +752,24 @@
 
 
 @layer components {
+  .glass-surface {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 0 var(--glass-highlight), 0 20px 60px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(18px) saturate(1.15);
+    -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  }
+
+  .glass-surface-strong {
+    background: var(--glass-strong);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 0 var(--glass-highlight), 0 24px 72px rgba(0, 0, 0, 0.16);
+    backdrop-filter: blur(24px) saturate(1.2);
+    -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  }
+
+  .motion-layer { display: none; }
+
   /* Label meta mono PRD §5.2 — ligatur dimatikan agar "->" tidak berubah (PRD §5.2.1 aturan 6). */
   .meta-label {
     font-family: var(--font-mono);

@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import type { Site } from "@/content/schema";
 import type { Locale } from "@/lib/i18n";
 import { Award } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { text } from "@/lib/i18n";
 
 /**
@@ -14,6 +15,7 @@ import { text } from "@/lib/i18n";
  */
 export function Hero({ site, locale = "id" }: { site: Site; locale?: Locale }) {
   const t = text(locale);
+  const reduceMotion = useReducedMotion();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -43,7 +45,7 @@ export function Hero({ site, locale = "id" }: { site: Site; locale?: Locale }) {
       <div className="hero-noise pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-[1200px] gap-12 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-12 lg:gap-10">
         <div className={`lg:col-span-7 ${mounted ? "animate-hero-content" : "opacity-0"}`}>
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5" style={{ animationDelay: "120ms" }}>
+          <p data-gsap-reveal className="glass-surface inline-flex items-center gap-2 rounded-full px-3.5 py-1.5" style={{ animationDelay: "120ms" }}>
             <span className="hero-status-dot h-2 w-2 rounded-full bg-signal" aria-hidden="true" />
             <span className="meta-label text-muted">{site.status[locale]}</span>
           </p>
@@ -59,15 +61,17 @@ export function Hero({ site, locale = "id" }: { site: Site; locale?: Locale }) {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3" style={{ animationDelay: "520ms" }}>
-            <a
+            <motion.a
               href="#karya"
-              className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-signal px-6 font-sans text-base font-semibold text-on-signal transition-transform duration-[160ms] ease-out hover:-translate-y-px active:translate-y-0"
+              whileHover={reduceMotion ? undefined : { y: -2, scale: 1.015 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+              className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-signal px-6 font-sans text-base font-semibold text-on-signal"
             >
               {t.view}
               <span className="font-mono" aria-hidden="true">
                 →
               </span>
-            </a>
+            </motion.a>
             <a
               href={site.cv}
               target="_blank"
@@ -87,7 +91,7 @@ export function Hero({ site, locale = "id" }: { site: Site; locale?: Locale }) {
           </a>
         </div>
 
-        <aside className={`self-start rounded-[2px] border border-line bg-surface p-6 lg:col-span-5 lg:mt-16 ${mounted ? "animate-hero-panel" : "opacity-0"}`} style={{ animationDelay: "620ms" }}>
+        <aside data-gsap-reveal className={`glass-surface-strong self-start rounded-2xl p-6 lg:col-span-5 lg:mt-16 ${mounted ? "animate-hero-panel" : "opacity-0"}`} style={{ animationDelay: "620ms" }}>
           <h2 className="sr-only">{t.profileSummary}</h2>
           <dl className="divide-y divide-line">
             {baris.map((b) => (

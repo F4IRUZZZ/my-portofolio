@@ -104,7 +104,7 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
   const hrefs = HREFS.map((href) => (isHome ? href : `${prefix}/${href}`));
 
   return (
-    <header className={`sticky top-0 z-40 border-b border-line bg-bg/95 transition-transform duration-[240ms] ease-in-out ${hidden ? "-translate-y-full" : "translate-y-0"}`}>
+    <header className={`sticky top-0 z-40 border-b border-line bg-bg/70 backdrop-blur-xl transition-transform duration-[240ms] ease-in-out ${hidden ? "-translate-y-full" : "translate-y-0"}`}>
       <div className={`mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 transition-[height] duration-[240ms] ease-in-out md:px-6 ${compact ? "h-14" : "h-14 md:h-[72px]"}`}>
         <a
           href={homeHref}
