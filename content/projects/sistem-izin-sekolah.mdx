@@ -1,0 +1,59 @@
+---
+slug: sistem-izin-sekolah
+title: Sistem Izin Sekolah
+year: 2026
+type: web
+status: released
+featured: true
+order: 1
+summary:
+  id: "Mengganti rekap izin kertas dengan alur persetujuan digital untuk guru, wali, dan tata usaha."
+  en: "Replacing paper-based permission records with a digital approval flow for teachers, parents, and administration."
+problem:
+  id: "Guru masih mencatat izin siswa di buku fisik, lalu merekapkannya setiap Jumat. Data mudah hilang, dan wali kelas tidak bisa melihat riwayat izin tanpa bertanya langsung ke tata usaha. Proses manual ini memakan waktu dan rentan kesalahan catatan, sehingga pelayanan siswa terlambat."
+  en: "Teachers still record student permissions in physical books, then recap them every Friday. Data is easily lost, and homeroom teachers cannot view permission history without asking administration directly. This manual process is time-consuming and prone to recording errors, so student service is delayed."
+role:
+  id: "Fullstack"
+  en: "Fullstack"
+approach:
+  - id: "Tiga peran pengguna dengan hak akses berbeda, satu basis data bersama."
+    en: "Three user roles with different access rights, one shared database."
+  - id: "Formulir izin dua langkah yang bisa diisi dari ponsel dalam waktu kurang dari satu menit."
+    en: "Two-step permission form that can be filled from a phone in under one minute."
+  - id: "Rekap otomatis ke format yang sudah dipakai sekolah, bukan format baru."
+    en: "Automatic recap in the format already used by the school, not a new format."
+outcome:
+  statement:
+    id: "Rekap manual yang sebelumnya memakan satu jam per minggu tidak lagi dikerjakan."
+    en: "The weekly one-hour manual recap is no longer needed."
+  metrics:
+    - label:
+        id: "Waktu input"
+        en: "Input time"
+      value: "40 menit"
+    - label:
+        id: "Peran pengguna"
+        en: "User roles"
+      value: "3"
+    - label:
+        id: "Sekolah"
+        en: "Schools"
+      value: "1"
+stack: [Next.js, TypeScript, PostgreSQL, Tailwind CSS]
+links: {}
+cover: /img/projects/sistem-izin-sekolah/cover.svg
+gallery: []
+seoTitle: Sistem Izin Sekolah — alur persetujuan digital
+---
+
+# Masalah
+
+Guru masih mencatat izin siswa di buku fisik dan merekapkannya setiap Jumat, sehingga data mudah hilang dan wali kelas tidak bisa melihat riwayat izin tanpa bertanya ke tata usaha.
+
+# Pendekatan
+
+Sistem dibangun dengan tiga peran pengguna (guru, wali, tata usaha) yang berbasis satu basis data bersama. Formulir izin dua langkah dapat diisi dari ponsel dalam waktu kurang dari satu menit, dan rekap otomatis mengeluarkan format yang sudah biasa digunakan sekolah.
+
+# Hasil
+
+Rekap manual yang sebelumnya memakan waktu satu jam per minggu tidak lagi perlu dikerjakan. Semua data izin tersimpan terstruktur dan dapat diakses wali kelas kapan saja.

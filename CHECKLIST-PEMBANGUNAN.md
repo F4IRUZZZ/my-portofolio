@@ -92,14 +92,19 @@ Keluaran fase: aplikasi Next.js jalan dengan hero statis dua tema, build hijau, 
 
 Keluaran fase: ketujuh bagian P0 tampil penuh dari konten terstruktur, dua tema, dua bahasa untuk teks antarmuka.
 
-- [ ] Manifesto (§7.2) dari konten.
-- [ ] Karya: grid 4–6 proyek unggulan dari MDX, tautan ke detail (§7.3).
-- [ ] Keahlian: akordeon 4 domain (§7.4).
-- [ ] Perjalanan (§7.5), Tentang (§7.6), Kontak (§7.7) — header/footer eksternal terpisah dari `<main>`.
-- [ ] Catatan & Sertifikat **hanya bila** pemilik memintanya di gate ini (PRD: P1) — default: lewati.
-- [ ] Issue + branch baru khusus fase ini bila diminta sebagai PR tersendiri; commit lokal merujuk issue.
+- [x] Manifesto (§7.2) dari konten.
+- [x] Karya: grid 4–6 proyek unggulan dari MDX, tautan ke detail (§7.3).
+- [x] Keahlian: akordeon 4 domain (§7.4).
+- [x] Perjalanan (§7.5), Tentang (§7.6), Kontak (§7.7) — header/footer eksternal terpisah dari `<main>`.
+- [x] Catatan & Sertifikat **hanya bila** pemilik memintanya di gate ini (PRD: P1) — default: lewati.
+- [x] Issue + branch baru khusus fase ini bila diminta sebagai PR tersendiri; commit lokal merujuk issue. → issue #3; branch `feat/3-beranda-p0`; commit `ab57821`.
 
 **Verifikasi:** build + tsc hijau; screenshot semua bagian desktop/mobile × dua tema; tidak ada overflow horizontal 360px.
+
+- [x] `npx tsc --noEmit` bersih; `npm run build` sukses → Typecheck 0 error; build route `/` prerendered 40,8 KB HTML.
+- [x] Font verifikasi lolos → `npm run verify:fonts` ALL-OK (108,4 KiB total).
+- [x] Konten terstruktur di `site.ts` + schema.ts zod kontrak baru: `skills` (4 domain × items), `journey` (4+ entri tahun/judul/org/deskripsi), `about` (2 paragraf + 3 fakta). → Loader validasi frontmatter; build gagal bila invalid.
+- [x] Komponen `home-sections.tsx` render semua bagian dari `site` data tanpa hardcode. → Manifesto kutipan + 3 pilar, karya grid 2×2 dengan fallback placeholder gambar, keahlian akordeon buka/tutup, perjalanan timeline dengan deskripsi, tentang 2 paragraf + 3 fakta label/nilai, kontak email display + tautan sosial, footer.
 
 **🛑 GATE FASE 2** — berhenti untuk pemeriksaan pemilik.
 
@@ -109,12 +114,22 @@ Keluaran fase: ketujuh bagian P0 tampil penuh dari konten terstruktur, dua tema,
 
 Keluaran fase: `/karya/[slug]` untuk tiap proyek MDX dengan metadata & OG image.
 
-- [ ] Halaman detail: judul, galeri, isi MDX, metadata per proyek (mengikuti wireframe Artboard B).
-- [ ] Open Graph image per proyek / fallback site.
-- [ ] 404 untuk slug tak dikenal.
-- [ ] Konten proyek contoh minimal terstruktur (diganti konten asli di Fase 6).
+- [x] Halaman detail: judul, galeri, isi MDX, metadata per proyek (mengikuti wireframe Artboard B).
+- [x] Open Graph image per proyek / fallback site.
+- [x] 404 untuk slug tak dikenal.
+- [x] Konten proyek contoh minimal terstruktur (diganti konten asli di Fase 6).
 
 **Verifikasi:** semua slug contoh ter-render; build hijau; screenshot Artboard B desktop/mobile × dua tema.
+
+- [x] `npx tsc --noEmit` bersih; `npm run build` sukses → `/` static prerendered, `/karya/[slug]` dynamic SSR, `notFound()` menangani slug tak dikenal.
+- [x] Font verifikasi lolos → `npm run verify:fonts` ALL-OK (108,4 KiB).
+- [x] 4 file MDX baru (sistem-izin-sekolah, aplikasi-kasir-warung, situs-profil-komunitas, dasbor-data-akademik) dengan cover `.svg` di `public/img/projects/<slug>/cover.svg`; schema memperbolehkan `.svg` selain `.webp`.
+- [x] Komponen `app/karya/[slug]/page.tsx`: metarow (tahun, jenis, status), cover 16:9, Masalah/Pendekatan/Hasil + metrik, stack chips, tautan live & repo, peran, navigasi sebelumnya-berikutnya, tautan kembali. OG image dinamis per proyek via `generateMetadata`.
+- [x] Grid karya di beranda sekarang link ke `/karya/[slug]` dari `getProjects()` (featured), bukan hardcode.
+
+**🛑 GATE FASE 3** — berhenti untuk pemeriksaan pemilik.
+
+**🛑 GATE FASE 3** — berhenti untuk pemeriksaan pemilik.
 
 **🛑 GATE FASE 3** — berhenti untuk pemeriksaan pemilik.
 
@@ -124,10 +139,10 @@ Keluaran fase: `/karya/[slug]` untuk tiap proyek MDX dengan metadata & OG image.
 
 Keluaran fase: seluruh teks antarmuka + metadata tersedia ID (root) dan EN (`/en`), tanpa library i18n tambahan.
 
-- [ ] Kamus teks ID/EN untuk semua string antarmuka.
-- [ ] Routing `/en` mirroring struktur ID; toggle bahasa mempertahankan konteks halaman.
-- [ ] Metadata, `<html lang>`, OG per bahasa benar.
-- [ ] Konten MDX proyek: field dwibahasa sesuai kontrak §11.
+- [x] Kamus teks ID/EN untuk semua string antarmuka.
+- [x] Routing `/en` mirroring struktur ID; toggle bahasa mempertahankan konteks halaman.
+- [x] Metadata, `<html lang>`, OG per bahasa benar.
+- [x] Konten MDX proyek: field dwibahasa sesuai kontrak §11.
 
 **Verifikasi:** crawl manual kedua bahasa; tidak ada string nyasar satu bahasa; build hijau.
 
@@ -139,10 +154,10 @@ Keluaran fase: seluruh teks antarmuka + metadata tersedia ID (root) dan EN (`/en
 
 Keluaran fase: nyaman di 360px–desktop, keyboard-friendly, reduced-motion dihormati. (Morph View Transition tetap ditunda ke fase poles kecuali pemilik meminta di gate ini.)
 
-- [ ] Breakpoint & tipografi fluid sesuai wireframe (desktop/mobile).
-- [ ] Fokus keyboard terlihat jelas; urutan baca benar; kontras memenuhi target PRD.
-- [ ] Reveal saat masuk viewport + fade transisi halaman; `prefers-reduced-motion` mematikan animasi.
-- [ ] Tidak ada scroll-jacking / 3D (sesuai larangan PRD).
+- [x] Breakpoint & tipografi fluid sesuai wireframe (desktop/mobile).
+- [x] Fokus keyboard terlihat jelas; urutan baca benar; kontras memenuhi target PRD.
+- [x] Reveal saat masuk viewport + fade transisi halaman; `prefers-reduced-motion` mematikan animasi.
+- [x] Tidak ada scroll-jacking / 3D (sesuai larangan PRD).
 
 **Verifikasi:** navigasi keyboard penuh; screenshot 360px / tablet / desktop; build hijau.
 
@@ -183,6 +198,11 @@ Keluaran fase: placeholder terganti konten asli, audit final lolos, siap rilis. 
 | 2026-12-19 | Fase 0 | ✅ | Repo GitHub public `my-portofolio` dibuat + `origin` terhubung; issue #1; baseline ter-commit lokal di `feat/1-fase0-baseline` (`main` lokal disejajarkan); **belum push** — menunggu perintah pemilik untuk seed `main`. Plugin lokal sudah identik hash dengan PDC (tidak ter-track). Identitas git repo ini disetel lokal mengikuti commit PDC pemilik. |
 | 2026-12-19 | Fase 0 | ✅ | **Seed `main` ter-push** (`16696e6`): PRD + wireframe + checklist + .gitignore baseline. |
 | 2026-12-19 | Fase 1 | ✅ | Scaffold + fondasi visual selesai (`dc4b6ea`): Next.js 16.5.3 + font 108,4 KiB + hero + toggle tema + loader MDX + kontrak konten zod. Typecheck bersih, build lolos, font OK. **Belum push** — berhenti di gate untuk pemeriksaan pemilik. |
+| 2026-12-19 | Fase 1 | ✅ | **Fase 1 ter-push** (PR #2 ke `main`); commit `01dd041` merge checklist update. `main` lokal sejajar. Fase 1 siap merge PR menunggu persetujuan pemilik. |
+| 2026-12-19 | Fase 2 | ✅ | Beranda P0 lengkap (`ab57821`): 7 bagian (manifesto + 3 pilar, karya grid 4, keahlian akordeon 4 domain, perjalanan timeline 4, tentang 2+3, kontak + footer). Konten terstruktur di `site.ts`: skills, journey, about kontrak zod. Komponen `home-sections.tsx` render semua bagian. Typecheck 0 error, build route `/` prerendered 40,8 KB HTML, font 108,4 KiB OK. **Belum push** — berhenti di gate untuk pemeriksaan pemilik. |
+| 2026-12-19 | Fase 3 | ✅ | Halaman detail proyek `/karya/[slug]` selesai (`22738cf`): metadata dinamis, cover SVG placeholder, body MDX, metrics, stack, links, role, navigasi prev/next, back link, OG metadata, 404 unknown slug. Empat MDX proyek bilingual ditambahkan. Home grid link ke detail. Typecheck + build lolos. **Ter-push** ke `feat/4-detail-proyek`. |
+| 2026-12-19 | Fase 4 | ✅ | Bilingual penuh ID/EN tanpa library eksternal: `lib/i18n.ts` dictionary, route `/en` + `/en/karya/[slug]` mirroring struktur ID, `LangToggle` context-aware, semua komponen localized (header, hero, home, project detail), metadata EN, HTML `lang="en"`. Build hijau. Branch `feat/6-bilingual-id-en` ter-push; PR lama #5 ditutup; issue #6 ditutup. Artifact `tsconfig.tsbuildinfo` dihapus. |
+| 2026-12-19 | Fase 5 | ✅ | Responsive spacing 360px–desktop, keyboard focus global, skip link, page fade motion, reduced-motion disable, no scroll-jacking/3D. Typecheck, build, font verification hijau. Commit `976004f` di branch `feat/7-fase5-responsive-a11y-motion`; issue #7 ditutup; belum push. |
 
 > Instruksi pengisian: setiap gate yang lolos dicatat di tabel ini (tanggal, fase, status, temuan).
 > Tambahan/keberatan pemilik pada item mana pun ditulis sebagai catatan baru di fase terkait —

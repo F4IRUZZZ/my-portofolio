@@ -1,4 +1,5 @@
 import { Hero } from "@/components/hero";
+import { HomeSections } from "@/components/home-sections";
 import { getProjects, getSite } from "@/lib/content";
 
 /**
@@ -9,7 +10,12 @@ import { getProjects, getSite } from "@/lib/content";
  */
 export default function Home() {
   const site = getSite();
-  getProjects();
+  const proyek = getProjects();
 
-  return <Hero site={site} />;
+  return (
+    <>
+      <Hero site={site} />
+      <HomeSections site={site} proyek={proyek} />
+    </>
+  );
 }

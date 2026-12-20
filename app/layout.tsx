@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { Header } from "@/components/header";
+import { PageLoader } from "@/components/page-loader";
+import { ScrollProgressBar } from "@/components/scroll-progress-bar";
 import { getSite } from "@/lib/content";
+import type { Locale } from "@/lib/i18n";
 import "./globals.css";
 
 /**
@@ -57,6 +60,7 @@ export function generateMetadata(): Metadata {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   const kelasFont = `${serif.variable} ${serifItalic.variable} ${sans.variable} ${mono.variable}`;
+  const site = getSite();
 
   return (
     <html lang="id" data-theme="dark" suppressHydrationWarning className={kelasFont}>
@@ -64,13 +68,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: skripTema }} />
       </head>
       <body className="font-sans antialiased">
+        <PageLoader />
+        <ScrollProgressBar />
         <a
           href="#konten"
           className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-[2px] focus:bg-surface focus:px-4 focus:py-2 focus:text-text"
         >
           Lewati ke konten utama
         </a>
-        <Header />
+        <Header site={site} />
         <main id="konten">{children}</main>
       </body>
     </html>

@@ -1,47 +1,83 @@
-import { getSite } from "@/lib/content";
+"use client";
+
+import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
+import type { Site } from "@/content/schema";
+import type { Locale } from "@/lib/i18n";
+import { text } from "@/lib/i18n";
 import { LangToggle } from "./lang-toggle";
 import { ThemeToggle } from "./theme-toggle";
 
-const TAUTAN = [
-  { label: "Beranda", href: "#beranda" },
-  { label: "Karya", href: "#karya" },
-  { label: "Keahlian", href: "#keahlian" },
-  { label: "Perjalanan", href: "#perjalanan" },
-  { label: "Tentang", href: "#tentang" },
-  { label: "Kontak", href: "#kontak" },
-];
+const KEYS = ["home", "projects", "skills", "journey", "about", "contact"] as const;
+const HREFS = ["#beranda", "#karya", "#keahlian", "#perjalanan", "#tentang", "#kontak"];
 
 /** Header menempel (PRD §7.7) — perilaku mengecil/sembunyi saat scroll di Fase 5. */
-export function Header() {
-  const site = getSite();
+export function Header({ site, locale: requestedLocale }: { site: Site; locale?: Locale }) {
+  const pathname = usePathname();
+  const locale = requestedLocale ?? (pathname === "/en" || pathname.startsWith("/en/") ? "en" : "id");
+  const t = text(locale);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    let previous = window.scrollY;
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const current = window.scrollY;
+        setCompact(current > 80);
+        setHidden(current > 80 && current > previous + 4);
+        if (current < previous - 4) setHidden(false);
+        previous = current;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); };
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
+  }, [menuOpen]);
+  
+  const labels = [t.home, t.projects, t.skills, t.journey, t.about, t.contact];
+  const prefix = locale === "en" ? "/en" : "";
+  const homeHref = prefix || "/";
+  const hrefs = HREFS.map((href) => `${prefix || ""}/${href}`.replace("/#", "#"));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-[6px]">
-      <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-4 px-4 md:h-[72px] md:px-6">
+    <header className={`sticky top-0 z-40 border-b border-line bg-bg/95 transition-transform duration-[240ms] ease-in-out ${hidden ? "-translate-y-full" : "translate-y-0"}`}>
+      <div className={`mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 transition-[height] duration-[240ms] ease-in-out md:px-6 ${compact ? "h-14" : "h-14 md:h-[72px]"}`}>
         <a
-          href="#beranda"
+          href={homeHref}
           className="meta-label text-text transition-colors duration-[160ms] ease-out hover:text-signal"
         >
           {site.name}
         </a>
 
-        <nav aria-label="Bagian halaman" className="hidden items-center gap-7 lg:flex">
-          {TAUTAN.map((t) => (
-            <a
-              key={t.href}
-              href={t.href}
-              className="meta-label text-muted transition-colors duration-[160ms] ease-out hover:text-text"
-            >
-              {t.label}
-            </a>
-          ))}
+        <nav aria-label={locale === "en" ? "Page sections" : "Bagian halaman"} className="hidden items-center gap-7 lg:flex">
+          {labels.map((label, i) => <a key={hrefs[i]} href={hrefs[i]} className="meta-label text-muted transition-colors duration-[160ms] ease-out hover:text-text">{label}</a>)}
         </nav>
 
         <div className="flex items-center gap-2">
           <LangToggle />
           <ThemeToggle />
+          <button type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} className="grid h-11 w-11 place-items-center rounded-full border border-line text-text lg:hidden">
+            {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+          </button>
         </div>
       </div>
+      {menuOpen && <nav aria-label={locale === "en" ? "Page sections" : "Bagian halaman"} className="mobile-menu border-t border-line px-4 py-8 lg:hidden">
+        <div className="mx-auto max-w-[1200px]">
+          {labels.map((label, i) => <a key={hrefs[i]} href={hrefs[i]} onClick={() => setMenuOpen(false)} style={{ "--menu-index": i } as CSSProperties} className="mobile-menu-link meta-label block min-h-12 py-4 text-2xl text-muted">{label}</a>)}
+        </div>
+      </nav>}
     </header>
   );
 }

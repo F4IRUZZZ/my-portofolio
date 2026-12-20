@@ -50,6 +50,11 @@ function assertGambarAda(src: string, slug: string) {
   }
 }
 
+/** Ambil satu dokumen proyek menurut slug; undefined bila tidak ada. */
+export function getProject(slug: string): ProjectDoc | undefined {
+  return getProjects().find((d) => d.frontmatter.slug === slug);
+}
+
 export function getProjects(): ProjectDoc[] {
   const dir = join(ROOT, "content", "projects");
   const berkas = readdirSync(dir)
