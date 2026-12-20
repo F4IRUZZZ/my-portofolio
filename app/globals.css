@@ -178,6 +178,13 @@
     position: relative;
   }
   .karya-sticky { padding-block: 4rem; }
+  .karya-head,
+  .karya-foot {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1200px;
+    padding-inline: 1rem;
+  }
   .karya-viewport { overflow: hidden; }
   .karya-track {
     display: flex;
@@ -186,6 +193,7 @@
     padding-inline: 1rem;
   }
   .karya-card { width: 100%; }
+  .karya-card-inner { display: grid; height: 100%; }
   .karya-counter { display: none; }
   .karya-progress {
     display: none;
@@ -212,29 +220,50 @@
       height: 100vh;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding-block: 0;
+      padding: 4rem 0 3rem;
+    }
+    .karya-head,
+    .karya-foot {
+      width: min(1280px, calc(100vw - 8rem));
+      max-width: none;
+      padding-inline: 0;
+    }
+    .karya-viewport {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
     }
     .karya-track {
       flex-direction: row;
       flex-wrap: nowrap;
+      align-items: stretch;
       width: max-content;
-      padding-inline: max(1.5rem, calc((100vw - 1200px) / 2 + 1.5rem));
+      gap: 5rem;
+      padding-inline: max(4rem, calc((100vw - 1280px) / 2));
       transform: translate3d(var(--karya-x, 0px), 0, 0);
       will-change: transform;
     }
     .karya-card {
-      width: min(62vw, 680px);
+      width: min(1280px, calc(100vw - 8rem));
       flex: none;
-      opacity: 0.55;
-      transform: scale(0.97);
-      transition: opacity 620ms var(--ease-cinematic), transform 720ms var(--ease-cinematic), border-color 420ms ease, box-shadow 720ms var(--ease-cinematic);
+      opacity: 0.3;
+      transform: scale(0.96);
+      filter: saturate(0.55);
+      transition: opacity 620ms var(--ease-cinematic), transform 720ms var(--ease-cinematic), filter 620ms var(--ease-cinematic);
     }
     .karya-card.is-active {
       opacity: 1;
       transform: none;
-      border-color: var(--signal);
+      filter: none;
     }
+    .karya-card-inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 4rem;
+      align-items: center;
+    }
+    .karya-media { grid-column: span 7; }
+    .karya-copy { grid-column: span 5; }
     .karya-counter { display: block; }
     .karya-progress { display: block; }
     .karya-hint { display: block; }
