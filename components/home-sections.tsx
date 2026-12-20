@@ -122,7 +122,7 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
                   className={`karya-card interactive-hover group overflow-hidden rounded-[2px] border border-line bg-surface focus-visible:-translate-y-0.5 lg:overflow-visible lg:border-transparent lg:bg-transparent lg:shadow-none ${i === karyaAktif ? "is-active" : ""}`}
                 >
                   <div className="karya-card-inner">
-                  <div className="project-media karya-media relative aspect-[3/2] overflow-hidden border border-line bg-surface-2">
+                  <div className="project-media karya-media relative aspect-[16/10] overflow-hidden border border-line bg-surface-2">
                     <img src={p.frontmatter.cover} alt="" width={1600} height={1000} loading={i === 0 ? "eager" : "lazy"} className="h-full w-full object-cover" />
                     <span className="meta-label absolute left-4 top-4 text-text/90">{String(i + 1).padStart(2, "0")}</span>
                   </div>
@@ -131,15 +131,15 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
                       <span>{p.frontmatter.type}</span>
                       <span>{String(p.frontmatter.year)}</span>
                     </div>
-                    <h3 className="mt-5 font-serif text-3xl text-text lg:text-[2.75rem] lg:leading-[1.05]">{p.frontmatter.title}</h3>
-                    <p className="mt-3 text-muted">{p.frontmatter.summary[locale]}</p>
-                    <div className="mt-5 flex flex-wrap gap-2">
+                    <h3 className="mt-4 font-serif text-2xl leading-[1.15] text-text md:text-3xl lg:text-[2rem] lg:leading-[1.1]">{p.frontmatter.title}</h3>
+                    <p className="mt-2.5 line-clamp-3 text-sm text-muted md:text-[15px]">{p.frontmatter.summary[locale]}</p>
+                    <div className="mt-4 flex flex-wrap gap-1.5">
                       {p.frontmatter.stack.slice(0, 3).map((s) => (
                         <span key={s} className="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">{s}</span>
                       ))}
                     </div>
-                    <span className="mt-7 inline-flex items-center gap-2 font-sans text-sm font-semibold text-text">
-                      {t.viewProject} <ArrowUpRight size={16} aria-hidden="true" />
+                    <span className="mt-5 inline-flex items-center gap-2 font-sans text-sm font-semibold text-text">
+                      {t.viewProject} <ArrowUpRight size={15} aria-hidden="true" />
                     </span>
                   </div>
                   </div>
