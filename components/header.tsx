@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -21,6 +21,8 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
   const [menuOpen, setMenuOpen] = useState(false);
   const [compact, setCompact] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let previous = window.scrollY;
@@ -40,8 +42,27 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
   }, []);
 
   useEffect(() => {
+    const sections = HREFS.map((href) => document.getElementById(href.slice(1))).filter((section): section is HTMLElement => section !== null);
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveSection(visible.target.id);
+    }, { rootMargin: "-20% 0px -60% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  useEffect(() => {
+    if (menuOpen) menuButton.current?.focus();
+  }, [menuOpen]);
+
+  useEffect(() => {
     if (!menuOpen) return;
-    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    };
     document.addEventListener("keydown", close);
     return () => document.removeEventListener("keydown", close);
   }, [menuOpen]);
@@ -63,13 +84,13 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
         </a>
 
         <nav aria-label={locale === "en" ? "Page sections" : "Bagian halaman"} className="hidden items-center gap-7 lg:flex">
-          {labels.map((label, i) => <a key={hrefs[i]} href={hrefs[i]} className="meta-label text-muted transition-colors duration-[160ms] ease-out hover:text-text">{label}</a>)}
+          {labels.map((label, i) => <a key={hrefs[i]} href={hrefs[i]} className={`meta-label transition-colors duration-[160ms] ease-out ${activeSection === HREFS[i].slice(1) ? "text-signal" : "text-muted hover:text-text"}`}>{label}</a>)}
         </nav>
 
         <div className="flex items-center gap-2">
           <LangToggle />
           <ThemeToggle />
-          <button type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} className="grid h-11 w-11 place-items-center rounded-full border border-line text-text lg:hidden">
+          <button ref={menuButton} type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} className="grid h-11 w-11 place-items-center rounded-full border border-line text-text lg:hidden">
             {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
         </div>

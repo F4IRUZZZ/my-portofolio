@@ -4,6 +4,7 @@ import { getSite, getProjects } from "@/lib/content";
 import type { ProjectFrontmatter } from "@/content/schema";
 import type { Locale } from "@/lib/i18n";
 import { text } from "@/lib/i18n";
+import type { CSSProperties } from "react";
 
 function renderMDXBody(body: string) {
   const blok = body.split(/\n{2,}/).filter((b) => b.trim().length > 0);
@@ -68,16 +69,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <span>{fm.title}</span>
       </nav>
 
-      <h1 className="mb-6 mt-2 font-serif text-[clamp(40px,6cqw,80px)] leading-[0.98] font-normal text-text tracking-tight">{fm.title}</h1>
+      <h1 className="project-title mb-6 mt-2 font-serif text-[clamp(40px,6cqw,80px)] leading-[0.98] font-normal text-text tracking-tight">{fm.title}</h1>
 
-      <div className="mb-12 flex flex-wrap gap-3">
+      <div className="project-metadata mb-12 flex flex-wrap gap-3">
         <span className="rounded-full border border-line px-3 py-1 font-mono text-[10px] text-muted uppercase">{fm.year}</span>
         <span className="rounded-full border border-line px-3 py-1 font-mono text-[10px] text-muted uppercase">{fm.type}</span>
         <span className={`rounded-full border px-3 py-1 font-mono text-[10px] uppercase ${fm.status === "released" ? "border-signal text-signal" : "border-line text-muted"}`}>{fm.status}</span>
       </div>
 
-      <div className="mb-16 aspect-[16/9] bg-surface-2 border border-line overflow-hidden relative">
-        <img src={fm.cover} alt={fm.title} className="w-full h-full object-cover" width={1600} height={1000} loading="eager" />
+      <div className="mb-16 aspect-[16/9] bg-surface-2 border border-line overflow-hidden relative project-cover">
+        <img src={fm.cover} alt={fm.title} className="project-cover-image w-full h-full object-cover" width={1600} height={1000} loading="eager" />
       </div>
 
       <div className="mb-20 grid gap-12 lg:grid-cols-[1.4fr_0.6fr] lg:gap-16">
@@ -93,7 +94,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <section>
             <h4 className="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-signal">{t.outcome}</h4>
             <p className="text-muted leading-[1.7] max-w-[58ch]">{fm.outcome.statement[locale]}</p>
-            <div className="mt-6 flex flex-wrap gap-6">{fm.outcome.metrics.map((m) => (<div key={m.label.id} className="text-right"><div className="font-serif text-[44px] leading-none text-text">{m.value}</div><div className="mt-2 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">{m.label[locale]}</div></div>))}</div>
+            <div className="mt-6 flex flex-wrap gap-6">{fm.outcome.metrics.map((m, idx) => (<div key={m.label.id} className="project-metric text-right" style={{ "--metric-index": idx } as CSSProperties}><div className="metric-value font-serif text-[44px] leading-none text-text">{m.value}</div><div className="mt-2 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">{m.label[locale]}</div></div>))}</div>
           </section>
           {project.content.trim().length > 0 && (
             <section className="mt-12 border-t border-line pt-8">
@@ -105,14 +106,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <aside className="border-l border-line pl-8 md:pl-12">
           <div className="mb-12">
             <h5 className="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">{t.stack}</h5>
-            <div className="flex flex-wrap gap-2">{fm.stack.map((s) => (<span key={s} className="rounded-full border border-line px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">{s}</span>))}</div>
+            <div className="flex flex-wrap gap-2">{fm.stack.map((s, idx) => (<span key={s} className="project-stack-chip rounded-full border border-line px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-muted" style={{ "--chip-index": idx } as CSSProperties}>{s}</span>))}</div>
           </div>
           {(fm.links.live || fm.links.repo) && (
             <div className="mb-12 border-b border-line pb-8">
               <h5 className="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">{t.links}</h5>
               <div className="space-y-3">
-                {fm.links.live && (<a href={fm.links.live} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-2 font-mono text-[13px] text-text hover:text-signal border-b border-transparent hover:border-signal pb-1"><span>{t.live}</span><span aria-hidden="true">↗</span></a>)}
-                {fm.links.repo && (<a href={fm.links.repo} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-2 font-mono text-[13px] text-text hover:text-signal border-b border-transparent hover:border-signal pb-1"><span>{t.repo}</span><span aria-hidden="true">↗</span></a>)}
+                {fm.links.live && (<a href={fm.links.live} target="_blank" rel="noopener noreferrer" className="project-link flex items-center justify-between gap-2 font-mono text-[13px] text-text hover:text-signal border-b border-transparent hover:border-signal pb-1"><span>{t.live}</span><span aria-hidden="true">↗</span></a>)}
+                {fm.links.repo && (<a href={fm.links.repo} target="_blank" rel="noopener noreferrer" className="project-link flex items-center justify-between gap-2 font-mono text-[13px] text-text hover:text-signal border-b border-transparent hover:border-signal pb-1"><span>{t.repo}</span><span aria-hidden="true">↗</span></a>)}
               </div>
             </div>
           )}
@@ -124,9 +125,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </div>
 
       {(sebelumnya != null || berikutnya != null) && (
-        <nav className="mt-20 border-t border-line pt-10 grid grid-cols-2 gap-0">
-          {sebelumnya ? (<a href={`/en/work/${sebelumnya.frontmatter.slug}`} className="flex flex-col gap-2 hover:text-text"><span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">{t.previous}</span><span className="font-serif text-3xl text-text">{sebelumnya.frontmatter.title}</span></a>) : null}
-          {berikutnya ? (<a href={`/en/work/${berikutnya.frontmatter.slug}`} className="flex flex-col gap-2 items-end text-right hover:text-text"><span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">{t.next}</span><span className="font-serif text-3xl text-text">{berikutnya.frontmatter.title}</span></a>) : null}
+        <nav className="project-navigation mt-20 border-t border-line pt-10 grid grid-cols-2 gap-0">
+          {sebelumnya ? (<a href={`/en/work/${sebelumnya.frontmatter.slug}`} className="project-nav-link flex flex-col gap-2 hover:text-text" data-direction="prev"><span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">{t.previous}</span><span className="font-serif text-3xl text-text">{sebelumnya.frontmatter.title}</span></a>) : null}
+          {berikutnya ? (<a href={`/en/work/${berikutnya.frontmatter.slug}`} className="project-nav-link flex flex-col gap-2 items-end text-right hover:text-text" data-direction="next"><span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">{t.next}</span><span className="font-serif text-3xl text-text">{berikutnya.frontmatter.title}</span></a>) : null}
         </nav>
       )}
 
