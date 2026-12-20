@@ -139,20 +139,6 @@
   .motion-underline:hover::after,
   .motion-underline:focus-visible::after { right: 0; }
 
-  @media (hover: hover) and (pointer: fine) {
-    .interactive-hover { 
-      transition: transform 680ms var(--ease-cinematic), border-color 420ms ease, box-shadow 720ms var(--ease-cinematic); 
-    }
-    .interactive-hover:hover {
-      transform: translate3d(0, -16px, 0) scale(1.02);
-      border-color: var(--signal);
-      box-shadow: 0 32px 96px rgba(0, 0, 0, 0.42), 0 8px 24px rgba(224, 177, 92, 0.18);
-    }
-    .interactive-hover:hover .project-media { transform: scale(1.16) translateY(-3%); }
-    .interactive-hover:hover .project-copy::before { transform: scaleX(1); }
-    .interactive-hover:hover .project-copy span:last-child { transform: translate3d(8px, -6px, 0); color: var(--signal); }
-  }
-
   .project-media { 
     transform-origin: center; 
     transition: transform 880ms var(--ease-cinematic);
@@ -192,8 +178,24 @@
     gap: 1.25rem;
     padding-inline: 1rem;
   }
-  .karya-card { width: 100%; }
+  .karya-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    transition: border-color 320ms var(--ease-out);
+  }
   .karya-card-inner { display: grid; height: 100%; }
+  /* Cover ter-clip di dalam frame; zoom hover hanya pada img, bukan pada frame. */
+  .karya-media { overflow: hidden; isolation: isolate; }
+  .karya-media img {
+    transform: scale(1);
+    transition: transform 880ms var(--ease-cinematic);
+  }
+  .karya-copy::before { transform-origin: left; }
+  .karya-cta {
+    transition: transform 320ms var(--ease-cinematic), color 240ms var(--ease-out);
+  }
+  .karya-cta svg { transition: transform 320ms var(--ease-cinematic); }
   .karya-counter { display: none; }
   .karya-progress {
     display: none;
@@ -250,9 +252,10 @@
       opacity: 0.45;
       transform: scale(0.97);
       filter: saturate(0.7);
-      transition: opacity 620ms var(--ease-cinematic), transform 720ms var(--ease-cinematic), filter 620ms var(--ease-cinematic);
+      transition: opacity 620ms var(--ease-cinematic), transform 720ms var(--ease-cinematic), filter 620ms var(--ease-cinematic), border-color 320ms var(--ease-out);
     }
     .karya-card.is-active {
+      z-index: 2;
       opacity: 1;
       transform: none;
       filter: none;
@@ -268,6 +271,18 @@
     .karya-progress { display: block; }
     .karya-hint { display: block; }
   }
+
+  /* Hover khusus Karya: ringan, tidak menyentuh transform card (milik state aktif/track). */
+  @media (hover: hover) and (pointer: fine) {
+    .karya-card:hover { z-index: 3; }
+    .karya-card:hover .karya-media img { transform: scale(1.03); }
+    .karya-card:hover .karya-copy::before { transform: scaleX(1); }
+    .karya-card:hover .karya-cta { transform: translate3d(2px, 0, 0); }
+    .karya-card:hover .karya-cta svg { transform: translate3d(2px, -2px, 0); }
+  }
+  /* Fokus keyboard: feedback setara hover tanpa menggeser posisi card. */
+  .karya-card:focus-visible .karya-copy::before { transform: scaleX(1); }
+  .karya-card:focus-visible .karya-cta svg { transform: translate3d(2px, -2px, 0); }
 
   /* Navigasi: hover underline signal + indicator arah, active section, pressed state. */
   .nav-link {
@@ -694,6 +709,12 @@
     .nav-link:focus-visible .nav-link-text { transform: none; }
     .nav-link:active,
     .nav-menu-button:active { transform: none; }
+    .karya-media img,
+    .karya-card:hover .karya-media img,
+    .karya-cta,
+    .karya-card:hover .karya-cta,
+    .karya-card:hover .karya-cta svg,
+    .karya-card:focus-visible .karya-cta svg { transform: none; }
     .page-loader { 
       transition-duration: 0.01ms !important;
       opacity: 0 !important; 
