@@ -75,6 +75,15 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
     if (menuOpen) menuButton.current?.focus();
   }, [menuOpen]);
 
+  // Tutup menu mobile saat viewport melebar ke desktop agar state tidak menggantung.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onChange = (event: MediaQueryListEvent) => { if (event.matches) setMenuOpen(false); };
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
+  }, [menuOpen]);
+
   useEffect(() => {
     if (!menuOpen) return;
     const close = (event: KeyboardEvent) => {
@@ -123,7 +132,7 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
         <div className="flex items-center gap-2">
           <LangToggle />
           <ThemeToggle />
-          <button ref={menuButton} type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="menu-mobile" onClick={() => setMenuOpen(!menuOpen)} className={`nav-menu-button grid h-11 w-11 place-items-center rounded-full border border-line text-text ${menuOpen ? "is-open" : ""}`}>
+          <button ref={menuButton} type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="menu-mobile" onClick={() => setMenuOpen(!menuOpen)} className={`nav-menu-button grid h-11 w-11 place-items-center rounded-full border border-line text-text lg:hidden ${menuOpen ? "is-open" : ""}`}>
             {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
         </div>
