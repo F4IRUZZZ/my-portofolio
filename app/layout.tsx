@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Header } from "@/components/header";
-import { Analytics } from "@/components/analytics";
+import { Analytics } from "@vercel/analytics/next";
 import { PageLoader } from "@/components/page-loader";
 import { ScrollProgressBar } from "@/components/scroll-progress-bar";
 import { PageTransition } from "@/components/page-transition";
@@ -72,7 +72,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body className="font-sans antialiased">
         <PageLoader />
-        <Analytics />
         <ScrollProgressBar />
         <a
           href="#konten"
@@ -89,6 +88,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
              <Link href="/sertifikat" className="hover:text-text">Sertifikat</Link>
           </div>
         </footer>
+        <Analytics />
       </body>
     </html>
   );
