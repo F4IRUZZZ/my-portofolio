@@ -42,13 +42,33 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
   }, []);
 
   useEffect(() => {
-    const sections = HREFS.map((href) => document.getElementById(href.slice(1))).filter((section): section is HTMLElement => section !== null);
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActiveSection(visible.target.id);
-    }, { rootMargin: "-20% 0px -60% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] });
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    let frame = 0;
+    const updateActive = () => {
+      frame = 0;
+      const sections = HREFS.map((href) => document.getElementById(href.slice(1))).filter((s): s is HTMLElement => s !== null);
+      if (sections.length === 0) return;
+      const line = window.innerHeight * 0.35;
+      const doc = document.documentElement;
+      const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 4;
+      let current = sections[0].id;
+      if (atBottom) {
+        current = sections[sections.length - 1].id;
+      } else {
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top <= line) current = section.id;
+        }
+      }
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(updateActive); };
+    updateActive();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -84,20 +104,48 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
         </a>
 
         <nav aria-label={locale === "en" ? "Page sections" : "Bagian halaman"} className="hidden items-center gap-7 lg:flex">
-          {labels.map((label, i) => <a key={hrefs[i]} href={hrefs[i]} className={`meta-label transition-colors duration-[160ms] ease-out ${activeSection === HREFS[i].slice(1) ? "text-signal" : "text-muted hover:text-text"}`}>{label}</a>)}
+          {labels.map((label, i) => {
+            const aktif = activeSection === HREFS[i].slice(1);
+            return (
+              <a
+                key={hrefs[i]}
+                href={hrefs[i]}
+                aria-current={aktif ? "true" : undefined}
+                className={`nav-link meta-label ${aktif ? "is-active" : ""}`}
+              >
+                <span className="nav-link-mark" aria-hidden="true">→</span>
+                <span className="nav-link-text">{label}</span>
+              </a>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
           <LangToggle />
           <ThemeToggle />
-          <button ref={menuButton} type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} className="grid h-11 w-11 place-items-center rounded-full border border-line text-text lg:hidden">
+          <button ref={menuButton} type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="menu-mobile" onClick={() => setMenuOpen(!menuOpen)} className={`nav-menu-button grid h-11 w-11 place-items-center rounded-full border border-line text-text ${menuOpen ? "is-open" : ""}`}>
             {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
         </div>
       </div>
-      {menuOpen && <nav aria-label={locale === "en" ? "Page sections" : "Bagian halaman"} className="mobile-menu border-t border-line px-4 py-8 lg:hidden">
+      {menuOpen && <nav id="menu-mobile" aria-label={locale === "en" ? "Page sections" : "Bagian halaman"} className="mobile-menu border-t border-line px-4 py-8 lg:hidden">
         <div className="mx-auto max-w-[1200px]">
-          {labels.map((label, i) => <a key={hrefs[i]} href={hrefs[i]} onClick={() => setMenuOpen(false)} style={{ "--menu-index": i } as CSSProperties} className="mobile-menu-link meta-label block min-h-12 py-4 text-2xl text-muted">{label}</a>)}
+          {labels.map((label, i) => {
+            const aktif = activeSection === HREFS[i].slice(1);
+            return (
+              <a
+                key={hrefs[i]}
+                href={hrefs[i]}
+                onClick={() => setMenuOpen(false)}
+                aria-current={aktif ? "true" : undefined}
+                style={{ "--menu-index": i } as CSSProperties}
+                className={`mobile-menu-link meta-label flex min-h-12 items-center gap-3 py-4 text-2xl ${aktif ? "is-active text-signal" : "text-muted"}`}
+              >
+                <span className="mobile-menu-mark" aria-hidden="true">→</span>
+                {label}
+              </a>
+            );
+          })}
         </div>
       </nav>}
     </header>
