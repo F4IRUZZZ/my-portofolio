@@ -7,6 +7,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { PageLoader } from "@/components/page-loader";
 import { ScrollProgressBar } from "@/components/scroll-progress-bar";
 import { PageTransition } from "@/components/page-transition";
+import { MotionSystem } from "@/components/motion-system";
 import { getSite } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 import "./globals.css";
@@ -79,8 +80,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Lewati ke konten utama
         </a>
-        <Header site={site} />
-        <main id="konten">{children}</main>
+        <MotionSystem>
+          <Header site={site} />
+          <main id="konten">{children}</main>
+        </MotionSystem>
         <footer className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-4 border-t border-line px-4 py-8 text-sm text-muted md:px-6">
           <span>{site.name} · 2026</span>
           <div className="flex gap-4">

@@ -120,7 +120,7 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
                   key={p.frontmatter.slug}
                   onFocus={() => fokusKarya(i)}
                   aria-label={`${t.viewProject}: ${p.frontmatter.title}`}
-                  className={`karya-card group overflow-hidden rounded-[2px] border border-line bg-surface hover:border-signal focus-visible:border-signal lg:bg-transparent ${i === karyaAktif ? "is-active" : ""}`}
+                  className={`karya-card glass-surface group overflow-hidden rounded-2xl hover:border-signal focus-visible:border-signal lg:bg-transparent ${i === karyaAktif ? "is-active" : ""}`}
                 >
                   <div className="karya-card-inner">
                   <div className="project-media karya-media relative aspect-[16/10] overflow-hidden border border-line bg-surface-2">
@@ -190,7 +190,7 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
         <div className="grid gap-14 lg:gap-20">
           {site.awards.map((a) => (
             <article key={a.number} className="award-item grid items-center gap-6 border-t border-line pt-10 first:border-t-0 first:pt-0 md:grid-cols-12 md:gap-10">
-              <a href={a.image} target="_blank" rel="noopener noreferrer" aria-label={`${t.viewCertificate}: ${a.rank} — ${a.field} (${a.year})`} className="award-media group relative block overflow-hidden border border-line bg-surface-2 md:col-span-7">
+              <a href={a.image} target="_blank" rel="noopener noreferrer" aria-label={`${t.viewCertificate}: ${a.rank} — ${a.field} (${a.year})`} className="award-media glass-surface group relative block overflow-hidden rounded-2xl md:col-span-7">
                 <img src={a.image} alt={a.alt[locale]} width={a.width} height={a.height} loading="lazy" className="h-full w-full object-cover" />
                 <span className="meta-label absolute left-4 top-4 bg-bg/85 px-2.5 py-1.5 text-signal">{a.rank}</span>
               </a>
