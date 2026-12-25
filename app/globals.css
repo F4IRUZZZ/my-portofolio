@@ -167,133 +167,35 @@
   }
   .project-copy span:last-child { transition: transform 620ms var(--ease-cinematic), color 320ms ease; }
 
-  /* Showcase Karya: horizontal cinematic (sticky) di >=768px tanpa reduced-motion;
-     stack vertikal di mobile / reduced-motion. Scroll halaman tetap native. */
-  .karya-section {
-    --karya-x: 0px;
-    --karya-progress: 0;
-    position: relative;
-  }
-  .karya-sticky { padding-block: 4rem; }
-  .karya-head,
-  .karya-foot {
-    margin-inline: auto;
-    width: 100%;
-    max-width: 1200px;
-    padding-inline: 1rem;
-  }
-  .karya-viewport { overflow: hidden; }
-  .karya-track {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    padding-inline: 1rem;
-  }
-  .karya-card {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    transition: border-color 320ms var(--ease-out);
-  }
-  .karya-card-inner { display: grid; height: 100%; }
-  /* Cover ter-clip di dalam frame; zoom hover hanya pada img, bukan pada frame. */
+  /* Showcase Karya: exhibit vertikal bergaya arsip (Fase B). */
+  .karya-section { position: relative; }
+  .karya-shell { width: min(1200px, calc(100% - 2rem)); margin-inline: auto; padding-block: 4rem 5rem; }
+  .karya-head { margin-bottom: 3rem; }
+  .karya-exhibits { display: grid; gap: 8rem; }
+  .karya-exhibit { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; scroll-margin-top: 6rem; }
+  .karya-exhibit.is-reverse .karya-specimen { order: 2; }
+  .karya-exhibit.is-reverse .karya-copy { order: 1; }
+  .karya-specimen { min-width: 0; padding: 0.75rem; }
+  .karya-specimen .specimen-meta { margin: -0.75rem -0.75rem 0.75rem; }
   .karya-media { overflow: hidden; isolation: isolate; }
-  .karya-media img {
-    transform: scale(1);
-    transition: transform 880ms var(--ease-cinematic);
-  }
-  .karya-copy::before { transform-origin: left; }
-  .karya-cta {
-    transition: transform 320ms var(--ease-cinematic), color 240ms var(--ease-out);
-  }
-  .karya-cta svg { transition: transform 320ms var(--ease-cinematic); }
-  .karya-counter { display: none; }
-  .karya-progress {
-    display: none;
-    position: relative;
-    flex: 1;
-    height: 2px;
-    background: var(--border);
-    overflow: hidden;
-  }
-  .karya-progress-fill {
-    position: absolute;
-    inset: 0;
-    background: var(--signal);
-    transform-origin: left;
-    transform: scaleX(var(--karya-progress));
-  }
-  .karya-hint { display: none; }
+  .karya-media img { transform: scale(1); transition: transform 880ms var(--ease-cinematic); }
+  .karya-plate-label { position: absolute; bottom: 0.75rem; left: 0.75rem; padding: 0.4rem 0.6rem; background: color-mix(in srgb, var(--bg) 82%, transparent); color: var(--muted); }
+  .karya-copy { min-width: 0; }
+  .karya-sequence { position: sticky; bottom: 1rem; z-index: 10; display: flex; align-items: center; gap: 1rem; margin-top: 5rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(16px); }
+  .karya-sequence-links { display: flex; min-width: 0; flex: 1; flex-wrap: wrap; gap: 0.4rem; }
+  .karya-sequence-link { border: 1px solid var(--border); padding: 0.55rem 0.7rem; color: var(--muted); transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease; }
+  .karya-sequence-link:hover, .karya-sequence-link:focus-visible { border-color: var(--text); color: var(--text); background: var(--surface-2); }
+  @media (hover: hover) and (pointer: fine) { .karya-exhibit:hover .karya-media img { transform: scale(1.03); } }
+  @media (max-width: 767px) {
+    .karya-shell { width: min(100% - 2rem, 42rem); padding-block: 3.5rem 4rem; }
+    .karya-sequence { position: static; }
 
-  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-    .karya-section { height: var(--karya-height, 280vh); }
-    .karya-sticky {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      padding: 4rem 0 3rem;
-    }
-    .karya-head,
-    .karya-foot {
-      width: min(1280px, calc(100vw - 8rem));
-      max-width: none;
-      padding-inline: 0;
-    }
-    .karya-viewport {
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      align-items: center;
-    }
-    .karya-track {
-      flex-direction: row;
-      flex-wrap: nowrap;
-      align-items: center;
-      width: max-content;
-      gap: 3.5rem;
-      padding-inline: max(4rem, calc((100vw - 1120px) / 2));
-      transform: translate3d(var(--karya-x, 0px), 0, 0);
-      will-change: transform;
-    }
-    .karya-card {
-      width: min(1120px, calc(100vw - 12rem));
-      flex: none;
-      opacity: 0.45;
-      transform: scale(0.97);
-      filter: saturate(0.7);
-      transition: opacity 620ms var(--ease-cinematic), transform 720ms var(--ease-cinematic), filter 620ms var(--ease-cinematic), border-color 320ms var(--ease-out);
-    }
-    .karya-card.is-active {
-      z-index: 2;
-      opacity: 1;
-      transform: none;
-      filter: none;
-    }
-    .karya-card-inner {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 3rem;
-      align-items: center;
-    }
-    .karya-media { grid-column: span 7; }
-    .karya-copy { grid-column: span 5; }
-    .karya-counter { display: block; }
-    .karya-progress { display: block; }
-    .karya-hint { display: block; }
+    .karya-exhibits { gap: 5rem; }
+    .karya-exhibit, .karya-exhibit.is-reverse { display: flex; flex-direction: column; align-items: stretch; gap: 1.75rem; }
+    .karya-exhibit.is-reverse .karya-specimen, .karya-exhibit.is-reverse .karya-copy { order: initial; }
+    .karya-sequence { align-items: flex-start; flex-wrap: wrap; gap: 0.6rem; bottom: 0.5rem; }
+    .karya-sequence-links { order: 3; flex-basis: 100%; }
   }
-
-  /* Hover khusus Karya: ringan, tidak menyentuh transform card (milik state aktif/track). */
-  @media (hover: hover) and (pointer: fine) {
-    .karya-card:hover { z-index: 3; }
-    .karya-card:hover .karya-media img { transform: scale(1.03); }
-    .karya-card:hover .karya-copy::before { transform: scaleX(1); }
-    .karya-card:hover .karya-cta { transform: translate3d(2px, 0, 0); }
-    .karya-card:hover .karya-cta svg { transform: translate3d(2px, -2px, 0); }
-  }
-  /* Fokus keyboard: feedback setara hover tanpa menggeser posisi card. */
-  .karya-card:focus-visible .karya-copy::before { transform: scaleX(1); }
-  .karya-card:focus-visible .karya-cta svg { transform: translate3d(2px, -2px, 0); }
 
   /* Penghargaan: zoom gambar hanya di dalam frame (overflow ter-clip), tanpa modal. */
   .award-media img { transition: transform 880ms var(--ease-cinematic); }

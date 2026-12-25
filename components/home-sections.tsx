@@ -1,45 +1,24 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import { ChevronDown, ExternalLink, ArrowUpRight } from "lucide-react";
-import { useLenis } from "lenis/react";
 import type { Site } from "@/content/schema";
 import type { ProjectDoc } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 import { text } from "@/lib/i18n";
 import { TransitionLink } from "./link-transition";
 
-/** Pin horizontal layout Fase 1: aktif ≥768px tanpa reduced-motion. */
-const PIN_QUERY = "(min-width: 768px) and (prefers-reduced-motion: no-preference)";
-
 const SECTION = "scroll-section mx-auto max-w-[1200px] border-t border-line px-4 py-14 md:px-6 md:py-20 lg:py-24";
 
 export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proyek: ProjectDoc[]; locale?: Locale }) {
-  const lenis = useLenis();
   const proyekUnggulan = proyek.filter((p) => p.frontmatter.featured);
   const totalKarya = proyekUnggulan.length;
   const [terbuka, setTerbuka] = useState<number | null>(null);
   const [karyaAktif, setKaryaAktif] = useState(0);
-  const karyaSectionRef = useRef<HTMLElement>(null);
-  const karyaTrackRef = useRef<HTMLDivElement>(null);
-  const karyaAktifRef = useRef(0);
-
-  // Saat kartu karya menerima fokus (keyboard/klik kartu non-aktif), geser scroll
-  // vertikal agar kartu itu menjadi kartu aktif di showcase horizontal.
+  // Sequence bar mengandalkan anchor hash; state aktif diperbarui observer di bawah.
   const fokusKarya = (indeks: number) => {
-    const section = karyaSectionRef.current;
-    if (!section || totalKarya < 2) return;
-    if (!window.matchMedia(PIN_QUERY).matches) return;
-    const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
-    const top = section.getBoundingClientRect().top + window.scrollY + (indeks / (totalKarya - 1)) * scrollable;
-    if (lenis) lenis.scrollTo(top, { duration: 0.8 });
-    else window.scrollTo({ top, behavior: "smooth" });
-    // Browser ikut menggeser scrollLeft viewport saat fokus masuk; kembalikan ke 0
-    // karena posisi horizontal hanya diatur transform track.
-    const viewportEl = karyaTrackRef.current?.parentElement;
-    if (viewportEl) viewportEl.scrollLeft = 0;
-    requestAnimationFrame(() => { if (viewportEl) viewportEl.scrollLeft = 0; });
+    document.getElementById(`karya-exhibit-${indeks + 1}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   useEffect(() => {
@@ -49,9 +28,15 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
       entry.target.classList.toggle("is-visible", entry.isIntersecting);
     }), { threshold: 0.12 });
     items.forEach((item) => observer.observe(item));
+    const exhibitObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const index = Number((entry.target as HTMLElement).id.replace("karya-exhibit-", "")) - 1;
+        if (index >= 0) setKaryaAktif(index);
+      }
+    }), { rootMargin: "-35% 0px -55%", threshold: 0 });
+    document.querySelectorAll<HTMLElement>(".karya-exhibit").forEach((item) => exhibitObserver.observe(item));
 
     let frame = 0;
-    let travelTerakhir = -1;
     const updateProgress = () => {
       frame = 0;
       const viewport = window.innerHeight;
@@ -60,38 +45,6 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
         const progress = Math.max(0, Math.min(1, (viewport - rect.top) / (viewport + rect.height)));
         section.style.setProperty("--scroll-progress", progress.toFixed(3));
       });
-
-      // Showcase Karya: scroll vertikal native menggerakkan track horizontal (sticky pin).
-      const sectionKarya = karyaSectionRef.current;
-      const trackKarya = karyaTrackRef.current;
-      if (sectionKarya && trackKarya) {
-        const pinAktif = window.matchMedia(PIN_QUERY).matches;
-        const viewportTrack = trackKarya.parentElement?.clientWidth ?? viewport;
-        const travel = Math.max(0, trackKarya.scrollWidth - viewportTrack);
-        if (pinAktif && travel > 0) {
-          const viewportEl = trackKarya.parentElement;
-          if (viewportEl && viewportEl.scrollLeft !== 0) viewportEl.scrollLeft = 0;
-          if (Math.abs(travel - travelTerakhir) > 1) {
-            travelTerakhir = travel;
-            sectionKarya.style.setProperty("--karya-height", `${Math.round(viewport + travel)}px`);
-          }
-          const scrollable = Math.max(1, sectionKarya.offsetHeight - viewport);
-          const rect = sectionKarya.getBoundingClientRect();
-          const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
-          sectionKarya.style.setProperty("--karya-progress", progress.toFixed(4));
-          sectionKarya.style.setProperty("--karya-x", `${(-progress * travel).toFixed(1)}px`);
-          const indeks = totalKarya > 1 ? Math.round(progress * (totalKarya - 1)) : 0;
-          if (indeks !== karyaAktifRef.current) {
-            karyaAktifRef.current = indeks;
-            setKaryaAktif(indeks);
-          }
-        } else {
-          sectionKarya.style.removeProperty("--karya-height");
-          sectionKarya.style.setProperty("--karya-progress", "0");
-          sectionKarya.style.setProperty("--karya-x", "0px");
-          travelTerakhir = -1;
-        }
-      }
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(updateProgress); };
     updateProgress();
@@ -99,6 +52,7 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
     window.addEventListener("resize", onScroll);
     return () => {
       observer.disconnect();
+      exhibitObserver.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);
@@ -128,56 +82,71 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
         </div>
       </section>
 
-      {/* 03 — Karya: layout Fase 1 (pin ≥768px, media kiri/teks kanan) */}
-      <section ref={karyaSectionRef} data-reveal data-scroll-section className="karya-section scroll-section border-t border-line" id="karya" aria-label={t.projects}>
-        <div className="karya-sticky">
+      {/* 02 — Manifesto */}
+      <section data-reveal data-scroll-section className={SECTION}>
+        <SectionHead nomor="02" judul={t.manifesto} />
+        <blockquote className="max-w-[22ch] text-balance font-serif text-[clamp(1.75rem,4.4vw,3.25rem)] italic leading-[1.12] text-text">
+          {site.manifesto[locale]}
+        </blockquote>
+        <p className="meta-label mt-4 text-muted">— {site.name}, 2026</p>
+        <div data-stagger className="mt-10 grid gap-6 md:mt-12 md:grid-cols-3 md:gap-8">
+          {site.pillars.map((p, i) => (
+            <article key={p.title[locale]} style={{ "--stagger-index": i } as CSSProperties} className="min-w-0 border-t border-line pt-4">
+              <span className="meta-label text-signal">0{i + 1}</span>
+              <h3 className="mt-4 text-balance font-serif text-2xl text-text md:text-3xl">{p.title[locale]}</h3>
+              <p className="mt-2.5 text-muted">{p.desc[locale]}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 03 — Karya: exhibit vertikal bergaya arsip */}
+      <section data-reveal data-scroll-section className="karya-section border-t border-line" id="karya" aria-label={t.projects}>
+        <div className="karya-shell">
           <div className="karya-head">
-            <SectionHead nomor="03" judul={t.projects} catatan={locale === "en" ? `${totalKarya} featured projects` : `${totalKarya} proyek unggulan`} />
+            <SectionHead nomor="03" judul={t.projects} catatan={locale === "en" ? `${totalKarya} exhibits in sequence` : `${totalKarya} exhibit berurutan`} />
           </div>
-          <div className="karya-viewport">
-            <div ref={karyaTrackRef} className="karya-track">
-              {proyekUnggulan.map((p, i) => (
-                <TransitionLink
-                  href={locale === "en" ? `/en/work/${p.frontmatter.slug}` : `/karya/${p.frontmatter.slug}`}
-                  key={p.frontmatter.slug}
-                  onFocus={() => fokusKarya(i)}
-                  aria-label={`${t.viewProject}: ${p.frontmatter.title}`}
-                  className={`karya-card glass-surface group overflow-hidden rounded-2xl hover:border-signal focus-visible:border-signal lg:bg-transparent ${i === karyaAktif ? "is-active" : ""}`}
-                >
-                  <div className="karya-card-inner">
-                  <div className="project-media karya-media relative aspect-[16/10] overflow-hidden border border-line bg-surface-2">
+          <div className="karya-exhibits">
+            {proyekUnggulan.map((p, i) => (
+              <article key={p.frontmatter.slug} id={`karya-exhibit-${i + 1}`} className={`karya-exhibit ${i % 2 ? "is-reverse" : ""}`}>
+                <div className="specimen-panel karya-specimen">
+                  <div className="specimen-meta">
+                    <span>Exhibit // {String(i + 1).padStart(2, "0")} · {p.frontmatter.type}</span>
+                    <span>{statusLabel[p.frontmatter.status]} · {p.frontmatter.year}</span>
+                  </div>
+                  <div className="specimen-frame karya-media relative aspect-[16/10] overflow-hidden bg-surface-2">
                     <img src={p.frontmatter.cover} alt="" width={1600} height={1000} loading={i === 0 ? "eager" : "lazy"} className="h-full w-full object-cover" />
-                    <span className="meta-label absolute left-4 top-4 text-text/90">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="karya-plate-label meta-label" aria-hidden="true">{p.frontmatter.slug} · specimen</span>
                   </div>
-                  <div className="project-copy karya-copy relative bg-surface p-6 md:bg-transparent md:p-0">
-                    <div className="meta-label flex justify-between text-muted">
-                      <span>{p.frontmatter.type}</span>
-                      <span>{String(p.frontmatter.year)}</span>
-                    </div>
-                    <h3 className="mt-4 font-serif text-2xl leading-[1.15] text-text md:text-3xl lg:text-[2rem] lg:leading-[1.1]">{p.frontmatter.title}</h3>
-                    <p className="mt-2.5 line-clamp-3 text-sm text-muted md:text-[15px]">{p.frontmatter.summary[locale]}</p>
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {p.frontmatter.stack.slice(0, 3).map((s) => (
-                        <span key={s} className="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">{s}</span>
-                      ))}
-                    </div>
-                    <p className="meta-label mt-4 flex items-center gap-2 text-muted">
-                      <span className={`h-1.5 w-1.5 rounded-full ${p.frontmatter.status === "released" ? "bg-signal" : "bg-muted/50"}`} aria-hidden="true" />
-                      {statusLabel[p.frontmatter.status]}
-                    </p>
-                    <span className="karya-cta mt-5 inline-flex items-center gap-2 font-sans text-sm font-semibold text-text group-hover:text-signal group-focus-visible:text-signal">
-                      {t.viewProject} <ArrowUpRight size={15} aria-hidden="true" />
-                    </span>
+                </div>
+                <div className="karya-copy">
+                  <p className="meta-label text-muted">{p.frontmatter.type} · {p.frontmatter.year}</p>
+                  <h3 className="mt-3 font-serif text-[clamp(2rem,4vw,3.5rem)] leading-[1.02] text-text">{p.frontmatter.title}</h3>
+                  <p className="mt-4 max-w-[58ch] text-muted">{p.frontmatter.summary[locale]}</p>
+                  <div className="mt-7 border-t border-line pt-4">
+                    <p className="meta-label text-text">{locale === "en" ? "Engineering highlights" : "Sorotan rekayasa & arsitektur"}</p>
+                    <ul className="mt-3 space-y-2 text-sm text-muted">
+                      {p.frontmatter.approach.slice(0, 3).map((item) => <li key={item[locale]} className="flex gap-2"><span className="text-signal" aria-hidden="true">•</span><span>{item[locale]}</span></li>)}
+                    </ul>
                   </div>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {p.frontmatter.stack.map((stack) => <span key={stack} className="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">{stack}</span>)}
                   </div>
-                </TransitionLink>
-              ))}
-            </div>
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
+                    <TransitionLink href={locale === "en" ? `/en/work/${p.frontmatter.slug}` : `/karya/${p.frontmatter.slug}`} className="btn-outline">{locale === "en" ? "Inspect specification" : "Inspeksi spesifikasi"} <ArrowUpRight size={15} aria-hidden="true" /></TransitionLink>
+                    {p.frontmatter.links.live && <a href={p.frontmatter.links.live} target="_blank" rel="noopener noreferrer" className="link-chip">Live site <ExternalLink size={14} aria-hidden="true" /></a>}
+                    {p.frontmatter.links.repo && <a href={p.frontmatter.links.repo} target="_blank" rel="noopener noreferrer" className="link-chip">Repo <ExternalLink size={14} aria-hidden="true" /></a>}
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
-          <div className="karya-foot flex items-center gap-4" aria-hidden="true">
-            <span className="karya-counter meta-label text-muted"><span className="text-signal">{String(karyaAktif + 1).padStart(2, "0")}</span> / {String(totalKarya).padStart(2, "0")}</span>
-            <span className="karya-progress"><span className="karya-progress-fill" /></span>
-            <span className="karya-hint meta-label text-muted">{locale === "en" ? "Keep scrolling" : "Lanjutkan scroll"}</span>
+          <div className="karya-sequence" aria-label={locale === "en" ? "Project sequence" : "Urutan proyek"}>
+            <span className="meta-label text-muted">Sequence:</span>
+            <nav className="karya-sequence-links" aria-label={locale === "en" ? "Choose project" : "Pilih proyek"}>
+              {proyekUnggulan.map((p, i) => <a key={p.frontmatter.slug} href={`#karya-exhibit-${i + 1}`} className="karya-sequence-link meta-label">{String(i + 1).padStart(2, "0")} <span className="hidden sm:inline">{p.frontmatter.title.split(" — ")[0]}</span></a>)}
+            </nav>
+            <span className="meta-label text-muted"><span className="text-signal">{String(karyaAktif + 1).padStart(2, "0")}</span> / {String(totalKarya).padStart(2, "0")}</span>
           </div>
         </div>
       </section>
