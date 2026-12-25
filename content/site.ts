@@ -97,7 +97,7 @@ export const site: Site = {
   ],
   journey: [
     { year: 2026, title: "Juara 3 LKS Artificial Intelligence — Desember 2026", organization: "LKS Dikmen Kota Surabaya · tingkat kota · bersama rekan tim", description: "Juara 3 bidang kecerdasan buatan — untuk kedua kalinya pada 2026 — pada Lomba Kompetensi Siswa Dikmen Kota Surabaya; piagam diterbitkan 16 Desember 2026." },
-    { year: 2026, title: "PKL di PT. Daksa Indonesia Konsultan", organization: "Jl. Ngagel Jaya Tengah VI No.11, Surabaya · 29 Juli – 16 Oktober 2026", description: "Periode praktik kerja lapangan kedua di perusahaan konsultan di Surabaya, setelah PKL di ITS pada awal tahun." },
+    { year: 2026, title: "PKL di PT. Daksa Indonesia Konsultan", organization: "Jl. Ngagel Jaya Tengah VI No.11, Surabaya, Jawa Timur, Indonesia · 29 Juli – 16 Oktober 2026", description: "Periode praktik kerja lapangan kedua di perusahaan konsultan di Surabaya, setelah PKL di ITS pada awal tahun." },
     { year: 2026, title: "Juara 3 LKS Artificial Intelligence — Februari 2026", organization: "LKS Dikmen Kota Surabaya · tingkat kota · bersama rekan tim", description: "Juara 3 bidang kecerdasan buatan pada Lomba Kompetensi Siswa Dikmen Kota Surabaya; piagam diterbitkan 11 Februari 2026." },
     { year: 2026, title: "PKL di ITS", organization: "Direktorat Pendidikan Sarjana & Pascasarjana ITS · 2 Feb – 30 Apr 2026", description: "Mengerjakan layanan KTM hilang/rusak berbasis PHP CRUD dan layanan akademik mahasiswa." },
     { year: 2026, title: "Aplikasi FamVault", organization: "Proyek pribadi · Next.js · famvault-next.vercel.app", description: "Dashboard keuangan keluarga dengan transaksi, produk, hutang, dan rekap saldo mingguan." },
