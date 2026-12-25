@@ -64,14 +64,14 @@ export const siteSchema = z.object({
     .length(3),
   manifesto: dwibahasa(25),
   about: z.object({
-    paragraphs: z.array(z.string().trim().min(1)).length(2),
-    facts: z.array(z.object({ label: z.string().trim().min(1), value: z.string().trim().min(1) })).length(3),
+    paragraphs: z.array(z.string().trim().min(1)).min(2).max(3),
+    facts: z.array(z.object({ label: z.string().trim().min(1), value: z.string().trim().min(1) })).min(3).max(5),
   }),
   skills: z.array(z.object({
     name: z.string().trim().min(1),
     context: z.string().trim().min(1),
     items: z.array(z.string().trim().min(1)).min(1),
-  })).length(4),
+  })).min(4).max(5),
   journey: z.array(z.object({
     year: z.number().int().min(1900).max(2100),
     title: z.string().trim().min(1),

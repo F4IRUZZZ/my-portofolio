@@ -184,7 +184,7 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
 
       {/* 04 — Keahlian */}
       <section data-reveal data-scroll-section className={SECTION} id="keahlian">
-        <SectionHead nomor="04" judul={t.skills} catatan={locale === "en" ? "4 domains · 15 items" : "4 domain · 15 item"} />
+        <SectionHead nomor="04" judul={t.skills} catatan={locale === "en" ? `${site.skills.length} domains · ${site.skills.reduce((n, d) => n + d.items.length, 0)} items` : `${site.skills.length} domain · ${site.skills.reduce((n, d) => n + d.items.length, 0)} item`} />
         <div className="border-t border-line">
           {site.skills.map((d, i) => {
             const buka = terbuka === i;
