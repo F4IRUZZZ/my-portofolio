@@ -48,8 +48,8 @@ const mono = localFont({
   preload: true,
 });
 
-/** Skrip anti-kedip dibaca sebelum render pertama (PRD §10): tema + bahasa. */
-const skripTema = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}var l=localStorage.getItem('lang');if(l==='en'){document.documentElement.lang='en';}}catch(e){}})();`;
+/** Skrip anti-kedip bahasa (Fase A: tema kini monokrom tunggal, tidak ada lagi skrip tema). */
+const skripBahasa = `(function(){try{if(localStorage.getItem('lang')==='en'){document.documentElement.lang='en';}}catch(e){}})();`;
 
 export function generateMetadata(): Metadata {
   const site = getSite();
@@ -67,9 +67,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   const site = getSite();
 
   return (
-    <html lang="id" data-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning className={kelasFont}>
+    <html lang="id" data-scroll-behavior="smooth" suppressHydrationWarning className={kelasFont}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: skripTema }} />
+        <script dangerouslySetInnerHTML={{ __html: skripBahasa }} />
       </head>
       <body className="font-sans antialiased">
         <PageLoader />

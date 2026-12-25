@@ -9,7 +9,6 @@ import type { Site } from "@/content/schema";
 import type { Locale } from "@/lib/i18n";
 import { text } from "@/lib/i18n";
 import { LangToggle } from "./lang-toggle";
-import { ThemeToggle } from "./theme-toggle";
 import { TransitionLink } from "./link-transition";
 
 const IDS = ["beranda", "karya", "keahlian", "perjalanan", "penghargaan", "tentang", "kontak"] as const;
@@ -251,7 +250,6 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
           <div className="hidden sm:block">
             <LangToggle />
           </div>
-          <ThemeToggle />
           <button
             ref={menuButtonRef}
             type="button"

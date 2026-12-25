@@ -94,7 +94,7 @@ export function Hero({ site, locale = "id" }: { site: Site; locale?: Locale }) {
         </div>
 
         {/* Panel metadata — satu-satunya elemen yang beranimasi masuk */}
-        <aside className="animate-hero-panel glass-surface-strong min-w-0 self-start rounded-2xl p-5 sm:p-6 lg:col-span-5">
+        <aside className="animate-hero-panel glass-surface-strong specimen-panel min-w-0 self-start p-5 sm:p-6 lg:col-span-5">
           <h2 className="sr-only">{t.profileSummary}</h2>
           <dl className="divide-y divide-line">
             {baris.map((b) => (

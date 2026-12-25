@@ -358,7 +358,7 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
 function SectionHead({ nomor, judul, catatan }: { nomor: string; judul: string; catatan?: string }) {
   return (
     <div className="section-heading mb-8 flex flex-wrap items-baseline gap-x-4 gap-y-1.5 md:mb-10">
-      <span className="section-number meta-label shrink-0 text-signal">{nomor}</span>
+      <span className="section-number meta-label shrink-0 text-signal">{nomor}<span aria-hidden="true">{" //"}</span></span>
       <h2 className="section-title min-w-0 text-balance font-serif text-[clamp(2rem,4.5vw,3.5rem)] font-normal leading-[0.95] text-text">
         {judul}
       </h2>
