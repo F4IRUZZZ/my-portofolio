@@ -1,11 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { TransitionLink } from "./link-transition";
 
 /**
  * Peta rute ID <-> EN. Segmen rute berbeda:
  * /karya <-> /en/work, /catatan <-> /en/notes, /sertifikat <-> /en/certificates.
+
  */
 function pasangan(pathname: string, en: boolean): string {
   if (en) {
@@ -36,7 +37,7 @@ export function LangToggle() {
       aria-label="Bahasa / Language"
       className="flex items-center rounded-full border border-line p-1"
     >
-      <Link
+      <TransitionLink
         href={en ? counterpart : pathname}
         hrefLang="id"
         lang="id"
@@ -46,8 +47,8 @@ export function LangToggle() {
         }`}
       >
         ID
-      </Link>
-      <Link
+      </TransitionLink>
+      <TransitionLink
         href={en ? pathname : counterpart}
         hrefLang="en"
         lang="en"
@@ -57,7 +58,7 @@ export function LangToggle() {
         }`}
       >
         EN
-      </Link>
+      </TransitionLink>
     </div>
   );
 }
