@@ -82,7 +82,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <MotionSystem>
           <Header site={site} />
-          <main id="konten">{children}</main>
+          <main id="konten">
+            <PageTransition>{children}</PageTransition>
+          </main>
         </MotionSystem>
         <footer className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-4 border-t border-line px-4 py-8 text-sm text-muted md:px-6">
           <span>{site.name} · 2026</span>

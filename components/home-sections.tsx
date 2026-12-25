@@ -8,6 +8,7 @@ import type { Site } from "@/content/schema";
 import type { ProjectDoc } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 import { text } from "@/lib/i18n";
+import { TransitionLink } from "./link-transition";
 
 /** Pin horizontal layout Fase 1: aktif ≥768px tanpa reduced-motion. */
 const PIN_QUERY = "(min-width: 768px) and (prefers-reduced-motion: no-preference)";
@@ -136,7 +137,7 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
           <div className="karya-viewport">
             <div ref={karyaTrackRef} className="karya-track">
               {proyekUnggulan.map((p, i) => (
-                <a
+                <TransitionLink
                   href={locale === "en" ? `/en/work/${p.frontmatter.slug}` : `/karya/${p.frontmatter.slug}`}
                   key={p.frontmatter.slug}
                   onFocus={() => fokusKarya(i)}
@@ -169,7 +170,7 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
                     </span>
                   </div>
                   </div>
-                </a>
+                </TransitionLink>
               ))}
             </div>
           </div>

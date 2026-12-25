@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useLenis } from "lenis/react";
@@ -11,15 +10,17 @@ import type { Locale } from "@/lib/i18n";
 import { text } from "@/lib/i18n";
 import { LangToggle } from "./lang-toggle";
 import { ThemeToggle } from "./theme-toggle";
+import { TransitionLink } from "./link-transition";
 
 const IDS = ["beranda", "karya", "keahlian", "perjalanan", "penghargaan", "tentang", "kontak"] as const;
 const HREFS = IDS.map((id) => `#${id}`);
 
 /**
- * Header menempel (PRD §7.7).
+ * Header menempel.
  * - Mengecil setelah 80 px, sembunyi saat scroll turun kumulatif > 40 px.
  * - Menu mobile berupa overlay (tidak mendorong layout), mengunci scroll,
- *   menutup dengan Escape / klik di luar / melebar ke desktop.
+ *   menutup dengan Escape / klik di luar / melebar ke desktop, fokus terjebak di dalam header.
+
  */
 export function Header({ site, locale: requestedLocale }: { site: Site; locale?: Locale }) {
   const pathname = usePathname();
@@ -36,7 +37,6 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
 
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
 
   /* 1) Perilaku scroll: kompak > 80 px, sembunyi berbasis akumulasi arah */
   useEffect(() => {
@@ -133,7 +133,8 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
   /* 4) Pindahkan fokus ke tautan pertama saat menu dibuka */
   useEffect(() => {
     if (!menuOpen) return;
-    firstMenuLinkRef.current?.focus({ preventScroll: true });
+    const first = headerRef.current?.querySelector<HTMLElement>("#menu-mobile a, #menu-mobile button");
+    first?.focus({ preventScroll: true });
   }, [menuOpen]);
 
   /* 5) Tutup menu saat viewport melebar ke desktop */
@@ -160,7 +161,7 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
       const root = headerRef.current;
       if (!root) return;
       const items = Array.from(
-        root.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+        root.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
       ).filter((el) => el.offsetParent !== null);
       if (items.length === 0) return;
       const first = items[0];
@@ -207,12 +208,12 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
           compact ? "h-14" : "h-14 md:h-[72px]"
         }`}
       >
-        <a
+        <TransitionLink
           href={homeHref}
           className="meta-label min-w-0 truncate text-text transition-colors duration-[160ms] ease-out hover:text-signal"
         >
           {site.name}
-        </a>
+        </TransitionLink>
 
         <nav
           aria-label={en ? "Page sections" : "Bagian halaman"}
@@ -221,7 +222,7 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
           {labels.map((label, i) => {
             const aktif = activeSection === IDS[i];
             return (
-              <a
+              <TransitionLink
                 key={HREFS[i]}
                 href={hrefs[i]}
                 aria-current={aktif ? "location" : undefined}
@@ -229,7 +230,7 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
               >
                 <span className="nav-link-mark" aria-hidden="true">→</span>
                 <span className="nav-link-text">{label}</span>
-              </a>
+              </TransitionLink>
             );
           })}
         </nav>
@@ -238,12 +239,12 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
           aria-label={en ? "Resources" : "Lainnya"}
           className="hidden items-center gap-3 lg:flex xl:gap-4"
         >
-          <Link href={en ? "/en/notes" : "/catatan"} className="nav-link meta-label">
+          <TransitionLink href={en ? "/en/notes" : "/catatan"} className="nav-link meta-label">
             {en ? "Notes" : "Catatan"}
-          </Link>
-          <Link href={en ? "/en/certificates" : "/sertifikat"} className="nav-link meta-label">
+          </TransitionLink>
+          <TransitionLink href={en ? "/en/certificates" : "/sertifikat"} className="nav-link meta-label">
             {en ? "Certificates" : "Sertifikat"}
-          </Link>
+          </TransitionLink>
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
@@ -278,9 +279,8 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
             {labels.map((label, i) => {
               const aktif = activeSection === IDS[i];
               return (
-                <a
+                <TransitionLink
                   key={HREFS[i]}
-                  ref={i === 0 ? firstMenuLinkRef : undefined}
                   href={hrefs[i]}
                   onClick={() => setMenuOpen(false)}
                   aria-current={aktif ? "location" : undefined}
@@ -297,28 +297,28 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
                   >
                     →
                   </span>
-                </a>
+                </TransitionLink>
               );
             })}
 
             <p className="meta-label mt-6 text-muted">{en ? "Resources" : "Lainnya"}</p>
             <div className="mt-1">
-              <Link
+              <TransitionLink
                 href={en ? "/en/notes" : "/catatan"}
                 onClick={() => setMenuOpen(false)}
                 className="flex min-h-12 items-center justify-between gap-3 text-base font-medium text-text"
               >
                 {en ? "Notes" : "Catatan"}
                 <span className="font-mono text-muted" aria-hidden="true">→</span>
-              </Link>
-              <Link
+              </TransitionLink>
+              <TransitionLink
                 href={en ? "/en/certificates" : "/sertifikat"}
                 onClick={() => setMenuOpen(false)}
                 className="flex min-h-12 items-center justify-between gap-3 text-base font-medium text-text"
               >
                 {en ? "Certificates" : "Sertifikat"}
                 <span className="font-mono text-muted" aria-hidden="true">→</span>
-              </Link>
+              </TransitionLink>
             </div>
 
             <a
