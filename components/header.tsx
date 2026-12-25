@@ -5,49 +5,94 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { useLenis } from "lenis/react";
 import type { Site } from "@/content/schema";
 import type { Locale } from "@/lib/i18n";
 import { text } from "@/lib/i18n";
 import { LangToggle } from "./lang-toggle";
 import { ThemeToggle } from "./theme-toggle";
 
-const KEYS = ["home", "projects", "skills", "journey", "awards", "about", "contact"] as const;
-const HREFS = ["#beranda", "#karya", "#keahlian", "#perjalanan", "#penghargaan", "#tentang", "#kontak"];
+const IDS = ["beranda", "karya", "keahlian", "perjalanan", "penghargaan", "tentang", "kontak"] as const;
+const HREFS = IDS.map((id) => `#${id}`);
 
-/** Header menempel (PRD §7.7) — perilaku mengecil/sembunyi saat scroll di Fase 5. */
+/**
+ * Header menempel (PRD §7.7).
+ * - Mengecil setelah 80 px, sembunyi saat scroll turun kumulatif > 40 px.
+ * - Menu mobile berupa overlay (tidak mendorong layout), mengunci scroll,
+ *   menutup dengan Escape / klik di luar / melebar ke desktop.
+ */
 export function Header({ site, locale: requestedLocale }: { site: Site; locale?: Locale }) {
   const pathname = usePathname();
-  const locale = requestedLocale ?? (pathname === "/en" || pathname.startsWith("/en/") ? "en" : "id");
+  const lenis = useLenis();
+  const locale: Locale =
+    requestedLocale ?? (pathname === "/en" || pathname.startsWith("/en/") ? "en" : "id");
+  const en = locale === "en";
   const t = text(locale);
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [compact, setCompact] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [activeSection, setActiveSection] = useState("");
-  const menuButton = useRef<HTMLButtonElement>(null);
 
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
+
+  /* 1) Perilaku scroll: kompak > 80 px, sembunyi berbasis akumulasi arah */
   useEffect(() => {
     let previous = window.scrollY;
+    let acc = 0;
     let frame = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const current = window.scrollY;
-        setCompact(current > 80);
-        setHidden(current > 80 && current > previous + 4);
-        if (current < previous - 4) setHidden(false);
-        previous = current;
-      });
+
+    const update = () => {
+      frame = 0;
+      const current = window.scrollY;
+      const delta = current - previous;
+      previous = current;
+
+      if (current <= 80) {
+        acc = 0;
+        setCompact(false);
+        setHidden(false);
+        return;
+      }
+      setCompact(true);
+
+      if (delta === 0) return;
+      acc = Math.sign(delta) === Math.sign(acc) ? acc + delta : delta;
+
+      // Jangan sembunyikan header saat fokus keyboard berada di dalamnya.
+      if (headerRef.current?.contains(document.activeElement)) {
+        setHidden(false);
+        return;
+      }
+      if (acc > 40) setHidden(true);
+      else if (acc < -40) setHidden(false);
     };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); };
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
+  /* 2) Section aktif untuk aria-current */
   useEffect(() => {
     let frame = 0;
     const updateActive = () => {
       frame = 0;
-      const sections = HREFS.map((href) => document.getElementById(href.slice(1))).filter((s): s is HTMLElement => s !== null);
-      if (sections.length === 0) return;
+      const sections = IDS.map((id) => document.getElementById(id)).filter(
+        (el): el is HTMLElement => el !== null,
+      );
+      if (sections.length === 0) {
+        setActiveSection("");
+        return;
+      }
       const line = window.innerHeight * 0.35;
       const doc = document.documentElement;
       const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 4;
@@ -61,7 +106,9 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
       }
       setActiveSection((prev) => (prev === current ? prev : current));
     };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(updateActive); };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(updateActive);
+    };
     updateActive();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -72,55 +119,95 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
     };
   }, [pathname]);
 
+  /* 3) Kunci scroll selama menu terbuka (Lenis + fallback CSS) */
   useEffect(() => {
-    if (menuOpen) menuButton.current?.focus();
+    if (!menuOpen) return;
+    lenis?.stop();
+    document.documentElement.dataset.menuOpen = "true";
+    return () => {
+      lenis?.start();
+      delete document.documentElement.dataset.menuOpen;
+    };
+  }, [menuOpen, lenis]);
+
+  /* 4) Pindahkan fokus ke tautan pertama saat menu dibuka */
+  useEffect(() => {
+    if (!menuOpen) return;
+    firstMenuLinkRef.current?.focus({ preventScroll: true });
   }, [menuOpen]);
 
-  // Tutup menu mobile saat viewport melebar ke desktop agar state tidak menggantung.
+  /* 5) Tutup menu saat viewport melebar ke desktop */
   useEffect(() => {
     if (!menuOpen) return;
     const desktop = window.matchMedia("(min-width: 1024px)");
-    const onChange = (event: MediaQueryListEvent) => { if (event.matches) setMenuOpen(false); };
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setMenuOpen(false);
+    };
     desktop.addEventListener("change", onChange);
     return () => desktop.removeEventListener("change", onChange);
   }, [menuOpen]);
 
+  /* 6) Escape dan klik di luar header */
   useEffect(() => {
     if (!menuOpen) return;
-    const close = (event: KeyboardEvent) => {
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
-        menuButton.current?.focus();
+        menuButtonRef.current?.focus();
       }
     };
-    document.addEventListener("keydown", close);
-    return () => document.removeEventListener("keydown", close);
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
   }, [menuOpen]);
-  
+
   const labels = [t.home, t.projects, t.skills, t.journey, t.awards, t.about, t.contact];
-  const prefix = locale === "en" ? "/en" : "";
+  const prefix = en ? "/en" : "";
   const homeHref = prefix || "/";
-  const isHome = locale === "en" ? pathname === "/en" : pathname === "/";
+  const isHome = en ? pathname === "/en" : pathname === "/";
   const hrefs = HREFS.map((href) => (isHome ? href : `${prefix}/${href}`));
 
+  const toggleMenu = () => {
+    setHidden(false);
+    setMenuOpen((v) => !v);
+  };
+
   return (
-    <header className={`sticky top-0 z-40 border-b border-line bg-bg/70 backdrop-blur-xl transition-transform duration-[240ms] ease-in-out ${hidden ? "-translate-y-full" : "translate-y-0"}`}>
-      <div className={`mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 transition-[height] duration-[240ms] ease-in-out md:px-6 ${compact ? "h-14" : "h-14 md:h-[72px]"}`}>
+    <header
+      ref={headerRef}
+      className={`sticky top-0 z-40 border-b border-line bg-bg/70 backdrop-blur-xl transition-transform duration-[240ms] ease-in-out ${
+        menuOpen || !hidden ? "translate-y-0" : "-translate-y-full"
+      }`}
+    >
+      <div
+        className={`mx-auto flex max-w-[1200px] items-center justify-between gap-2 px-4 transition-[height] duration-[240ms] ease-in-out md:gap-4 md:px-6 ${
+          compact ? "h-14" : "h-14 md:h-[72px]"
+        }`}
+      >
         <a
           href={homeHref}
-          className="meta-label text-text transition-colors duration-[160ms] ease-out hover:text-signal"
+          className="meta-label min-w-0 truncate text-text transition-colors duration-[160ms] ease-out hover:text-signal"
         >
           {site.name}
         </a>
 
-        <nav aria-label={locale === "en" ? "Page sections" : "Bagian halaman"} className="hidden items-center gap-4 lg:flex xl:gap-5">
+        <nav
+          aria-label={en ? "Page sections" : "Bagian halaman"}
+          className="hidden items-center gap-3 lg:flex xl:gap-5"
+        >
           {labels.map((label, i) => {
-            const aktif = activeSection === HREFS[i].slice(1);
+            const aktif = activeSection === IDS[i];
             return (
               <a
-                key={hrefs[i]}
+                key={HREFS[i]}
                 href={hrefs[i]}
-                aria-current={aktif ? "true" : undefined}
+                aria-current={aktif ? "location" : undefined}
                 className={`nav-link meta-label ${aktif ? "is-active" : ""}`}
               >
                 <span className="nav-link-mark" aria-hidden="true">→</span>
@@ -130,38 +217,94 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
           })}
         </nav>
 
-        <nav aria-label={locale === "en" ? "Resources" : "Lainnya"} className="hidden items-center gap-4 lg:flex">
-          <Link href={locale === "en" ? "/en/notes" : "/catatan"} className="nav-link meta-label">{locale === "en" ? "Notes" : "Catatan"}</Link>
-          <Link href={locale === "en" ? "/en/certificates" : "/sertifikat"} className="nav-link meta-label">{locale === "en" ? "Certificates" : "Sertifikat"}</Link>
+        <nav
+          aria-label={en ? "Resources" : "Lainnya"}
+          className="hidden items-center gap-3 lg:flex xl:gap-4"
+        >
+          <Link href={en ? "/en/notes" : "/catatan"} className="nav-link meta-label">
+            {en ? "Notes" : "Catatan"}
+          </Link>
+          <Link href={en ? "/en/certificates" : "/sertifikat"} className="nav-link meta-label">
+            {en ? "Certificates" : "Sertifikat"}
+          </Link>
         </nav>
-        <div className="flex items-center gap-2">
-          <LangToggle />
+
+        <div className="flex shrink-0 items-center gap-2">
+          <div className="hidden sm:block">
+            <LangToggle />
+          </div>
           <ThemeToggle />
-          <button ref={menuButton} type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="menu-mobile" onClick={() => setMenuOpen(!menuOpen)} className={`nav-menu-button grid h-11 w-11 place-items-center rounded-full border border-line text-text lg:hidden ${menuOpen ? "is-open" : ""}`}>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            aria-label={en ? (menuOpen ? "Close menu" : "Open menu") : menuOpen ? "Tutup menu" : "Buka menu"}
+            aria-expanded={menuOpen}
+            aria-controls="menu-mobile"
+            onClick={toggleMenu}
+            className={`nav-menu-button grid h-11 w-11 place-items-center rounded-full border border-line text-text lg:hidden ${
+              menuOpen ? "is-open" : ""
+            }`}
+          >
             {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
         </div>
       </div>
-      {menuOpen && <nav id="menu-mobile" aria-label={locale === "en" ? "Page sections" : "Bagian halaman"} className="mobile-menu border-t border-line px-4 py-8 lg:hidden">
-        <div className="mx-auto max-w-[1200px]">
-          {labels.map((label, i) => {
-            const aktif = activeSection === HREFS[i].slice(1);
-            return (
-              <a
-                key={hrefs[i]}
-                href={hrefs[i]}
-                onClick={() => setMenuOpen(false)}
-                aria-current={aktif ? "true" : undefined}
-                style={{ "--menu-index": i } as CSSProperties}
-                className={`mobile-menu-link meta-label flex min-h-12 items-center gap-3 py-4 text-2xl ${aktif ? "is-active text-signal" : "text-muted"}`}
-              >
-                <span className="mobile-menu-mark" aria-hidden="true">→</span>
-                {label}
-              </a>
-            );
-          })}
-        </div>
-      </nav>}
+
+      {menuOpen && (
+        <nav
+          id="menu-mobile"
+          aria-label={en ? "Page sections" : "Bagian halaman"}
+          data-lenis-prevent
+          className="mobile-menu absolute inset-x-0 top-full max-h-[calc(100svh_-_3.5rem)] overflow-y-auto border-t border-line bg-bg/95 px-4 pb-8 pt-3 shadow-[0_28px_48px_-28px_rgba(0,0,0,0.55)] backdrop-blur-xl lg:hidden"
+        >
+          <div className="mx-auto max-w-[1200px]">
+            {labels.map((label, i) => {
+              const aktif = activeSection === IDS[i];
+              return (
+                <a
+                  key={HREFS[i]}
+                  ref={i === 0 ? firstMenuLinkRef : undefined}
+                  href={hrefs[i]}
+                  onClick={() => setMenuOpen(false)}
+                  aria-current={aktif ? "location" : undefined}
+                  style={{ "--menu-index": i } as CSSProperties}
+                  className={`mobile-menu-link meta-label flex min-h-12 items-center gap-3 py-2.5 text-xl ${
+                    aktif ? "is-active text-signal" : "text-muted"
+                  }`}
+                >
+                  <span className="mobile-menu-mark" aria-hidden="true">→</span>
+                  {label}
+                </a>
+              );
+            })}
+
+            <div className="my-4 border-t border-line" role="presentation" />
+
+            <Link
+              href={en ? "/en/notes" : "/catatan"}
+              onClick={() => setMenuOpen(false)}
+              style={{ "--menu-index": labels.length } as CSSProperties}
+              className="mobile-menu-link flex min-h-12 items-center justify-between gap-3 py-2.5 font-sans text-base font-medium text-text"
+            >
+              {en ? "Notes" : "Catatan"}
+              <span className="font-mono" aria-hidden="true">→</span>
+            </Link>
+            <Link
+              href={en ? "/en/certificates" : "/sertifikat"}
+              onClick={() => setMenuOpen(false)}
+              style={{ "--menu-index": labels.length + 1 } as CSSProperties}
+              className="mobile-menu-link flex min-h-12 items-center justify-between gap-3 py-2.5 font-sans text-base font-medium text-text"
+            >
+              {en ? "Certificates" : "Sertifikat"}
+              <span className="font-mono" aria-hidden="true">→</span>
+            </Link>
+
+            <div className="mt-4 border-t border-line pt-4 sm:hidden">
+              <LangToggle />
+            </div>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }
