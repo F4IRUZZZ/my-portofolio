@@ -147,13 +147,30 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
     return () => desktop.removeEventListener("change", onChange);
   }, [menuOpen]);
 
-  /* 6) Escape dan klik di luar header */
+  /* 6) Escape, klik di luar header, dan focus trap di dalam menu */
   useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
         menuButtonRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const root = headerRef.current;
+      if (!root) return;
+      const items = Array.from(
+        root.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+      ).filter((el) => el.offsetParent !== null);
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
     const onPointerDown = (event: PointerEvent) => {
@@ -268,36 +285,52 @@ export function Header({ site, locale: requestedLocale }: { site: Site; locale?:
                   onClick={() => setMenuOpen(false)}
                   aria-current={aktif ? "location" : undefined}
                   style={{ "--menu-index": i } as CSSProperties}
-                  className={`mobile-menu-link meta-label flex min-h-12 items-center gap-3 py-2.5 text-xl ${
-                    aktif ? "is-active text-signal" : "text-muted"
+                  className={`mobile-menu-link group flex min-h-14 items-center gap-3 border-b border-line/60 py-3 ${
+                    aktif ? "is-active text-signal" : "text-text"
                   }`}
                 >
-                  <span className="mobile-menu-mark" aria-hidden="true">→</span>
-                  {label}
+                  <span className="meta-label w-6 shrink-0 text-muted">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="min-w-0 flex-1 truncate font-sans text-lg font-medium">{label}</span>
+                  <span
+                    className="mobile-menu-mark shrink-0 font-mono text-muted transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  >
+                    →
+                  </span>
                 </a>
               );
             })}
 
-            <div className="my-4 border-t border-line" role="presentation" />
+            <p className="meta-label mt-6 text-muted">{en ? "Resources" : "Lainnya"}</p>
+            <div className="mt-1">
+              <Link
+                href={en ? "/en/notes" : "/catatan"}
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-12 items-center justify-between gap-3 text-base font-medium text-text"
+              >
+                {en ? "Notes" : "Catatan"}
+                <span className="font-mono text-muted" aria-hidden="true">→</span>
+              </Link>
+              <Link
+                href={en ? "/en/certificates" : "/sertifikat"}
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-12 items-center justify-between gap-3 text-base font-medium text-text"
+              >
+                {en ? "Certificates" : "Sertifikat"}
+                <span className="font-mono text-muted" aria-hidden="true">→</span>
+              </Link>
+            </div>
 
-            <Link
-              href={en ? "/en/notes" : "/catatan"}
+            <a
+              href={site.cv}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              style={{ "--menu-index": labels.length } as CSSProperties}
-              className="mobile-menu-link flex min-h-12 items-center justify-between gap-3 py-2.5 font-sans text-base font-medium text-text"
+              className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[2px] bg-signal px-6 font-sans text-base font-semibold text-on-signal"
             >
-              {en ? "Notes" : "Catatan"}
+              {t.cv}
               <span className="font-mono" aria-hidden="true">→</span>
-            </Link>
-            <Link
-              href={en ? "/en/certificates" : "/sertifikat"}
-              onClick={() => setMenuOpen(false)}
-              style={{ "--menu-index": labels.length + 1 } as CSSProperties}
-              className="mobile-menu-link flex min-h-12 items-center justify-between gap-3 py-2.5 font-sans text-base font-medium text-text"
-            >
-              {en ? "Certificates" : "Sertifikat"}
-              <span className="font-mono" aria-hidden="true">→</span>
-            </Link>
+            </a>
 
             <div className="mt-4 border-t border-line pt-4 sm:hidden">
               <LangToggle />
