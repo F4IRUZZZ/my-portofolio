@@ -27,19 +27,22 @@ export function ThemeToggle() {
     }
   }
 
+  const terang = tema === "light";
+
   return (
     <button
       type="button"
       onClick={ganti}
-      aria-label={tema === "dark" ? "Ganti ke tema terang" : "Ganti ke tema gelap"}
-      aria-pressed={tema === "light"}
+      aria-pressed={terang}
+      aria-label="Mode terang"
+      title={terang ? "Ganti ke tema gelap" : "Ganti ke tema terang"}
       className="grid h-11 w-11 place-items-center rounded-full border border-line text-text transition-colors duration-[160ms] ease-out hover:border-signal hover:text-signal"
     >
       {siap ? (
-        tema === "dark" ? (
-          <Sun size={18} aria-hidden="true" />
-        ) : (
+        terang ? (
           <Moon size={18} aria-hidden="true" />
+        ) : (
+          <Sun size={18} aria-hidden="true" />
         )
       ) : (
         <span className="h-[18px] w-[18px]" aria-hidden="true" />
