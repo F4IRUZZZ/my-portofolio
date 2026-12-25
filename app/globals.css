@@ -1,35 +1,21 @@
 @import "tailwindcss";
 
-/* Token warna PRD §5.1 — gelap adalah default; terang via [data-theme="light"]. */
-:root,
-:root[data-theme="dark"] {
-  --bg: #0b0b0c;
-  --surface: #141416;
-  --surface-2: #1c1c1f;
-  --text: #f2f1ec;
-  --muted: #a6a49d;
-  --border: rgba(255, 255, 255, 0.14);
-  --signal: #e0b15c;
-  --focus: #7fb4ff;
-  --on-signal: #171310;
-  --glass: rgba(20, 20, 22, 0.68);
-  --glass-strong: rgba(20, 20, 22, 0.84);
-  --glass-highlight: rgba(255, 255, 255, 0.1);
-}
-
-:root[data-theme="light"] {
-  --bg: #f4f2ec;
-  --surface: #fbfaf6;
-  --surface-2: #efede4;
-  --text: #12120f;
-  --muted: #55544e;
-  --border: rgba(18, 18, 15, 0.16);
-  --signal: #8a5a12;
-  --focus: #1f4fd8;
-  --on-signal: #fff8ec;
-  --glass: rgba(251, 250, 246, 0.68);
-  --glass-strong: rgba(251, 250, 246, 0.86);
-  --glass-highlight: rgba(18, 18, 15, 0.1);
+/* Token warna Fase A (monokrom): satu tema gelap #090909/off-white, tanpa aksen warna.
+   --signal kini off-white dan --on-signal sehitam latar, jadi tombol aksen tetap terbaca. */
+:root {
+  color-scheme: dark;
+  --bg: #090909;
+  --surface: #111111;
+  --surface-2: #1a1a1a;
+  --text: #f0eee9;
+  --muted: #a1a1a1;
+  --border: rgba(240, 238, 233, 0.14);
+  --signal: #f0eee9;
+  --focus: #f0eee9;
+  --on-signal: #090909;
+  --glass: rgba(17, 17, 17, 0.68);
+  --glass-strong: rgba(17, 17, 17, 0.86);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
 }
 
 /* Token gerak PRD §8.2 — expressive choreography */
@@ -65,6 +51,19 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+  }
+
+  /* Film grain global (Fase A, gaya referensi): SVG noise statis di atas semua
+     lapisan konten, di bawah loader (9999) dan progress bar (9998). */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -104,10 +103,16 @@
   }
   .is-visible .section-number { transition-delay: 80ms; }
   .is-visible .section-title { transition-delay: 180ms; }
-  .is-visible .section-heading > .meta-label { transition-delay: 340ms; }
+  .is-visible .section-heading > .meta-label,
+  .is-visible .section-heading-note { transition-delay: 340ms; }
+
   .is-visible .section-number,
   .is-visible .section-title,
-  .is-visible .section-heading > .meta-label { opacity: 1; transform: none; }
+  .is-visible .section-heading-note,
+  .is-visible .section-heading > .meta-label {
+    opacity: 1;
+    transform: none;
+  }
 
   [data-stagger] > * {
     opacity: 0;
@@ -683,7 +688,8 @@
       transition-duration: 0.01ms !important;
       animation-duration: 0.01ms !important;
     }
-    .hero-noise {
+    .hero-noise,
+    body::after {
       display: none;
     }
     [data-reveal],
@@ -757,6 +763,56 @@
     -webkit-backdrop-filter: blur(24px) saturate(1.2);
   }
 
+  /* Panel specimen Fase A (fondasi Fase B): sudut terpotong ala etched-glass referensi.
+     clip-path menimpa border-radius, jadi jangan digabung dengan rounded-*. */
+  .specimen-panel {
+    position: relative;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface) 86%, transparent);
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  }
+
+  /* Meta-bar atas panel specimen: label kiri, status/tahun kanan, garis bawah tipis. */
+  .specimen-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+    padding: 0.65rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-variant-ligatures: none;
+    color: var(--muted);
+  }
+
+  /* Bingkai sudut (corner tick) untuk plate media exhibit Fase B. */
+  .specimen-frame {
+    position: relative;
+  }
+  .specimen-frame::before,
+  .specimen-frame::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+  }
+  .specimen-frame::before {
+    top: -1px;
+    left: -1px;
+    border-top: 1px solid var(--text);
+    border-left: 1px solid var(--text);
+  }
+  .specimen-frame::after {
+    right: -1px;
+    bottom: -1px;
+    border-right: 1px solid var(--text);
+    border-bottom: 1px solid var(--text);
+  }
+
   .motion-layer { display: none; }
 
   /* Label meta mono PRD §5.2 — ligatur dimatikan agar "->" tidak berubah (PRD §5.2.1 aturan 6). */
@@ -771,7 +827,7 @@
 
   /* Titik status (hero & About): denyut halus; dimatikan total di reduced-motion. */
   @media (prefers-reduced-motion: no-preference) {
-    .hero-status-dot { animation: status-pulse 2.6s var(--ease-in-out) infinite; }
+    .hero-status-dot { animation: status-pulse 2.6s var(--ease-inout) infinite; }
   }
   @keyframes status-pulse {
     0%, 100% { opacity: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 45%, transparent); }
