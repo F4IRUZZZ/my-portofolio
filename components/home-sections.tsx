@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { ChevronDown, ExternalLink, ArrowUpRight } from "lucide-react";
+import { ChevronDown, ExternalLink, ArrowUpRight, X } from "lucide-react";
 import type { Site } from "@/content/schema";
 import type { ProjectDoc } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
@@ -16,9 +16,13 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
   const totalKarya = proyekUnggulan.length;
   const [terbuka, setTerbuka] = useState<number | null>(null);
   const [karyaAktif, setKaryaAktif] = useState(0);
+  const [inspeksi, setInspeksi] = useState<ProjectDoc | null>(null);
+  const karyaSectionRef = useRef<HTMLElement>(null);
   // Sequence bar mengandalkan anchor hash; state aktif diperbarui observer di bawah.
   const fokusKarya = (indeks: number) => {
-    document.getElementById(`karya-exhibit-${indeks + 1}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const section = karyaSectionRef.current;
+    if (window.innerWidth >= 768 && section) window.scrollTo({ top: section.offsetTop + indeks * window.innerHeight, behavior: "smooth" });
+    else document.getElementById(`karya-exhibit-${indeks + 1}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   useEffect(() => {
@@ -45,6 +49,11 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
         const progress = Math.max(0, Math.min(1, (viewport - rect.top) / (viewport + rect.height)));
         section.style.setProperty("--scroll-progress", progress.toFixed(3));
       });
+      const karya = karyaSectionRef.current;
+      if (karya && window.innerWidth >= 768) {
+        const progress = Math.max(0, Math.min(1, -karya.getBoundingClientRect().top / Math.max(1, karya.offsetHeight - viewport)));
+        setKaryaAktif(Math.min(totalKarya - 1, Math.floor(progress * totalKarya * 1.1)));
+      }
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(updateProgress); };
     updateProgress();
@@ -82,33 +91,15 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
         </div>
       </section>
 
-      {/* 02 — Manifesto */}
-      <section data-reveal data-scroll-section className={SECTION}>
-        <SectionHead nomor="02" judul={t.manifesto} />
-        <blockquote className="max-w-[22ch] text-balance font-serif text-[clamp(1.75rem,4.4vw,3.25rem)] italic leading-[1.12] text-text">
-          {site.manifesto[locale]}
-        </blockquote>
-        <p className="meta-label mt-4 text-muted">— {site.name}, 2026</p>
-        <div data-stagger className="mt-10 grid gap-6 md:mt-12 md:grid-cols-3 md:gap-8">
-          {site.pillars.map((p, i) => (
-            <article key={p.title[locale]} style={{ "--stagger-index": i } as CSSProperties} className="min-w-0 border-t border-line pt-4">
-              <span className="meta-label text-signal">0{i + 1}</span>
-              <h3 className="mt-4 text-balance font-serif text-2xl text-text md:text-3xl">{p.title[locale]}</h3>
-              <p className="mt-2.5 text-muted">{p.desc[locale]}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
       {/* 03 — Karya: exhibit vertikal bergaya arsip */}
-      <section data-reveal data-scroll-section className="karya-section border-t border-line" id="karya" aria-label={t.projects}>
+      <section data-reveal data-scroll-section className="karya-section border-t border-line" id="karya" aria-label={t.projects} ref={karyaSectionRef} style={{ "--total-karya": totalKarya } as CSSProperties}>
         <div className="karya-shell">
           <div className="karya-head">
             <SectionHead nomor="03" judul={t.projects} catatan={locale === "en" ? `${totalKarya} exhibits in sequence` : `${totalKarya} exhibit berurutan`} />
           </div>
           <div className="karya-exhibits">
             {proyekUnggulan.map((p, i) => (
-              <article key={p.frontmatter.slug} id={`karya-exhibit-${i + 1}`} className={`karya-exhibit ${i % 2 ? "is-reverse" : ""}`}>
+              <article key={p.frontmatter.slug} id={`karya-exhibit-${i + 1}`} className={`karya-exhibit ${i % 2 ? "is-reverse" : ""} ${karyaAktif === i ? "is-active" : ""}`}>
                 <div className="specimen-panel karya-specimen">
                   <div className="specimen-meta">
                     <span>Exhibit // {String(i + 1).padStart(2, "0")} · {p.frontmatter.type}</span>
@@ -133,10 +124,10 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
                     {p.frontmatter.stack.map((stack) => <span key={stack} className="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">{stack}</span>)}
                   </div>
                   <div className="mt-7 flex flex-wrap items-center gap-3">
-                    <TransitionLink href={locale === "en" ? `/en/work/${p.frontmatter.slug}` : `/karya/${p.frontmatter.slug}`} className="btn-outline">{locale === "en" ? "Inspect specification" : "Inspeksi spesifikasi"} <ArrowUpRight size={15} aria-hidden="true" /></TransitionLink>
                     {p.frontmatter.links.live && <a href={p.frontmatter.links.live} target="_blank" rel="noopener noreferrer" className="link-chip">Live site <ExternalLink size={14} aria-hidden="true" /></a>}
                     {p.frontmatter.links.repo && <a href={p.frontmatter.links.repo} target="_blank" rel="noopener noreferrer" className="link-chip">Repo <ExternalLink size={14} aria-hidden="true" /></a>}
                   </div>
+                  <button type="button" onClick={() => setInspeksi(p)} className="karya-inspect-hover btn-outline">{locale === "en" ? "Inspect specification" : "Inspeksi spesifikasi"} <ArrowUpRight size={15} aria-hidden="true" /></button>
                 </div>
               </article>
             ))}
@@ -148,8 +139,25 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
             </nav>
             <span className="meta-label text-muted"><span className="text-signal">{String(karyaAktif + 1).padStart(2, "0")}</span> / {String(totalKarya).padStart(2, "0")}</span>
           </div>
+          <div className="karya-progress" role="progressbar" aria-label={locale === "en" ? "Project sequence progress" : "Progres urutan proyek"} aria-valuemin={1} aria-valuemax={totalKarya} aria-valuenow={karyaAktif + 1}>
+            <span className="karya-progress-fill" style={{ width: `${((karyaAktif + 1) / totalKarya) * 100}%` }} />
+          </div>
         </div>
       </section>
+
+      <div className="modal-overlay" data-state={inspeksi ? "open" : "closed"} onClick={() => setInspeksi(null)}>
+        <div className="modal-content" role="dialog" aria-modal="true" onClick={(event) => event.stopPropagation()}>
+          <div className="flex items-start justify-between gap-4">
+            <h2 className="font-serif text-3xl text-text">{inspeksi?.frontmatter.title}</h2>
+            <button type="button" onClick={() => setInspeksi(null)} aria-label="Close"><X size={22} /></button>
+          </div>
+          <p className="mt-4 text-muted">{inspeksi?.frontmatter.summary[locale]}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            {inspeksi && <TransitionLink href={locale === "en" ? `/en/work/${inspeksi.frontmatter.slug}` : `/karya/${inspeksi.frontmatter.slug}`} className="btn-outline">{locale === "en" ? "View detail project" : "Lihat detail project"} <ArrowUpRight size={15} /></TransitionLink>}
+            {inspeksi?.frontmatter.links.repo && <a href={inspeksi.frontmatter.links.repo} target="_blank" rel="noopener noreferrer" className="btn-outline">GitHub <ExternalLink size={15} /></a>}
+          </div>
+        </div>
+      </div>
 
       {/* 04 — Keahlian */}
       <section data-reveal data-scroll-section className={SECTION} id="keahlian">

@@ -150,8 +150,8 @@
   .motion-underline:hover::after,
   .motion-underline:focus-visible::after { right: 0; }
 
-  .project-media { 
-    transform-origin: center; 
+  .project-media {
+    transform-origin: center;
     transition: transform 880ms var(--ease-cinematic);
   }
   .project-copy::before {
@@ -167,35 +167,74 @@
   }
   .project-copy span:last-child { transition: transform 620ms var(--ease-cinematic), color 320ms ease; }
 
-  /* Showcase Karya: exhibit vertikal bergaya arsip (Fase B). */
-  .karya-section { position: relative; }
-  .karya-shell { width: min(1200px, calc(100% - 2rem)); margin-inline: auto; padding-block: 4rem 5rem; }
-  .karya-head { margin-bottom: 3rem; }
-  .karya-exhibits { display: grid; gap: 8rem; }
-  .karya-exhibit { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; scroll-margin-top: 6rem; }
+      /* Showcase Karya: pinned transition (Fase B Refined). */
+  .karya-section { position: relative; height: calc(var(--total-karya, 5) * 100vh); }
+  .karya-shell { position: sticky; top: 0; height: 100vh; width: 100%; display: flex; flex-direction: column; overflow: hidden; padding-block: 2.5rem 1.5rem; }
+  .karya-head { width: min(1200px, calc(100% - 2rem)); margin-inline: auto; flex-shrink: 0; }
+  .karya-exhibits { position: relative; flex: 1; min-height: 0; width: min(1200px, calc(100% - 2rem)); margin-inline: auto; margin-top: 1rem; }
+  .karya-exhibit {
+    position: absolute; inset: 0 0 5.5rem;
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr); gap: clamp(2rem, 6vw, 6rem); align-items: center;
+    padding-bottom: 4.5rem;
+    min-height: 0;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translate3d(0, 28px, 0) scale(0.985);
+    filter: blur(5px);
+    transition: opacity 520ms var(--ease-cinematic), visibility 520ms var(--ease-cinematic), transform 700ms var(--ease-cinematic), filter 520ms var(--ease-cinematic);
+  }
+  .karya-exhibit.is-active { opacity: 1; visibility: visible; pointer-events: auto; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
   .karya-exhibit.is-reverse .karya-specimen { order: 2; }
   .karya-exhibit.is-reverse .karya-copy { order: 1; }
+
   .karya-specimen { min-width: 0; padding: 0.75rem; }
   .karya-specimen .specimen-meta { margin: -0.75rem -0.75rem 0.75rem; }
   .karya-media { overflow: hidden; isolation: isolate; }
   .karya-media img { transform: scale(1); transition: transform 880ms var(--ease-cinematic); }
   .karya-plate-label { position: absolute; bottom: 0.75rem; left: 0.75rem; padding: 0.4rem 0.6rem; background: color-mix(in srgb, var(--bg) 82%, transparent); color: var(--muted); }
-  .karya-copy { min-width: 0; }
-  .karya-sequence { position: sticky; bottom: 1rem; z-index: 10; display: flex; align-items: center; gap: 1rem; margin-top: 5rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(16px); }
-  .karya-sequence-links { display: flex; min-width: 0; flex: 1; flex-wrap: wrap; gap: 0.4rem; }
-  .karya-sequence-link { border: 1px solid var(--border); padding: 0.55rem 0.7rem; color: var(--muted); transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease; }
-  .karya-sequence-link:hover, .karya-sequence-link:focus-visible { border-color: var(--text); color: var(--text); background: var(--surface-2); }
-  @media (hover: hover) and (pointer: fine) { .karya-exhibit:hover .karya-media img { transform: scale(1.03); } }
-  @media (max-width: 767px) {
-    .karya-shell { width: min(100% - 2rem, 42rem); padding-block: 3.5rem 4rem; }
-    .karya-sequence { position: static; }
+  .karya-copy { min-width: 0; display: flex; flex-direction: column; }
+  .karya-inspect-hover { position: absolute; left: 1rem; bottom: 1rem; z-index: 3; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 320ms var(--ease-out), transform 420ms var(--ease-cinematic); }
+  .karya-exhibit:hover .karya-inspect-hover, .karya-exhibit:focus-within .karya-inspect-hover { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .karya-progress { height: 2px; flex: 0 0 6rem; overflow: hidden; background: var(--border); }
+  .karya-progress-fill { display: block; height: 100%; background: var(--signal); transition: width 500ms var(--ease-cinematic); }
+  .karya-sequence-link { position: relative; }
+  .karya-sequence-link.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--signal); }
+  @media (prefers-reduced-motion: reduce) {
+    .karya-exhibit, .karya-inspect-hover, .karya-progress-fill { transition: none; }
+  }
 
-    .karya-exhibits { gap: 5rem; }
-    .karya-exhibit, .karya-exhibit.is-reverse { display: flex; flex-direction: column; align-items: stretch; gap: 1.75rem; }
+  .karya-sequence {
+    position: absolute; bottom: 0; z-index: 10;
+    display: flex; align-items: center; gap: 1rem;
+    margin-inline: auto; width: min(1200px, calc(100% - 2rem));
+    padding: 0.7rem 0.9rem; border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(16px);
+  }
+  .karya-sequence-links { display: flex; min-width: 0; flex: 1; flex-wrap: wrap; gap: 0.4rem; }
+  .karya-sequence-link { border: 1px solid var(--border); padding: 0.55rem 0.7rem; color: var(--muted); cursor: pointer; background: transparent; transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease; }
+  .karya-sequence-link:hover, .karya-sequence-link:focus-visible { border-color: var(--text); color: var(--text); background: var(--surface-2); }
+  .karya-sequence-link.is-active { border-color: var(--signal); color: var(--text); background: var(--surface-1); }
+
+  @media (hover: hover) and (pointer: fine) { .karya-exhibit:hover .karya-media img { transform: scale(1.03); } }
+
+  @media (max-width: 767px) {
+    .karya-section { height: auto; }
+    .karya-shell { position: relative; height: auto; padding-block: 3.5rem 4rem; overflow: visible; width: 100%; }
+    .karya-exhibits { display: grid; gap: 5rem; margin-top: 3rem; width: min(100% - 2rem, 42rem); }
+    .karya-exhibit { position: relative; opacity: 1; visibility: visible; pointer-events: auto; transform: none; filter: none; padding-bottom: 0; display: flex; flex-direction: column; align-items: stretch; gap: 1.75rem; }
+    .karya-copy { max-height: none; overflow: visible; padding-right: 0; }
+    .karya-inspect-hover { opacity: 1; transform: none; pointer-events: auto; position: static; margin-top: 1.5rem; }
+    .karya-progress { flex-basis: 3rem; }
     .karya-exhibit.is-reverse .karya-specimen, .karya-exhibit.is-reverse .karya-copy { order: initial; }
-    .karya-sequence { align-items: flex-start; flex-wrap: wrap; gap: 0.6rem; bottom: 0.5rem; }
+    .karya-sequence { position: sticky; bottom: 1rem; align-items: flex-start; flex-wrap: wrap; gap: 0.6rem; margin-top: 3rem; width: min(100% - 2rem, 42rem); }
     .karya-sequence-links { order: 3; flex-basis: 100%; }
   }
+
+  /* Modal Inspeksi */
+  .modal-overlay { position: fixed; inset: 0; z-index: 100; background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(8px); display: grid; place-items: center; padding: 1.5rem; opacity: 0; pointer-events: none; transition: opacity 300ms ease; }
+  .modal-overlay[data-state="open"] { opacity: 1; pointer-events: auto; }
+  .modal-content { background: var(--bg); border: 1px solid var(--line); width: 100%; max-width: 540px; padding: 2rem; transform: translateY(10px); transition: transform 300ms var(--ease-out); }
+  .modal-overlay[data-state="open"] .modal-content { transform: translateY(0); }
+
 
   /* Penghargaan: zoom gambar hanya di dalam frame (overflow ter-clip), tanpa modal. */
   .award-media img { transition: transform 880ms var(--ease-cinematic); }
@@ -366,17 +405,17 @@
     opacity: 0;
     animation: hero-cascade 920ms var(--ease-cinematic) both;
   }
-  
+
   .animate-hero-panel {
     animation: hero-panel-in 620ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
   }
-  
+
   @keyframes hero-cascade {
     0% { opacity: 0; transform: translate3d(0, 48px, 0) scale(0.94); filter: blur(8px); }
     60% { opacity: 0.92; }
     100% { opacity: 1; transform: none; filter: blur(0px); }
   }
-  
+
   @keyframes hero-panel-enter {
     0% { opacity: 0; transform: translate3d(32px, 24px, 0) scale(0.92) rotate(1deg); }
     65% { opacity: 0.95; }
@@ -502,80 +541,80 @@
     overflow: hidden;
     animation: cover-reveal 1200ms var(--ease-cinematic) both 200ms;
   }
-  
+
   .project-cover-image {
     animation: cover-zoom 1800ms var(--ease-cinematic) both 200ms;
   }
-  
+
   @keyframes cover-reveal {
     0% { opacity: 0; clip-path: inset(0 100% 0 0); }
     100% { opacity: 1; clip-path: inset(0 0 0 0); }
   }
-  
+
   @keyframes cover-zoom {
     0% { transform: scale(1.18); }
     100% { transform: scale(1); }
   }
-  
+
   .project-title {
     animation: title-enter 920ms var(--ease-cinematic) both 400ms;
   }
-  
+
   @keyframes title-enter {
     0% { opacity: 0; transform: translate3d(0, 48px, 0); }
     100% { opacity: 1; transform: none; }
   }
-  
+
   .project-metadata {
     animation: metadata-enter 680ms var(--ease-cinematic) both 600ms;
   }
-  
+
   @keyframes metadata-enter {
     0% { opacity: 0; transform: translate3d(0, 24px, 0); }
     100% { opacity: 1; transform: none; }
   }
-  
+
   .project-metric {
     opacity: 0;
     animation: metric-count 1200ms var(--ease-bounce) both;
     animation-delay: calc(800ms + (var(--metric-index, 0) * 180ms));
   }
-  
+
   @keyframes metric-count {
     0% { opacity: 0; transform: translate3d(0, 32px, 0) scale(0.8); }
     60% { transform: scale(1.08); }
     100% { opacity: 1; transform: none; }
   }
-  
+
   .project-stack-chip {
     opacity: 0;
     animation: chip-pop 520ms var(--ease-spring) both;
     animation-delay: calc(var(--chip-index, 0) * 60ms);
   }
-  
+
   @keyframes chip-pop {
     0% { opacity: 0; transform: scale(0.7); }
     50% { transform: scale(1.08); }
     100% { opacity: 1; transform: scale(1); }
   }
-  
+
   .project-link {
     position: relative;
     transition: transform 420ms var(--ease-cinematic), color 240ms ease;
   }
-  
+
   .project-link:hover {
     transform: translate3d(4px, 0, 0);
   }
-  
+
   .project-nav-link {
     transition: transform 620ms var(--ease-cinematic), color 320ms ease;
   }
-  
+
   .project-nav-link[data-direction="prev"]:hover {
     transform: translate3d(-12px, 0, 0);
   }
-  
+
   .project-nav-link[data-direction="next"]:hover {
     transform: translate3d(12px, 0, 0);
   }
@@ -629,9 +668,9 @@
     .award-media:hover img,
     .award-media:focus-visible img { transform: none; }
     .hero-status-dot { animation: none; }
-    .page-loader { 
+    .page-loader {
       transition-duration: 0.01ms !important;
-      opacity: 0 !important; 
+      opacity: 0 !important;
       transform: translateY(-100%) !important;
     }
     .scroll-progress-bar-fill,
