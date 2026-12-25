@@ -9,8 +9,8 @@ import type { ProjectDoc } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 import { text } from "@/lib/i18n";
 
-/** Pin horizontal hanya di desktop; tablet 640–1023 memakai grid 2 kolom. */
-const PIN_QUERY = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
+/** Pin horizontal layout Fase 1: aktif ≥768px tanpa reduced-motion. */
+const PIN_QUERY = "(min-width: 768px) and (prefers-reduced-motion: no-preference)";
 
 const SECTION = "scroll-section mx-auto max-w-[1200px] border-t border-line px-4 py-14 md:px-6 md:py-20 lg:py-24";
 
@@ -127,99 +127,56 @@ export function HomeSections({ site, proyek, locale = "id" }: { site: Site; proy
         </div>
       </section>
 
-      {/* 03 — Karya: grid 1 kolom (<640), grid 2 kolom (640–1023), pin horizontal (>=1024) */}
-      <section
-        ref={karyaSectionRef}
-        data-reveal
-        data-scroll-section
-        className="karya-section scroll-section border-t border-line"
-        id="karya"
-        aria-label={t.projects}
-      >
+      {/* 03 — Karya: layout Fase 1 (pin ≥768px, media kiri/teks kanan) */}
+      <section ref={karyaSectionRef} data-reveal data-scroll-section className="karya-section scroll-section border-t border-line" id="karya" aria-label={t.projects}>
         <div className="karya-sticky">
-          <div className="karya-shell mx-auto w-full max-w-[1200px] px-4 md:px-6">
-            <div className="karya-head">
-              <SectionHead
-                nomor="03"
-                judul={t.projects}
-                catatan={locale === "en" ? `${totalKarya} featured projects` : `${totalKarya} proyek unggulan`}
-              />
-            </div>
-
-            <div className="karya-viewport">
-              <div ref={karyaTrackRef} className="karya-track">
-                {proyekUnggulan.map((p, i) => (
-                  <a
-                    href={locale === "en" ? `/en/work/${p.frontmatter.slug}` : `/karya/${p.frontmatter.slug}`}
-                    key={p.frontmatter.slug}
-                    onFocus={() => fokusKarya(i)}
-                    aria-label={`${t.viewProject}: ${p.frontmatter.title}`}
-                    className={`karya-card group ${i === karyaAktif ? "is-active" : ""}`}
-                  >
-                    <div className="karya-card-inner">
-                      <div className="karya-media relative">
-                        <img
-                          src={p.frontmatter.cover}
-                          alt=""
-                          width={1600}
-                          height={1000}
-                          loading={i === 0 ? "eager" : "lazy"}
-                          decoding="async"
-                          className="h-full w-full object-cover"
-                        />
-                        <span className="meta-label absolute left-3 top-3 rounded-full bg-bg/80 px-2.5 py-1 text-text/90 backdrop-blur-sm">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                      </div>
-
-                      <div className="karya-copy min-w-0">
-                        <div className="meta-label flex items-center justify-between gap-3 text-muted">
-                          <span className="min-w-0 truncate">{p.frontmatter.type}</span>
-                          <span className="shrink-0">{String(p.frontmatter.year)}</span>
-                        </div>
-
-                        <h3 className="text-balance break-words font-serif text-2xl leading-[1.15] text-text lg:text-[1.9rem] lg:leading-[1.1]">
-                          {p.frontmatter.title}
-                        </h3>
-
-                        <p className="line-clamp-2 text-sm leading-relaxed text-muted lg:line-clamp-3">
-                          {p.frontmatter.summary[locale]}
-                        </p>
-
-                        <div className="flex flex-wrap gap-1.5">
-                          {p.frontmatter.stack.slice(0, 3).map((s) => (
-                            <span key={s} className="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
-                              {s}
-                            </span>
-                          ))}
-                        </div>
-
-                        <p className="meta-label flex items-center gap-2 text-muted">
-                          <span
-                            className={`h-1.5 w-1.5 shrink-0 rounded-full ${p.frontmatter.status === "released" ? "bg-signal" : "bg-muted/50"}`}
-                            aria-hidden="true"
-                          />
-                          {statusLabel[p.frontmatter.status]}
-                        </p>
-
-                        <span className="karya-cta">
-                          {t.viewProject}
-                          <ArrowUpRight size={15} aria-hidden="true" />
-                        </span>
-                      </div>
+          <div className="karya-head">
+            <SectionHead nomor="03" judul={t.projects} catatan={locale === "en" ? `${totalKarya} featured projects` : `${totalKarya} proyek unggulan`} />
+          </div>
+          <div className="karya-viewport">
+            <div ref={karyaTrackRef} className="karya-track">
+              {proyekUnggulan.map((p, i) => (
+                <a
+                  href={locale === "en" ? `/en/work/${p.frontmatter.slug}` : `/karya/${p.frontmatter.slug}`}
+                  key={p.frontmatter.slug}
+                  onFocus={() => fokusKarya(i)}
+                  aria-label={`${t.viewProject}: ${p.frontmatter.title}`}
+                  className={`karya-card glass-surface group overflow-hidden rounded-2xl hover:border-signal focus-visible:border-signal lg:bg-transparent ${i === karyaAktif ? "is-active" : ""}`}
+                >
+                  <div className="karya-card-inner">
+                  <div className="project-media karya-media relative aspect-[16/10] overflow-hidden border border-line bg-surface-2">
+                    <img src={p.frontmatter.cover} alt="" width={1600} height={1000} loading={i === 0 ? "eager" : "lazy"} className="h-full w-full object-cover" />
+                    <span className="meta-label absolute left-4 top-4 text-text/90">{String(i + 1).padStart(2, "0")}</span>
+                  </div>
+                  <div className="project-copy karya-copy relative bg-surface p-6 md:bg-transparent md:p-0">
+                    <div className="meta-label flex justify-between text-muted">
+                      <span>{p.frontmatter.type}</span>
+                      <span>{String(p.frontmatter.year)}</span>
                     </div>
-                  </a>
-                ))}
-              </div>
+                    <h3 className="mt-4 font-serif text-2xl leading-[1.15] text-text md:text-3xl lg:text-[2rem] lg:leading-[1.1]">{p.frontmatter.title}</h3>
+                    <p className="mt-2.5 line-clamp-3 text-sm text-muted md:text-[15px]">{p.frontmatter.summary[locale]}</p>
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {p.frontmatter.stack.slice(0, 3).map((s) => (
+                        <span key={s} className="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">{s}</span>
+                      ))}
+                    </div>
+                    <p className="meta-label mt-4 flex items-center gap-2 text-muted">
+                      <span className={`h-1.5 w-1.5 rounded-full ${p.frontmatter.status === "released" ? "bg-signal" : "bg-muted/50"}`} aria-hidden="true" />
+                      {statusLabel[p.frontmatter.status]}
+                    </p>
+                    <span className="karya-cta mt-5 inline-flex items-center gap-2 font-sans text-sm font-semibold text-text group-hover:text-signal group-focus-visible:text-signal">
+                      {t.viewProject} <ArrowUpRight size={15} aria-hidden="true" />
+                    </span>
+                  </div>
+                  </div>
+                </a>
+              ))}
             </div>
-
-            <div className="karya-foot" aria-hidden="true">
-              <span className="karya-counter meta-label text-muted">
-                <span className="text-signal">{String(karyaAktif + 1).padStart(2, "0")}</span> / {String(totalKarya).padStart(2, "0")}
-              </span>
-              <span className="karya-progress"><span className="karya-progress-fill" /></span>
-              <span className="karya-hint meta-label text-muted">{locale === "en" ? "Keep scrolling" : "Lanjutkan scroll"}</span>
-            </div>
+          </div>
+          <div className="karya-foot flex items-center gap-4" aria-hidden="true">
+            <span className="karya-counter meta-label text-muted"><span className="text-signal">{String(karyaAktif + 1).padStart(2, "0")}</span> / {String(totalKarya).padStart(2, "0")}</span>
+            <span className="karya-progress"><span className="karya-progress-fill" /></span>
+            <span className="karya-hint meta-label text-muted">{locale === "en" ? "Keep scrolling" : "Lanjutkan scroll"}</span>
           </div>
         </div>
       </section>
