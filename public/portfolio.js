@@ -365,8 +365,40 @@
       // Di luar mode itu (mobile/layar pendek) perilakunya tetap render langsung.
       function isStickyWorkMode() {
         return window.matchMedia('(min-width: 1024px)').matches
-          && window.matchMedia('(min-height: 761px)').matches;
+          && window.matchMedia('(min-height: 601px)').matches;
       }
+      // Issue #55 (revisi): pendorong transisi exhibit saat scrolling adalah
+      // listener scroll NATIVE (rAF-throttled), bukan ScrollTrigger. Alasannya:
+      // ScrollTrigger bergantung pada CDN GSAP termuat tepat waktu dan pada
+      // start/end yang dihitung saat refresh — bila salah satu meleset,
+      // exhibit tidak pernah berganti saat scroll. Listener native hanya
+      // membaca posisi #work yang sticky diukur langsung dari layout.
+      const workScrollEl = document.getElementById('work');
+      let workScrollTicking = false;
+      function updateWorkExhibitOnScroll() {
+        workScrollTicking = false;
+        if (!workScrollEl || !isStickyWorkMode()) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const modalEl = document.getElementById('project-modal');
+        if (modalEl && !modalEl.hidden) return;
+        const rect = workScrollEl.getBoundingClientRect();
+        const scrollable = workScrollEl.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) return;
+        // Hanya saat wrap sedang sticky (section menutupi viewport).
+        if (rect.top > 64 || rect.bottom < window.innerHeight - 64) return;
+        const progress = Math.max(0, Math.min(1, (64 - rect.top) / scrollable));
+        const rail = document.getElementById('work-scroll-rail');
+        if (rail) rail.style.transform = `scaleX(${Math.max(0.2, progress).toFixed(3)})`;
+        const targetIdx = Math.min(exhibits.length - 1, Math.floor(progress * exhibits.length));
+        if (targetIdx !== currentExhibit) renderExhibit(targetIdx, true);
+      }
+      window.addEventListener('scroll', () => {
+        if (!workScrollTicking) {
+          workScrollTicking = true;
+          requestAnimationFrame(updateWorkExhibitOnScroll);
+        }
+      }, { passive: true });
+      window.addEventListener('resize', updateWorkExhibitOnScroll);
       function goToExhibit(idx) {
         const target = (idx + exhibits.length) % exhibits.length;
         const workEl = document.getElementById('work');
@@ -375,7 +407,7 @@
           const scrollable = Math.max(1, workEl.offsetHeight - window.innerHeight);
           const y = start + (target / exhibits.length) * scrollable + 2;
           window.scrollTo({ top: y, behavior: 'smooth' });
-          // ScrollTrigger onUpdate akan merender exhibit; fallback bila belum aktif.
+          // Listener scroll native akan merender exhibit selama scroll; fallback bila belum aktif.
           setTimeout(() => { if (currentExhibit !== target) renderExhibit(target, true); }, 450);
         } else {
           renderExhibit(target, true);
@@ -918,26 +950,11 @@
         // tanpa fixed, tanpa pin-spacer — void hitam tidak bisa muncul lagi.
         // Di luar mode sticky (mobile/layar pendek) perilaku lama dipertahankan:
         // rail saja, exhibit diganti lewat pill/prev/next/keyboard/modal.
-        const workRailTrigger = onUpdate => ScrollTrigger.create({
-          trigger: '#work',
-          start: 'top 64px',
-          end: 'bottom bottom',
-          scrub: true,
-          onUpdate
-        });
+        // Di mode sticky, exhibit + rail digerakkan listener scroll native
+        // (lihat updateWorkExhibitOnScroll di atas) — ScrollTrigger di sini
+        // hanya menggerakkan rail untuk mode non-sticky.
         const mmWork = gsap.matchMedia();
-        mmWork.add('(min-width: 1024px) and (min-height: 761px)', () => {
-          const st = workRailTrigger(self => {
-            const p = self.progress;
-            const rail = document.getElementById('work-scroll-rail');
-            if (rail) rail.style.transform = `scaleX(${Math.max(0.2, p).toFixed(3)})`;
-            if (reduced) return;
-            const targetIdx = Math.min(exhibits.length - 1, Math.floor(p * exhibits.length));
-            if (targetIdx !== currentExhibit) renderExhibit(targetIdx, true);
-          });
-          return () => st.kill();
-        });
-        mmWork.add('(max-width: 1023px), (max-height: 760px)', () => {
+        mmWork.add('(max-width: 1023px), (max-height: 600px)', () => {
           const st = ScrollTrigger.create({
             trigger: '#work',
             start: 'top 80%',
