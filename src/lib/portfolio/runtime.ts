@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 declare global {
   interface Window {
     __portfolioCleanup?: () => void;
+    __portfolioRuntimeActive?: boolean;
   }
 }
 
@@ -63,6 +64,9 @@ export interface Milestone {
 }
 
 export function initPortfolioRuntime(): () => void {
+  // Guard anti init ganda (mis. StrictMode dev): listener & bunyi tidak berlipat.
+  if (window.__portfolioRuntimeActive) return () => {};
+  window.__portfolioRuntimeActive = true;
   gsap.registerPlugin(ScrollTrigger);
 
       const i18n: Record<Lang, Record<string, string>> = {
@@ -175,9 +179,9 @@ export function initPortfolioRuntime(): () => void {
       ];
 
       const milestones: Milestone[] = [
-        { id: 'lks-dec-2026', category: 'award', typeLabel: { en: 'AWARD', id: 'PENGHARGAAN' }, date: { en: '14–16 DECEMBER 2026', id: '14–16 DESEMBER 2026' }, shortDate: 'DEC 2026', title: { en: '3rd Place — LKS Artificial Intelligence', id: 'Juara 3 — LKS Artificial Intelligence' }, org: 'MKKS Kota Surabaya · SMKN 10 Surabaya', summary: { en: 'Second 2026 podium in Artificial Intelligence at the Surabaya Student Competency Competition (LKS Dikmen), earned with one teammate.', id: 'Meraih Juara 3 bidang Kecerdasan Buatan untuk kedua kalinya pada 2026 di LKS Dikmen Kota Surabaya bersama satu rekan tim.' }, outcomes: { en: ['Certificate No. 50.500.5.7.10 / 6667 / 101.6.25 / 2026', 'Applied machine learning classification & task automation under competition constraints', 'Represented SMKN 10 Surabaya at city-level Dikmen competition'], id: ['Nomor Piagam: 50.500.5.7.10 / 6667 / 101.6.25 / 2026', 'Penerapan klasifikasi machine learning & otomasi tugas di bawah batas waktu lomba', 'Mewakili SMKN 10 Surabaya di tingkat LKS Dikmen Kota Surabaya'] }, tags: ['Artificial Intelligence', 'Classification', 'LKS Surabaya'], link: 'https://alfairuz-portofolio.vercel.app/img/awards/piagam-lks-desember-2026.jpg', linkType: 'cert' },
+        { id: 'lks-dec-2026', category: 'award', typeLabel: { en: 'AWARD', id: 'PENGHARGAAN' }, date: { en: '14–16 DECEMBER 2026', id: '14–16 DESEMBER 2026' }, shortDate: 'DEC 2026', title: { en: '3rd Place — LKS Artificial Intelligence', id: 'Juara 3 — LKS Artificial Intelligence' }, org: 'MKKS Kota Surabaya · SMKN 10 Surabaya', summary: { en: 'Second 2026 podium in Artificial Intelligence at the Surabaya Student Competency Competition (LKS Dikmen), earned with one teammate.', id: 'Meraih Juara 3 bidang Kecerdasan Buatan untuk kedua kalinya pada 2026 di LKS Dikmen Kota Surabaya bersama satu rekan tim.' }, outcomes: { en: ['Certificate No. 50.500.5.7.10 / 6667 / 101.6.25 / 2026', 'Applied machine learning classification & task automation under competition constraints', 'Represented SMKN 10 Surabaya at city-level Dikmen competition'], id: ['Nomor Piagam: 50.500.5.7.10 / 6667 / 101.6.25 / 2026', 'Penerapan klasifikasi machine learning & otomasi tugas di bawah batas waktu lomba', 'Mewakili SMKN 10 Surabaya di tingkat LKS Dikmen Kota Surabaya'] }, tags: ['Artificial Intelligence', 'Classification', 'LKS Surabaya'], link: '/images/awards/piagam-lks-desember-2026.webp', linkType: 'cert' },
         { id: 'pkl-daksa-2026', category: 'internship', typeLabel: { en: 'INTERNSHIP', id: 'PKL INDUSTRI' }, date: { en: '29 JULY – 16 OCTOBER 2026', id: '29 JULI – 16 OKTOBER 2026' }, shortDate: 'JUL – OCT 2026', title: { en: 'Internship — PT. Daksa Indonesia Konsultan', id: 'PKL — PT. Daksa Indonesia Konsultan' }, org: 'Jl. Ngagel Jaya Tengah VI No.11, Surabaya', summary: { en: 'Second industry internship period at a consulting firm in Surabaya, following the earlier academic systems internship at ITS.', id: 'Periode praktik kerja lapangan kedua di perusahaan konsultan di Surabaya, setelah menyelesaikan PKL pertama di ITS.' }, outcomes: { en: ['Built and refined consultancy web workflows in a professional team environment', 'Collaborated on client-facing documentation and structured UI delivery', 'Completed 11-week on-site engineering placement in Surabaya'], id: ['Mengembangkan dan merapikan alur kerja web perusahaan konsultan dalam tim profesional', 'Berkolaborasi pada dokumentasi klien dan pengiriman antarmuka terstruktur', 'Menyelesaikan penempatan PKL 11 minggu di Surabaya'] }, tags: ['Web Development', 'Consultancy', 'Surabaya'], link: 'https://alfairuz-portofolio.vercel.app/en#perjalanan', linkType: 'proj' },
-        { id: 'lks-feb-2026', category: 'award', typeLabel: { en: 'AWARD', id: 'PENGHARGAAN' }, date: { en: '9–11 FEBRUARY 2026', id: '9–11 FEBRUARI 2026' }, shortDate: 'FEB 2026', title: { en: '3rd Place — LKS Artificial Intelligence', id: 'Juara 3 — LKS Artificial Intelligence' }, org: 'MKKS Kota Surabaya · SMKN 10 Surabaya', summary: { en: 'First 2026 city-level LKS Dikmen podium in Artificial Intelligence for SMKN 10 Surabaya, earned alongside one teammate.', id: 'Podium pertama pada 2026 di LKS Dikmen Kota Surabaya bidang Kecerdasan Buatan untuk SMKN 10 Surabaya bersama satu rekan tim.' }, outcomes: { en: ['Certificate No. 29 / 000.6.5.6 / 0720 / 101.6.25 / 2026', 'Validated foundational Python & AI/ML problem solving in competitive evaluation', 'Issued 11 February 2026 by MKKS Kota Surabaya'], id: ['Nomor Piagam: 29 / 000.6.5.6 / 0720 / 101.6.25 / 2026', 'Membuktikan penguasaan Python & pemecahan masalah AI/ML dalam evaluasi kompetitif', 'Diterbitkan 11 Februari 2026 oleh MKKS Kota Surabaya'] }, tags: ['Python', 'AI / ML', 'LKS Surabaya'], link: 'https://alfairuz-portofolio.vercel.app/img/awards/piagam-lks-februari-2026.jpg', linkType: 'cert' },
+        { id: 'lks-feb-2026', category: 'award', typeLabel: { en: 'AWARD', id: 'PENGHARGAAN' }, date: { en: '9–11 FEBRUARY 2026', id: '9–11 FEBRUARI 2026' }, shortDate: 'FEB 2026', title: { en: '3rd Place — LKS Artificial Intelligence', id: 'Juara 3 — LKS Artificial Intelligence' }, org: 'MKKS Kota Surabaya · SMKN 10 Surabaya', summary: { en: 'First 2026 city-level LKS Dikmen podium in Artificial Intelligence for SMKN 10 Surabaya, earned alongside one teammate.', id: 'Podium pertama pada 2026 di LKS Dikmen Kota Surabaya bidang Kecerdasan Buatan untuk SMKN 10 Surabaya bersama satu rekan tim.' }, outcomes: { en: ['Certificate No. 29 / 000.6.5.6 / 0720 / 101.6.25 / 2026', 'Validated foundational Python & AI/ML problem solving in competitive evaluation', 'Issued 11 February 2026 by MKKS Kota Surabaya'], id: ['Nomor Piagam: 29 / 000.6.5.6 / 0720 / 101.6.25 / 2026', 'Membuktikan penguasaan Python & pemecahan masalah AI/ML dalam evaluasi kompetitif', 'Diterbitkan 11 Februari 2026 oleh MKKS Kota Surabaya'] }, tags: ['Python', 'AI / ML', 'LKS Surabaya'], link: '/images/awards/piagam-lks-februari-2026.webp', linkType: 'cert' },
         { id: 'pkl-its-2026', category: 'internship', typeLabel: { en: 'INTERNSHIP', id: 'PKL INDUSTRI' }, date: { en: '2 FEBRUARY – 30 APRIL 2026', id: '2 FEBRUARI – 30 APRIL 2026' }, shortDate: 'FEB – APR 2026', title: { en: 'Internship — Institut Teknologi Sepuluh Nopember', id: 'PKL — Institut Teknologi Sepuluh Nopember (ITS)' }, org: 'Direktorat Pendidikan Sarjana & Pascasarjana ITS', summary: { en: 'Engineered the Layanan KTM Pengganti web application for lost or damaged student ID requests using PHP, MySQL, and validated CRUD flows.', id: 'Membangun aplikasi web Layanan KTM Pengganti (hilang/rusak) untuk layanan akademik mahasiswa ITS berbasis PHP, MySQL, dan CRUD tervalidasi.' }, outcomes: { en: ['Designed zero-login student request flow using student ID number (NRP)', 'Built structured MySQL schema & PHP CRUD handlers for academic staff', 'Delivered practical campus service tooling during 3-month placement'], id: ['Merancang alur permohonan mahasiswa tanpa login cukup dengan NRP', 'Membangun skema MySQL dan handler CRUD PHP untuk staf akademik', 'Menghadirkan layanan kampus yang praktis selama 3 bulan PKL'] }, tags: ['PHP', 'MySQL', 'CRUD', 'ITS Surabaya'], link: 'https://alfairuz-portofolio.vercel.app/en/work/layanan-ktm-pengganti', linkType: 'proj' },
         { id: 'famvault-ai-2026', category: 'education', typeLabel: { en: 'BUILD & STUDY', id: 'KARYA & RISET' }, date: { en: '2026 · PERSONAL', id: '2026 · MANDIRI' }, shortDate: '2026', title: { en: 'FamVault & Independent AI/ML Exploration', id: 'Aplikasi FamVault & Belajar AI/ML Mandiri' }, org: 'Personal Projects · Next.js & Python', summary: { en: 'Shipped FamVault (family finance dashboard with weekly balance, products, and debts) while studying AI & machine learning outside school hours.', id: 'Merilis FamVault (dashboard keuangan keluarga dengan saldo mingguan, produk, dan hutang) sembari mendalami AI & machine learning di luar jam sekolah.' }, outcomes: { en: ['Deployed FamVault with Next.js, TypeScript, and React (famvault-next.vercel.app)', 'Built Project Develop Center for monitoring AI agents across GitHub repos', 'Maintained active GitHub workflow alongside school and internships'], id: ['Merilis FamVault menggunakan Next.js, TypeScript, dan React (famvault-next.vercel.app)', 'Membangun Project Develop Center untuk memantau agen AI lintas repositori GitHub', 'Menjaga alur kerja GitHub aktif di sela sekolah dan PKL'] }, tags: ['Next.js', 'TypeScript', 'AI/ML'], link: 'https://alfairuz-portofolio.vercel.app/en/work/famvault', linkType: 'proj' },
         { id: 'smkn10-2024', category: 'education', typeLabel: { en: 'EDUCATION', id: 'PENDIDIKAN' }, date: { en: '2024 – 2026', id: '2024 – 2026' }, shortDate: '2024 – 2026', title: { en: 'SMKN 10 Surabaya — XII RPL 1', id: 'SMKN 10 Surabaya — XII RPL 1' }, org: 'Software Engineering (Rekayasa Perangkat Lunak)', summary: { en: 'Vocational Software Engineering track: building web interfaces, structuring relational databases, and writing readable, maintainable code.', id: 'Jurusan Rekayasa Perangkat Lunak: membangun antarmuka web, merapikan basis data relasional, dan menulis kode yang mudah dibaca.' }, outcomes: { en: ['Core languages: TypeScript, PHP, Python, Dart', 'Web & mobile frameworks: Next.js, React, Flutter, Tailwind CSS', 'Planning university study alongside part-time software engineering work'], id: ['Bahasa utama: TypeScript, PHP, Python, Dart', 'Framework web & mobile: Next.js, React, Flutter, Tailwind CSS', 'Berencana melanjutkan kuliah sambil bekerja part-time di bidang perangkat lunak'] }, tags: ['RPL', 'Fullstack', 'SMKN 10 Surabaya'], link: 'https://alfairuz-portofolio.vercel.app/en', linkType: 'proj' }
@@ -504,6 +508,88 @@ export function initPortfolioRuntime(): () => void {
         heroTypeTimer = setTimeout(step, 400);
       }
 
+      // --- Sound effects (WebAudio, tanpa asset) ---
+      // Konteks audio hanya dibuat setelah gestur pengguna pertama (kebijakan
+      // autoplay browser). Default ON, bisa dimatikan lewat toggle di header;
+      // preferensi disimpan di localStorage.
+      let audioCtx: AudioContext | null = null;
+      let soundEnabled = true;
+      try {
+        soundEnabled = window.localStorage.getItem('portfolio-sound') !== 'off';
+      } catch {
+        soundEnabled = true;
+      }
+      function ensureAudioContext(): AudioContext | null {
+        if (!soundEnabled) return null;
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+            if (!AC) return null;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') void audioCtx.resume();
+          return audioCtx;
+        } catch {
+          return null;
+        }
+      }
+      function tone(freq: number, endFreq: number, dur: number, vol: number, delay = 0, type: OscillatorType = 'triangle') {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const t0 = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+        if (endFreq !== freq) osc.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), t0 + dur);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      }
+      function playSfx(kind: 'tick' | 'tab' | 'lang' | 'open' | 'close' | 'success' | 'error') {
+        if (!soundEnabled) return;
+        switch (kind) {
+          case 'tab':
+            tone(620, 620, 0.06, 0.04);
+            tone(930, 930, 0.08, 0.04, 0.06);
+            break;
+          case 'lang':
+            tone(520, 520, 0.06, 0.045);
+            tone(780, 780, 0.09, 0.045, 0.07);
+            break;
+          case 'open':
+            tone(320, 720, 0.18, 0.05, 0, 'sine');
+            break;
+          case 'close':
+            tone(640, 240, 0.14, 0.045, 0, 'sine');
+            break;
+          case 'success':
+            tone(660, 660, 0.07, 0.045);
+            tone(880, 880, 0.07, 0.045, 0.07);
+            tone(1320, 1320, 0.12, 0.045, 0.14);
+            break;
+          case 'error':
+            tone(180, 140, 0.14, 0.05, 0, 'square');
+            break;
+          default:
+            tone(740, 740, 0.05, 0.032);
+        }
+      }
+      function syncSoundToggleUI() {
+        const btn = document.getElementById('sound-toggle');
+        if (!btn) return;
+        const onIcon = document.getElementById('sound-icon-on');
+        const offIcon = document.getElementById('sound-icon-off');
+        if (onIcon) onIcon.hidden = !soundEnabled;
+        if (offIcon) offIcon.hidden = soundEnabled;
+        btn.setAttribute('aria-pressed', String(soundEnabled));
+        btn.setAttribute('aria-label', soundEnabled ? 'Sound effects on' : 'Sound effects off');
+      }
+
       function setLangCore(lang: Lang) {
         currentLang = lang;
         document.documentElement.lang = lang;
@@ -519,6 +605,37 @@ export function initPortfolioRuntime(): () => void {
         renderInspector(false);
         startHeroTypewriter();
       }
+
+      document.getElementById('sound-toggle')?.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        try {
+          window.localStorage.setItem('portfolio-sound', soundEnabled ? 'on' : 'off');
+        } catch {
+          // penyimpanan tidak tersedia — preferensi hanya berlaku sesi ini
+        }
+        syncSoundToggleUI();
+        if (soundEnabled) playSfx('lang');
+      });
+      syncSoundToggleUI();
+
+      // Delegasi bunyi klik: satu listener mouse/keyboard-click untuk semua
+      // kontrol. Urutan khusus ditangani lebih dulu; handler spesifik
+      // (salin email, submit form) mengecualikan dirinya dari delegasi ini.
+      document.addEventListener('click', e => {
+        const target = (e.target as HTMLElement).closest('button, a') as HTMLElement | null;
+        if (!target) return;
+        if (target.closest('#sound-toggle')) return;
+        if (target.id === 'lang-id' || target.id === 'lang-en') { playSfx('lang'); return; }
+        if (target.closest('#copy-hero-email') || target.closest('#copy-footer-email')) return;
+        if (target.closest('#form-submit-btn')) return;
+        if (target.closest('#modal-prev') || target.closest('#modal-next')) return;
+        if (target.closest('#open-project-modal') || target.closest('#exhibit-cover-trigger')) { playSfx('open'); return; }
+        if (target.closest('#close-project-modal')) { playSfx('close'); return; }
+        if (target.closest('.domain-tab') || target.closest('.exhibit-pill') || target.closest('.filter-chip')
+          || target.closest('.ov-filter-chip') || target.closest('.topic-chip')
+          || target.closest('#insp-prev') || target.closest('#insp-next')) { playSfx('tab'); return; }
+        playSfx('tick');
+      });
 
       document.getElementById('lang-en').addEventListener('click', () => setLang('en'));
       document.getElementById('lang-id').addEventListener('click', () => setLang('id'));
@@ -665,6 +782,7 @@ export function initPortfolioRuntime(): () => void {
       }
 
       function handleCopy(btn) {
+        playSfx('success');
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText('alfairuzatthariqs@gmail.com').catch(() => {});
         }
@@ -764,6 +882,7 @@ export function initPortfolioRuntime(): () => void {
         if (!okName || !okEmail || !okMsg) {
           const firstBad = !okName ? nameEl : (!okEmail ? emailEl : msgEl);
           firstBad.focus();
+          playSfx('error');
           showToast(currentLang === 'id' ? 'PERIKSA KOLOM // VALIDASI GAGAL' : 'CHECK FIELDS // VALIDATION ERROR');
           return;
         }
@@ -795,6 +914,7 @@ export function initPortfolioRuntime(): () => void {
           if (gsap) {
             gsap.fromTo(successState, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' });
           }
+          playSfx('success');
           showToast(currentLang === 'id' ? 'CATATAN TERKIRIM // 200 OK' : 'NOTE TRANSMITTED // 200 OK');
         }, 320);
       });
@@ -945,6 +1065,7 @@ export function initPortfolioRuntime(): () => void {
         }
       }
       function cycleModal(step) {
+        playSfx('tab');
         const next = (currentExhibit + step + exhibits.length) % exhibits.length;
         renderExhibit(next, true);
         if (gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1317,6 +1438,8 @@ export function initPortfolioRuntime(): () => void {
       }
 
   return () => {
+    window.__portfolioRuntimeActive = false;
+    if (audioCtx) { void audioCtx.close().catch(() => {}); audioCtx = null; }
     if (heroTypeTimer) clearTimeout(heroTypeTimer);
     if (typeof window.__portfolioCleanup === 'function') {
       window.__portfolioCleanup();
