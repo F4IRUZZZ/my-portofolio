@@ -1,7 +1,7 @@
 (function () {
       const i18n = {
         en: {
-          nav_person: 'Person', nav_craft: 'Craft', nav_work: 'Work', nav_timeline: 'Timeline', nav_connect: 'Connect',
+          nav_person: 'Person', nav_craft: 'Craft', nav_work: 'Project', nav_timeline: 'Timeline', nav_connect: 'Connect',
           nav_cta: 'Say hello', back_home: 'Overview', open_timeline: 'Open interactive timeline',
           hero_status: 'Open to part-time & internships',
           hero_subtitle: 'Grade-12 Software Engineering (RPL) Student · Web & AI Developer',
@@ -21,7 +21,7 @@
           craft_desc: 'Select any domain index below to inspect the active stack, frameworks, and tools used across school, internship, and personal builds.',
           dom_0: 'Languages & Core', dom_1: 'Frameworks & UI', dom_2: 'Data & Backend', dom_3: 'Tools & Workflow', dom_4: 'Artificial Intelligence',
           exhibit_spec_label: 'ENGINEERING SPECIFICATION', exhibit_highlights_label: 'KEY HIGHLIGHTS', exhibit_cta: 'View project',
-          exhibit_inspect: 'Quick inspect', inspect_overlay: 'QUICK INSPECT ↗', work_scroll_hint: 'SCROLL TO TRANSITION · 5 EXHIBITS',
+          exhibit_inspect: 'Quick inspect', inspect_overlay: 'QUICK INSPECT ↗', work_scroll_hint: 'SCROLL TO TRANSITION · 5 PROJECTS', work_heading: '03 // THE PROJECT',
           ov_tl_heading: 'Internships, Competitions & Education',
           ov_f_all: 'All', ov_f_intern: 'Internships', ov_f_award: 'Awards', ov_f_edu: 'Education',
           award_1_title: '3rd Place — LKS Artificial Intelligence',
@@ -42,11 +42,11 @@
           tl_title: 'Experience, Internships & Milestones',
           tl_lead: 'A chronological index of industry internships, city-level AI competition awards, and independent software engineering milestones from SMKN 10 Surabaya.',
           stat_interns: 'Internships', stat_awards: 'LKS AI Awards', stat_records: 'Records',
-          f_all: 'All (06)', f_intern: 'Internships (02)', f_award: 'Awards (02)', f_edu: 'Education & Builds (02)',
+          f_all: 'All (06)', f_intern: 'Internships (02)', f_award: 'Awards (02)', f_edu: 'Education & Projects (02)',
           insp_deliverables: 'KEY OUTCOMES & DETAILS'
         },
         id: {
-          nav_person: 'Profil', nav_craft: 'Keahlian', nav_work: 'Karya', nav_timeline: 'Linimasa', nav_connect: 'Kontak',
+          nav_person: 'Profil', nav_craft: 'Keahlian', nav_work: 'Proyek', nav_timeline: 'Linimasa', nav_connect: 'Kontak',
           nav_cta: 'Sapa saya', back_home: 'Beranda', open_timeline: 'Buka linimasa interaktif',
           hero_status: 'Terbuka untuk part-time & magang',
           hero_subtitle: 'Siswa Kelas XII RPL · Pengembang Web & AI',
@@ -66,7 +66,7 @@
           craft_desc: 'Pilih domain di bawah untuk memeriksa stack, framework, dan alat yang digunakan di proyek sekolah, PKL, dan riset pribadi.',
           dom_0: 'Bahasa & Inti', dom_1: 'Framework & Antarmuka', dom_2: 'Data & Backend', dom_3: 'Alat & Alur Kerja', dom_4: 'Kecerdasan Buatan',
           exhibit_spec_label: 'SPESIFIKASI REKAYASA', exhibit_highlights_label: 'SOROTAN UTAMA', exhibit_cta: 'Lihat proyek',
-          exhibit_inspect: 'Pratinjau cepat', inspect_overlay: 'PRATINJAU CEPAT ↗', work_scroll_hint: 'SCROLL UNTUK TRANSISI · 5 PROYEK',
+          exhibit_inspect: 'Pratinjau cepat', inspect_overlay: 'PRATINJAU CEPAT ↗', work_scroll_hint: 'SCROLL UNTUK TRANSISI · 5 PROYEK', work_heading: '03 // PROYEK',
           ov_tl_heading: 'Pengalaman PKL, Kompetisi & Pendidikan',
           ov_f_all: 'Semua', ov_f_intern: 'PKL', ov_f_award: 'Penghargaan', ov_f_edu: 'Pendidikan',
           award_1_title: 'Juara 3 — LKS Artificial Intelligence',
@@ -87,7 +87,7 @@
           tl_title: 'Pengalaman, PKL & Linimasa',
           tl_lead: 'Indeks kronologis pengalaman PKL industri, prestasi LKS AI tingkat kota, serta pencapaian rekayasa perangkat lunak dari SMKN 10 Surabaya.',
           stat_interns: 'Periode PKL', stat_awards: 'Juara LKS AI', stat_records: 'Catatan',
-          f_all: 'Semua (06)', f_intern: 'PKL (02)', f_award: 'Penghargaan (02)', f_edu: 'Pendidikan & Karya (02)',
+          f_all: 'Semua (06)', f_intern: 'PKL (02)', f_award: 'Penghargaan (02)', f_edu: 'Pendidikan & Proyek (02)',
           insp_deliverables: 'HASIL UTAMA & RINCIAN'
         }
       };
@@ -151,6 +151,8 @@
           timeline.hidden = false;
           tlBtn.classList.add('is-active');
           tlBtn.classList.remove('text-dark-outline');
+          // Refresh pill nav setelah view berganti (listener di init nav).
+          requestAnimationFrame(() => window.dispatchEvent(new Event('portfolio:viewchange')));
           if (window.gsap && !reduced) {
             gsap.fromTo(timeline, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.32, ease: 'power3.out', clearProps: 'transform,opacity' });
           }
@@ -160,6 +162,7 @@
           overview.hidden = false;
           tlBtn.classList.remove('is-active');
           tlBtn.classList.add('text-dark-outline');
+          requestAnimationFrame(() => window.dispatchEvent(new Event('portfolio:viewchange')));
           if (window.gsap && !reduced && !scrollTarget) {
             gsap.fromTo(overview, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.32, ease: 'power3.out', clearProps: 'transform,opacity' });
           }
@@ -219,6 +222,16 @@
       function applyExhibitDom(idx) {
         currentExhibit = (idx + exhibits.length) % exhibits.length;
         const ex = exhibits[currentExhibit];
+        // Layout selang-seling per exhibit: ganjil visual kiri + spec kanan,
+        // genap visual kanan + spec kiri. Class is-reverse diatur di sini
+        // (CSS di globals.css hanya berlaku di desktop >=1024px).
+        const stageEl = document.getElementById('exhibit-stage');
+        if (stageEl && stageEl.children.length >= 2) {
+          stageEl.children[0].classList.add('exhibit-visual');
+          stageEl.children[1].classList.add('exhibit-spec');
+          stageEl.classList.toggle('is-reverse', currentExhibit % 2 === 1);
+          stageEl.dataset.exhibitIndex = String(currentExhibit);
+        }
         document.getElementById('exhibit-index-badge').textContent = ex.index;
         document.getElementById('exhibit-status-text').textContent = ex.status;
         document.getElementById('exhibit-category').textContent = ex.category;
@@ -262,21 +275,46 @@
         if (animate && nextIdx !== currentExhibit && window.gsap && !reduced) {
           const dir = nextIdx > currentExhibit ? 1 : -1;
           gsap.killTweensOf(stage);
+          if (stage) {
+            gsap.killTweensOf(stage.querySelectorAll('.exhibit-visual, .exhibit-spec'));
+            // Matikan transisi CSS card selama GSAP berjalan (anti-lag), cabut setelah animasi selesai.
+            stage.classList.add('exhibit-animating');
+            gsap.delayedCall(0.95, () => stage.classList.remove('exhibit-animating'));
+          }
           gsap.to(stage, {
-            opacity: 0.2,
-            x: dir * -22,
-            scale: 0.985,
-            duration: 0.16,
-            ease: 'power2.in',
+            opacity: 0.38,
+            x: dir * -26,
+            scale: 0.99,
+            duration: 0.24,
+            ease: 'power2.inOut',
+            overwrite: 'auto',
             onComplete: () => {
               applyExhibitDom(nextIdx);
+              // Kedua card masuk dari sisi layout barunya (visual/spec saling
+              // bertukar kiri-kanan) sehingga perpindahan terasa menyapu
+              // mengikuti arah exhibit berikutnya, bukan sekadar fade.
+              const visualCard = stage ? stage.querySelector('.exhibit-visual') : null;
+              const specCard = stage ? stage.querySelector('.exhibit-spec') : null;
+              const reverse = currentExhibit % 2 === 1;
+              if (visualCard) {
+                gsap.fromTo(visualCard,
+                  { opacity: 0.3, x: reverse ? 56 : -56, scale: 0.985 },
+                  { opacity: 1, x: 0, scale: 1, duration: 0.68, ease: 'power3.out', overwrite: 'auto', clearProps: 'transform,opacity' }
+                );
+              }
+              if (specCard) {
+                gsap.fromTo(specCard,
+                  { opacity: 0.3, x: reverse ? -56 : 56, scale: 0.985 },
+                  { opacity: 1, x: 0, scale: 1, duration: 0.68, delay: 0.08, ease: 'power3.out', overwrite: 'auto', clearProps: 'transform,opacity' }
+                );
+              }
               gsap.fromTo(stage,
-                { opacity: 0.2, x: dir * 24, scale: 0.985 },
-                { opacity: 1, x: 0, scale: 1, duration: 0.34, ease: 'power3.out', clearProps: 'transform,opacity' }
+                { opacity: 0.62, x: dir * 14, scale: 0.995 },
+                { opacity: 1, x: 0, scale: 1, duration: 0.42, ease: 'power3.out', overwrite: 'auto', clearProps: 'transform,opacity' }
               );
               gsap.fromTo('#exhibit-highlights > li, #exhibit-stack > span',
-                { opacity: 0, y: 8 },
-                { opacity: 1, y: 0, duration: 0.26, stagger: 0.035, ease: 'power2.out', clearProps: 'transform,opacity' }
+                { opacity: 0, y: 10 },
+                { opacity: 1, y: 0, duration: 0.34, stagger: 0.045, delay: 0.18, ease: 'power2.out', clearProps: 'transform,opacity' }
               );
             }
           });
@@ -357,16 +395,69 @@
       document.getElementById('lang-en').addEventListener('click', () => setLang('en'));
       document.getElementById('lang-id').addEventListener('click', () => setLang('id'));
       document.querySelectorAll('.domain-tab').forEach(btn => btn.addEventListener('click', () => renderDomain(Number(btn.dataset.domain), true)));
-      document.querySelectorAll('.exhibit-pill').forEach(pill => pill.addEventListener('click', () => renderExhibit(Number(pill.dataset.exhibit), true)));
-      document.getElementById('exhibit-prev').addEventListener('click', () => renderExhibit(currentExhibit - 1, true));
-      document.getElementById('exhibit-next').addEventListener('click', () => renderExhibit(currentExhibit + 1, true));
+      // Issue #55: di mode sticky desktop, pill/prev/next menggeser posisi
+      // scroll ke segmen exhibit tujuan agar tidak "balik" saat user scroll.
+      // Di luar mode itu (mobile/layar pendek) perilakunya tetap render langsung.
+      function isStickyWorkMode() {
+        return window.matchMedia('(min-width: 1024px)').matches
+          && window.matchMedia('(min-height: 601px)').matches;
+      }
+      // Issue #55 (revisi): pendorong transisi exhibit saat scrolling adalah
+      // listener scroll NATIVE (rAF-throttled), bukan ScrollTrigger. Alasannya:
+      // ScrollTrigger bergantung pada CDN GSAP termuat tepat waktu dan pada
+      // start/end yang dihitung saat refresh — bila salah satu meleset,
+      // exhibit tidak pernah berganti saat scroll. Listener native hanya
+      // membaca posisi #work yang sticky diukur langsung dari layout.
+      const workScrollEl = document.getElementById('work');
+      let workScrollTicking = false;
+      function updateWorkExhibitOnScroll() {
+        workScrollTicking = false;
+        if (!workScrollEl || !isStickyWorkMode()) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const modalEl = document.getElementById('project-modal');
+        if (modalEl && !modalEl.hidden) return;
+        const rect = workScrollEl.getBoundingClientRect();
+        const scrollable = workScrollEl.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) return;
+        // Hanya saat wrap sedang sticky (section menutupi viewport).
+        if (rect.top > 64 || rect.bottom < window.innerHeight - 64) return;
+        const progress = Math.max(0, Math.min(1, (64 - rect.top) / scrollable));
+        const rail = document.getElementById('work-scroll-rail');
+        if (rail) rail.style.transform = `scaleX(${Math.max(0.2, progress).toFixed(3)})`;
+        const targetIdx = Math.min(exhibits.length - 1, Math.floor(progress * exhibits.length));
+        if (targetIdx !== currentExhibit) renderExhibit(targetIdx, true);
+      }
+      window.addEventListener('scroll', () => {
+        if (!workScrollTicking) {
+          workScrollTicking = true;
+          requestAnimationFrame(updateWorkExhibitOnScroll);
+        }
+      }, { passive: true });
+      window.addEventListener('resize', updateWorkExhibitOnScroll);
+      function goToExhibit(idx) {
+        const target = (idx + exhibits.length) % exhibits.length;
+        const workEl = document.getElementById('work');
+        if (isStickyWorkMode() && workEl) {
+          const start = workEl.offsetTop;
+          const scrollable = Math.max(1, workEl.offsetHeight - window.innerHeight);
+          const y = start + (target / exhibits.length) * scrollable + 2;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+          // Listener scroll native akan merender exhibit selama scroll; fallback bila belum aktif.
+          setTimeout(() => { if (currentExhibit !== target) renderExhibit(target, true); }, 450);
+        } else {
+          renderExhibit(target, true);
+        }
+      }
+      document.querySelectorAll('.exhibit-pill').forEach(pill => pill.addEventListener('click', () => goToExhibit(Number(pill.dataset.exhibit))));
+      document.getElementById('exhibit-prev').addEventListener('click', () => goToExhibit(currentExhibit - 1));
+      document.getElementById('exhibit-next').addEventListener('click', () => goToExhibit(currentExhibit + 1));
 
       document.addEventListener('keydown', e => {
         if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
         const overview = document.getElementById('view-overview');
         if (overview && !overview.hidden) {
-          if (e.key === 'ArrowRight') renderExhibit(currentExhibit + 1, true);
-          if (e.key === 'ArrowLeft') renderExhibit(currentExhibit - 1, true);
+          if (e.key === 'ArrowRight') goToExhibit(currentExhibit + 1);
+          if (e.key === 'ArrowLeft') goToExhibit(currentExhibit - 1);
         }
       });
 
@@ -748,6 +839,18 @@
         const navSections = ['#person', '#craft', '#work', '#archive', '#connect'].map(s => document.querySelector(s)).filter(Boolean);
         const navBtns = Array.from(document.querySelectorAll('.nav-link[data-scroll]'));
         function updateActiveNav() {
+          const tlBtnEl = document.getElementById('nav-timeline-btn');
+          const timelineViewEl = document.getElementById('view-timeline');
+          const inTimelineView = !!(timelineViewEl && !timelineViewEl.hidden);
+          // Di view Timeline penuh, tombol 04 LINIMASA selalu aktif (pill emas),
+          // sama seperti state aktif menu lain saat section-nya terlihat.
+          if (inTimelineView) {
+            navBtns.forEach(b => b.classList.remove('is-active'));
+            if (tlBtnEl) tlBtnEl.classList.add('is-active');
+            const activeTl = primaryNav ? primaryNav.querySelector('.nav-link.is-active') : null;
+            if (primaryNav && !primaryNav.matches(':hover')) moveNavPill(activeTl);
+            return;
+          }
           let activeId = null;
           if (window.scrollY > 80) {
             const anchorY = 160;
@@ -762,9 +865,17 @@
             }
           }
           navBtns.forEach(b => b.classList.toggle('is-active', b.dataset.scroll === activeId));
+          // Section Archive adalah rumah bagi preview linimasa di overview,
+          // jadi 04 LINIMASA yang aktif saat #archive berada di viewport.
+          if (tlBtnEl) {
+            const archiveActive = activeId === '#archive';
+            tlBtnEl.classList.toggle('is-active', archiveActive);
+            tlBtnEl.classList.toggle('text-dark-outline', !archiveActive);
+          }
           const activeNav = primaryNav ? primaryNav.querySelector('.nav-link.is-active') : null;
           if (primaryNav && !primaryNav.matches(':hover')) moveNavPill(activeNav);
         }
+        window.addEventListener('portfolio:viewchange', updateActiveNav);
         updateActiveNav();
         window.addEventListener('scroll', updateActiveNav, { passive: true });
         window.addEventListener('resize', updateActiveNav, { passive: true });
@@ -868,17 +979,28 @@
         // menjadi fixed + pin-spacer 1600px. Saat pin aktif sebelum posisi
         // sticky header tercapai, stage terdorong keluar viewport sehingga
         // muncul area hitam kosong besar di atas header "03 // THE WORK".
-        // Diganti progress rail tanpa pin: exhibit tetap dikontrol pill,
-        // tombol prev/next, keyboard, dan modal — tanpa mengubah posisi layout.
-        ScrollTrigger.create({
-          trigger: '#work',
-          start: 'top 80%',
-          end: 'bottom 25%',
-          scrub: true,
-          onUpdate: self => {
-            const rail = document.getElementById('work-scroll-rail');
-            if (rail) rail.style.transform = `scaleX(${Math.max(0.2, self.progress).toFixed(3)})`;
-          }
+        // Issue #55: kini sticky ditangani CSS murni (lihat globals.css) dan
+        // ScrollTrigger hanya membaca progres untuk mengganti exhibit saat
+        // scrolling (transisi slide/fade di renderExhibit) + rail. Tanpa pin,
+        // tanpa fixed, tanpa pin-spacer — void hitam tidak bisa muncul lagi.
+        // Di luar mode sticky (mobile/layar pendek) perilaku lama dipertahankan:
+        // rail saja, exhibit diganti lewat pill/prev/next/keyboard/modal.
+        // Di mode sticky, exhibit + rail digerakkan listener scroll native
+        // (lihat updateWorkExhibitOnScroll di atas) — ScrollTrigger di sini
+        // hanya menggerakkan rail untuk mode non-sticky.
+        const mmWork = gsap.matchMedia();
+        mmWork.add('(max-width: 1023px), (max-height: 600px)', () => {
+          const st = ScrollTrigger.create({
+            trigger: '#work',
+            start: 'top 80%',
+            end: 'bottom 25%',
+            scrub: true,
+            onUpdate: self => {
+              const rail = document.getElementById('work-scroll-rail');
+              if (rail) rail.style.transform = `scaleX(${Math.max(0.2, self.progress).toFixed(3)})`;
+            }
+          });
+          return () => st.kill();
         });
         gsap.to('#overview-timeline-rail', {
           scaleY: 1,
