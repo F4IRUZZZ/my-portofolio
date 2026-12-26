@@ -31,6 +31,19 @@
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
     }
+    .hero-caret {
+      display: inline-block;
+      margin-left: 1px;
+      color: #E0B15C;
+      animation: hero-caret-blink 1.06s step-end infinite;
+    }
+    @keyframes hero-caret-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-caret { animation: none; }
+    }
     @keyframes marquee-scroll-reverse {
       0% { transform: translateX(-50%); }
       100% { transform: translateX(0%); }

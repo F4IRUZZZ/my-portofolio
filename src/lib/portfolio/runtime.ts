@@ -183,6 +183,24 @@ export function initPortfolioRuntime(): () => void {
         { id: 'smkn10-2024', category: 'education', typeLabel: { en: 'EDUCATION', id: 'PENDIDIKAN' }, date: { en: '2024 – 2026', id: '2024 – 2026' }, shortDate: '2024 – 2026', title: { en: 'SMKN 10 Surabaya — XII RPL 1', id: 'SMKN 10 Surabaya — XII RPL 1' }, org: 'Software Engineering (Rekayasa Perangkat Lunak)', summary: { en: 'Vocational Software Engineering track: building web interfaces, structuring relational databases, and writing readable, maintainable code.', id: 'Jurusan Rekayasa Perangkat Lunak: membangun antarmuka web, merapikan basis data relasional, dan menulis kode yang mudah dibaca.' }, outcomes: { en: ['Core languages: TypeScript, PHP, Python, Dart', 'Web & mobile frameworks: Next.js, React, Flutter, Tailwind CSS', 'Planning university study alongside part-time software engineering work'], id: ['Bahasa utama: TypeScript, PHP, Python, Dart', 'Framework web & mobile: Next.js, React, Flutter, Tailwind CSS', 'Berencana melanjutkan kuliah sambil bekerja part-time di bidang perangkat lunak'] }, tags: ['RPL', 'Fullstack', 'SMKN 10 Surabaya'], link: 'https://alfairuz-portofolio.vercel.app/en', linkType: 'proj' }
       ];
 
+      // Frasa rotasi typewriter hero (frasa pertama = role statis sebelumnya).
+      const HERO_ROLES: Record<Lang, string[]> = {
+        id: [
+          'Siswa Kelas XII RPL · Pengembang Web & AI',
+          'Membangun antarmuka Next.js & PHP yang ringan',
+          'Membangun alur layanan akademik ITS',
+          'Eksperimen AI & Machine Learning',
+          'Juara 3 LKS AI Kota Surabaya 2026'
+        ],
+        en: [
+          'Grade-12 Software Engineering (RPL) Student · Web & AI Developer',
+          'Building lightweight Next.js & PHP interfaces',
+          'Building ITS academic service workflows',
+          'AI & Machine Learning experiments',
+          '3rd Place — LKS AI Surabaya 2026'
+        ]
+      };
+
       let currentLang: Lang = 'id';
       let currentDomain = 0;
       let currentExhibit = 0;
@@ -443,6 +461,49 @@ export function initPortfolioRuntime(): () => void {
         }
       }
 
+      let heroTypeTimer: ReturnType<typeof setTimeout> | null = null;
+      function startHeroTypewriter() {
+        const textEl = document.getElementById('hero-typewriter-text');
+        if (!textEl) return;
+        if (heroTypeTimer) { clearTimeout(heroTypeTimer); heroTypeTimer = null; }
+        const phrases = HERO_ROLES[currentLang];
+        const caret = document.querySelector('.hero-caret') as HTMLElement | null;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          textEl.textContent = phrases[0];
+          if (caret) caret.style.display = 'none';
+          return;
+        }
+        if (caret) caret.style.display = '';
+        let phraseIdx = 0;
+        let charIdx = 0;
+        let deleting = false;
+        const step = () => {
+          const phrase = phrases[phraseIdx];
+          if (!deleting) {
+            charIdx++;
+            textEl.textContent = phrase.slice(0, charIdx);
+            if (charIdx === phrase.length) {
+              deleting = true;
+              heroTypeTimer = setTimeout(step, 1700);
+              return;
+            }
+            heroTypeTimer = setTimeout(step, 45);
+          } else {
+            charIdx--;
+            textEl.textContent = phrase.slice(0, charIdx);
+            if (charIdx === 0) {
+              deleting = false;
+              phraseIdx = (phraseIdx + 1) % phrases.length;
+              heroTypeTimer = setTimeout(step, 350);
+              return;
+            }
+            heroTypeTimer = setTimeout(step, 22);
+          }
+        };
+        textEl.textContent = '';
+        heroTypeTimer = setTimeout(step, 400);
+      }
+
       function setLangCore(lang: Lang) {
         currentLang = lang;
         document.documentElement.lang = lang;
@@ -456,6 +517,7 @@ export function initPortfolioRuntime(): () => void {
         renderExhibit(currentExhibit, false);
         renderTimeline();
         renderInspector(false);
+        startHeroTypewriter();
       }
 
       document.getElementById('lang-en').addEventListener('click', () => setLang('en'));
@@ -1255,6 +1317,7 @@ export function initPortfolioRuntime(): () => void {
       }
 
   return () => {
+    if (heroTypeTimer) clearTimeout(heroTypeTimer);
     if (typeof window.__portfolioCleanup === 'function') {
       window.__portfolioCleanup();
       window.__portfolioCleanup = undefined;
