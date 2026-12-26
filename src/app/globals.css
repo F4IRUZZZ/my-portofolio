@@ -121,6 +121,10 @@
       }
       #exhibit-stage { flex: 1; min-height: 0; }
       #exhibit-stage > div { min-height: 0; }
+      /* Layout selang-seling: exhibit genap (FamVault, Dev Center) dibalik —
+         card visual di kanan, card spesifikasi di kiri. */
+      #exhibit-stage.is-reverse .exhibit-visual { order: 2; }
+      #exhibit-stage.is-reverse .exhibit-spec { order: 1; }
     }
     /* Layar pendek: sticky TETAP aktif (sebelumnya batas 760px mematikan
        total fitur di laptop 768px) dengan layout compact agar stage muat:

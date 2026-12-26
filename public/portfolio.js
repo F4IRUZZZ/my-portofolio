@@ -222,6 +222,16 @@
       function applyExhibitDom(idx) {
         currentExhibit = (idx + exhibits.length) % exhibits.length;
         const ex = exhibits[currentExhibit];
+        // Layout selang-seling per exhibit: ganjil visual kiri + spec kanan,
+        // genap visual kanan + spec kiri. Class is-reverse diatur di sini
+        // (CSS di globals.css hanya berlaku di desktop >=1024px).
+        const stageEl = document.getElementById('exhibit-stage');
+        if (stageEl && stageEl.children.length >= 2) {
+          stageEl.children[0].classList.add('exhibit-visual');
+          stageEl.children[1].classList.add('exhibit-spec');
+          stageEl.classList.toggle('is-reverse', currentExhibit % 2 === 1);
+          stageEl.dataset.exhibitIndex = String(currentExhibit);
+        }
         document.getElementById('exhibit-index-badge').textContent = ex.index;
         document.getElementById('exhibit-status-text').textContent = ex.status;
         document.getElementById('exhibit-category').textContent = ex.category;
@@ -265,6 +275,7 @@
         if (animate && nextIdx !== currentExhibit && window.gsap && !reduced) {
           const dir = nextIdx > currentExhibit ? 1 : -1;
           gsap.killTweensOf(stage);
+          if (stage) gsap.killTweensOf(stage.querySelectorAll('.exhibit-visual, .exhibit-spec'));
           gsap.to(stage, {
             opacity: 0.2,
             x: dir * -22,
@@ -273,13 +284,31 @@
             ease: 'power2.in',
             onComplete: () => {
               applyExhibitDom(nextIdx);
+              // Kedua card masuk dari sisi layout barunya (visual/spec saling
+              // bertukar kiri-kanan) sehingga perpindahan terasa menyapu
+              // mengikuti arah exhibit berikutnya, bukan sekadar fade.
+              const visualCard = stage ? stage.querySelector('.exhibit-visual') : null;
+              const specCard = stage ? stage.querySelector('.exhibit-spec') : null;
+              const reverse = currentExhibit % 2 === 1;
+              if (visualCard) {
+                gsap.fromTo(visualCard,
+                  { opacity: 0.25, x: reverse ? 44 : -44, scale: 0.99 },
+                  { opacity: 1, x: 0, scale: 1, duration: 0.46, ease: 'power3.out', clearProps: 'transform,opacity' }
+                );
+              }
+              if (specCard) {
+                gsap.fromTo(specCard,
+                  { opacity: 0.25, x: reverse ? -44 : 44, scale: 0.99 },
+                  { opacity: 1, x: 0, scale: 1, duration: 0.46, delay: 0.06, ease: 'power3.out', clearProps: 'transform,opacity' }
+                );
+              }
               gsap.fromTo(stage,
-                { opacity: 0.2, x: dir * 24, scale: 0.985 },
-                { opacity: 1, x: 0, scale: 1, duration: 0.34, ease: 'power3.out', clearProps: 'transform,opacity' }
+                { opacity: 0.55, scale: 0.995 },
+                { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out', clearProps: 'transform,opacity' }
               );
               gsap.fromTo('#exhibit-highlights > li, #exhibit-stack > span',
                 { opacity: 0, y: 8 },
-                { opacity: 1, y: 0, duration: 0.26, stagger: 0.035, ease: 'power2.out', clearProps: 'transform,opacity' }
+                { opacity: 1, y: 0, duration: 0.26, stagger: 0.035, delay: 0.1, ease: 'power2.out', clearProps: 'transform,opacity' }
               );
             }
           });
