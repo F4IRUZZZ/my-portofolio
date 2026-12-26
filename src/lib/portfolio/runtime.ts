@@ -590,6 +590,127 @@ export function initPortfolioRuntime(): () => void {
         btn.setAttribute('aria-label', soundEnabled ? 'Sound effects on' : 'Sound effects off');
       }
 
+      // --- Click FX: retakan menyebar dari titik klik (canvas overlay) ---
+      interface CrackBranch { pts: { x: number; y: number }[]; gold: boolean }
+      interface Burst {
+        x: number; y: number; t0: number; life: number; scale: number;
+        branches: CrackBranch[];
+        shards: { x: number; y: number; vx: number; vy: number; size: number; gold: boolean }[];
+      }
+      let fxCanvas: HTMLCanvasElement | null = null;
+      let fxCtx: CanvasRenderingContext2D | null = null;
+      let fxBursts: Burst[] = [];
+      let fxRaf: number | null = null;
+      let fxLastTs = 0;
+      function ensureFxCanvas(): CanvasRenderingContext2D | null {
+        if (!fxCanvas) {
+          fxCanvas = document.createElement('canvas');
+          fxCanvas.id = 'click-fx-canvas';
+          fxCanvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90;';
+          document.body.appendChild(fxCanvas);
+          fxCtx = fxCanvas.getContext('2d');
+          const resizeFx = () => {
+            if (!fxCanvas || !fxCtx) return;
+            const dpr = Math.min(2, window.devicePixelRatio || 1);
+            fxCanvas.width = window.innerWidth * dpr;
+            fxCanvas.height = window.innerHeight * dpr;
+            fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          };
+          resizeFx();
+          window.addEventListener('resize', resizeFx);
+        }
+        return fxCtx;
+      }
+      function spawnClickFx(x: number, y: number, scale: number) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const ctx = ensureFxCanvas();
+        if (!ctx) return;
+        const branchCount = scale >= 1.4 ? 12 : 9;
+        const branches: CrackBranch[] = [];
+        for (let i = 0; i < branchCount; i++) {
+          const angle = (i / branchCount) * Math.PI * 2 + Math.random() * 0.6;
+          const totalLen = (70 + Math.random() * 70) * scale;
+          const segs = 5;
+          const pts = [{ x, y }];
+          let cx = x;
+          let cy = y;
+          for (let sIdx = 0; sIdx < segs; sIdx++) {
+            const stepLen = (totalLen / segs) * (0.7 + Math.random() * 0.6);
+            const jitter = (Math.random() - 0.5) * 10;
+            cx += Math.cos(angle) * stepLen + Math.cos(angle + Math.PI / 2) * jitter;
+            cy += Math.sin(angle) * stepLen + Math.sin(angle + Math.PI / 2) * jitter;
+            pts.push({ x: cx, y: cy });
+          }
+          branches.push({ pts, gold: i % 3 === 0 });
+        }
+        const shards = Array.from({ length: 7 }, (_, i) => {
+          const a = (i / 7) * Math.PI * 2 + Math.random() * 0.8;
+          const sp = (40 + Math.random() * 90) * scale;
+          return { x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 30, size: 1 + Math.random() * 2, gold: i % 2 === 0 };
+        });
+        fxBursts.push({ x, y, t0: performance.now(), life: 750, scale, branches, shards });
+        if (!fxRaf) {
+          fxLastTs = performance.now();
+          fxRaf = requestAnimationFrame(drawClickFx);
+        }
+      }
+      function drawClickFx(now: number) {
+        const ctx = fxCtx;
+        fxRaf = null;
+        if (!ctx || !fxCanvas) return;
+        const dt = Math.min(0.05, (now - fxLastTs) / 1000);
+        fxLastTs = now;
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        fxBursts = fxBursts.filter(b => now - b.t0 < b.life);
+        for (const b of fxBursts) {
+          // Timestamp frame bisa mendahului waktu spawn — clamp wajib agar radius tidak negatif.
+          const p = Math.max(0, Math.min(1, (now - b.t0) / b.life));
+          const alpha = Math.max(0, 1 - p);
+          const reveal = Math.min(1, p * 2.4);
+          for (const br of b.branches) {
+            const visible = Math.max(2, Math.floor(br.pts.length * reveal));
+            ctx.beginPath();
+            ctx.moveTo(br.pts[0].x, br.pts[0].y);
+            for (let i = 1; i < visible; i++) ctx.lineTo(br.pts[i].x, br.pts[i].y);
+            ctx.strokeStyle = br.gold ? `rgba(224,177,92,${0.85 * alpha})` : `rgba(240,238,233,${0.7 * alpha})`;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          }
+          const ringR = (8 + 62 * b.scale) * (1 - Math.pow(1 - p, 3));
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, ringR, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(224,177,92,${0.55 * alpha})`;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          for (const sh of b.shards) {
+            sh.x += sh.vx * dt;
+            sh.y += sh.vy * dt;
+            sh.vy += 520 * dt;
+            ctx.fillStyle = sh.gold ? `rgba(224,177,92,${alpha})` : `rgba(240,238,233,${alpha})`;
+            ctx.fillRect(sh.x, sh.y, sh.size, sh.size);
+          }
+        }
+        if (fxBursts.length > 0) {
+          fxRaf = requestAnimationFrame(drawClickFx);
+        } else {
+          fxRaf = null;
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
+      }
+      function handleClickFx(e: MouseEvent) {
+        const target = (e.target as HTMLElement).closest('button, a') as HTMLElement | null;
+        if (!target) return;
+        let x = e.clientX;
+        let y = e.clientY;
+        if (!x && !y) {
+          const r = target.getBoundingClientRect();
+          x = r.left + r.width / 2;
+          y = r.top + r.height / 2;
+        }
+        const isBig = !!target.closest('.bg-dark-accent') || !!target.closest('[data-scroll="#connect"]');
+        spawnClickFx(x, y, isBig ? 1.5 : 1);
+      }
+
       function setLangCore(lang: Lang) {
         currentLang = lang;
         document.documentElement.lang = lang;
@@ -636,6 +757,8 @@ export function initPortfolioRuntime(): () => void {
           || target.closest('#insp-prev') || target.closest('#insp-next')) { playSfx('tab'); return; }
         playSfx('tick');
       });
+
+      document.addEventListener('click', handleClickFx);
 
       document.getElementById('lang-en').addEventListener('click', () => setLang('en'));
       document.getElementById('lang-id').addEventListener('click', () => setLang('id'));
@@ -1439,6 +1562,10 @@ export function initPortfolioRuntime(): () => void {
 
   return () => {
     window.__portfolioRuntimeActive = false;
+    if (fxRaf) cancelAnimationFrame(fxRaf);
+    fxRaf = null;
+    fxBursts = [];
+    if (fxCanvas) { fxCanvas.remove(); fxCanvas = null; fxCtx = null; }
     if (audioCtx) { void audioCtx.close().catch(() => {}); audioCtx = null; }
     if (heroTypeTimer) clearTimeout(heroTypeTimer);
     if (typeof window.__portfolioCleanup === 'function') {
