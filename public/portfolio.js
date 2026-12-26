@@ -279,13 +279,13 @@
             gsap.killTweensOf(stage.querySelectorAll('.exhibit-visual, .exhibit-spec'));
             // Matikan transisi CSS card selama GSAP berjalan (anti-lag), cabut setelah animasi selesai.
             stage.classList.add('exhibit-animating');
-            gsap.delayedCall(0.95, () => stage.classList.remove('exhibit-animating'));
+            gsap.delayedCall(1.15, () => stage.classList.remove('exhibit-animating'));
           }
           gsap.to(stage, {
-            opacity: 0.38,
-            x: dir * -26,
-            scale: 0.99,
-            duration: 0.24,
+            opacity: 0.5,
+            x: dir * -20,
+            scale: 0.992,
+            duration: 0.2,
             ease: 'power2.inOut',
             overwrite: 'auto',
             onComplete: () => {
@@ -298,14 +298,14 @@
               const reverse = currentExhibit % 2 === 1;
               if (visualCard) {
                 gsap.fromTo(visualCard,
-                  { opacity: 0.3, x: reverse ? 56 : -56, scale: 0.985 },
-                  { opacity: 1, x: 0, scale: 1, duration: 0.68, ease: 'power3.out', overwrite: 'auto', clearProps: 'transform,opacity' }
+                  { opacity: 0.35, x: reverse ? 64 : -64, scale: 0.985 },
+                  { opacity: 1, x: 0, scale: 1, duration: 0.85, ease: 'power4.out', overwrite: 'auto', clearProps: 'transform,opacity' }
                 );
               }
               if (specCard) {
                 gsap.fromTo(specCard,
-                  { opacity: 0.3, x: reverse ? -56 : 56, scale: 0.985 },
-                  { opacity: 1, x: 0, scale: 1, duration: 0.68, delay: 0.08, ease: 'power3.out', overwrite: 'auto', clearProps: 'transform,opacity' }
+                  { opacity: 0.35, x: reverse ? -64 : 64, scale: 0.985 },
+                  { opacity: 1, x: 0, scale: 1, duration: 0.85, delay: 0.08, ease: 'power4.out', overwrite: 'auto', clearProps: 'transform,opacity' }
                 );
               }
               gsap.fromTo(stage,
@@ -410,6 +410,30 @@
       // membaca posisi #work yang sticky diukur langsung dari layout.
       const workScrollEl = document.getElementById('work');
       let workScrollTicking = false;
+      // Parallax cover terikat progres scroll: target diambil dari posisi
+      // scroll saat ini, nilai tampil mengejarnya (damped follow) sehingga
+      // gerakan kontinu & halus, dan berbalik arah secara alami saat user
+      // scroll kembali ke atas — bukan animasi sekali jalan per perpindahan.
+      let workTargetFrac = 0;
+      let workShownFrac = 0;
+      let workParallaxRaf = null;
+      function applyWorkParallax() {
+        workShownFrac += (workTargetFrac - workShownFrac) * 0.16;
+        if (Math.abs(workTargetFrac - workShownFrac) < 0.001) workShownFrac = workTargetFrac;
+        const coverImg = document.getElementById('exhibit-cover');
+        if (coverImg) {
+          coverImg.style.transform = `scale(1.14) translateX(${((workShownFrac - 0.5) * -16).toFixed(2)}px)`;
+        }
+        // Lanjut selama section Work masih menutupi viewport (mode sticky).
+        if (workScrollEl && isStickyWorkMode()) {
+          const r = workScrollEl.getBoundingClientRect();
+          if (r.top <= 64 && r.bottom >= window.innerHeight - 64) {
+            workParallaxRaf = requestAnimationFrame(applyWorkParallax);
+            return;
+          }
+        }
+        workParallaxRaf = null;
+      }
       function updateWorkExhibitOnScroll() {
         workScrollTicking = false;
         if (!workScrollEl || !isStickyWorkMode()) return;
@@ -420,11 +444,18 @@
         const scrollable = workScrollEl.offsetHeight - window.innerHeight;
         if (scrollable <= 0) return;
         // Hanya saat wrap sedang sticky (section menutupi viewport).
-        if (rect.top > 64 || rect.bottom < window.innerHeight - 64) return;
+        if (rect.top > 64 || rect.bottom < window.innerHeight - 64) {
+          const coverImg = document.getElementById('exhibit-cover');
+          if (coverImg) coverImg.style.transform = '';
+          return;
+        }
         const progress = Math.max(0, Math.min(1, (64 - rect.top) / scrollable));
         const rail = document.getElementById('work-scroll-rail');
         if (rail) rail.style.transform = `scaleX(${Math.max(0.2, progress).toFixed(3)})`;
-        const targetIdx = Math.min(exhibits.length - 1, Math.floor(progress * exhibits.length));
+        const segmentFloat = progress * exhibits.length;
+        const targetIdx = Math.min(exhibits.length - 1, Math.floor(segmentFloat));
+        workTargetFrac = segmentFloat - targetIdx;
+        if (!workParallaxRaf) workParallaxRaf = requestAnimationFrame(applyWorkParallax);
         if (targetIdx !== currentExhibit) renderExhibit(targetIdx, true);
       }
       window.addEventListener('scroll', () => {
@@ -671,7 +702,7 @@
         const items = ovFilter === 'all' ? milestones : milestones.filter(m => m.category === ovFilter);
         listEl.innerHTML = items.map(m => `
           <div class="ov-tl-row relative group">
-            <span class="ov-tl-dot absolute -left-[22px] md:-left-[26px] top-6 w-2.5 h-2.5 rounded-full bg-dark-surface border-2 border-dark-accent group-hover:bg-dark-accent transition-all duration-300" aria-hidden="true"></span>
+            <span data-dot-id="${m.id}" class="ov-tl-dot absolute -left-[20.5px] md:-left-[24.5px] top-[25px] w-2.5 h-2.5 rounded-full bg-dark-surface border-2 border-dark-accent group-hover:bg-dark-accent transition-all duration-300" aria-hidden="true"></span>
             <button type="button" data-ov-id="${m.id}" class="ov-tl-card spotlight-card btn-tactile w-full text-left rounded-sm bg-dark-surface border border-dark-outline-variant p-5 flex flex-col gap-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-mono text-mono-sm uppercase text-dark-accent tabular-nums">${m.date[currentLang]}</span>
@@ -694,6 +725,36 @@
         if (animate && window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           gsap.fromTo(listEl.children, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.28, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity' });
         }
+        bindTimelineDots();
+      }
+
+      // Titik timeline: state terisi mengikuti posisi row terhadap viewport.
+      // Di-bind ulang setelah setiap render (filter/ganti bahasa membuat ulang
+      // elemen) — sebelumnya trigger hanya dibuat sekali saat init sehingga
+      // titik pada render berikutnya kehilangan state-nya.
+      function bindTimelineDots() {
+        if (!window.ScrollTrigger) return;
+        document.querySelectorAll('.ov-tl-row').forEach(row => {
+          const dot = row.querySelector('.ov-tl-dot');
+          if (!dot) return;
+          const dotId = dot.dataset ? dot.dataset.dotId : null;
+          const triggerId = dotId ? 'ov-dot-' + dotId : null;
+          if (triggerId) {
+            const existing = window.ScrollTrigger.getById(triggerId);
+            if (existing) existing.kill();
+          }
+          dot.classList.remove('bg-dark-accent', 'scale-125');
+          dot.classList.add('bg-dark-surface');
+          window.ScrollTrigger.create({
+            id: triggerId || undefined,
+            trigger: row,
+            start: 'top 72%',
+            // Tukar class secara eksplisit: bg-dark-surface + bg-dark-accent
+            // bersamaan membuat yang menang urutan di stylesheet, bukan urutan class.
+            onEnter: () => { dot.classList.remove('bg-dark-surface'); dot.classList.add('bg-dark-accent', 'scale-125'); },
+            onLeaveBack: () => { dot.classList.remove('bg-dark-accent', 'scale-125'); dot.classList.add('bg-dark-surface'); }
+          });
+        });
       }
 
       document.querySelectorAll('.ov-filter-chip').forEach(chip => {
@@ -1024,15 +1085,10 @@
               }
             );
           }
-          if (dot) {
-            ScrollTrigger.create({
-              trigger: row,
-              start: 'top 72%',
-              onEnter: () => { dot.classList.add('bg-dark-accent', 'scale-125'); },
-              onLeaveBack: () => { dot.classList.remove('bg-dark-accent', 'scale-125'); }
-            });
-          }
         });
+        // Trigger titik dibuat/di-refresh lewat bindTimelineDots (dipakai juga
+        // setelah re-render filter/bahasa).
+        bindTimelineDots();
 
         let scrollFadesInitialized = false;
         function activateScrollFades() {
