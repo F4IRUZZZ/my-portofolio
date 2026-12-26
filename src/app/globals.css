@@ -100,6 +100,10 @@
       background-color: #181B20;
       box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(224, 177, 92, 0.22);
     }
+    /* Audit fix #53: section Work tidak lagi di-pin GSAP (fixed+spacer),
+       jadi tidak ada pin-spacer / transform sisa yang mendorong stage keluar viewport. */
+    #work-pin-wrap { opacity: 1; }
+    #exhibit-stage { visibility: visible; }
     .btn-tactile {
       position: relative;
       overflow: hidden;

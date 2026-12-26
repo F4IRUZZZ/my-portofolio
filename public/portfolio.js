@@ -101,11 +101,11 @@
       ];
 
       const exhibits = [
-        { index: 'EXHIBIT // 01', counter: '01 / 05', year: '2026', category: 'WEB · 2026', status: 'IN PROGRESS', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrC-eIquLnF8IJ4x9oTFSYqQPcOp0BOWtIBoeTx44QgxgS1d5pC6l7tm8Sg7CalEoyL-d4v4kbPeS3mrvIux9IgW8U0aAQKFZuIrDvLUWq-CcFfPg1ofYmQlN3NenoJqNm8aXQ6H60URrwNhcBcE626XCIRj836Fe6av9bsy8kJt5IJXdBIx2HIABvFsRyHV6nj6pLd_nsBGondtUGWaGtYTF-gFnqIO7zEYL3LQ81iX-fD-cOV2YMlJig', title: 'Layanan KTM Pengganti', summary: { en: 'Replacement student ID requests (lost/damaged) for ITS academic services — no login required, just the student number.', id: 'Layanan permohonan KTM pengganti (hilang/rusak) untuk layanan akademik ITS — tanpa login, cukup masukkan NRP mahasiswa.' }, highlights: { en: ['Built during ITS internship for Directorate of Academic Services', 'Zero-friction student lookup via student ID number', 'Validated PHP & MySQL CRUD pipeline'], id: ['Dibangun saat PKL di Direktorat Pendidikan ITS', 'Pencarian mahasiswa langsung menggunakan NRP tanpa login', 'Alur CRUD PHP & MySQL yang tervalidasi'] }, stack: ['PHP', 'CRUD', 'MySQL'], url: 'https://alfairuz-portofolio.vercel.app/en/work/layanan-ktm-pengganti' },
-        { index: 'EXHIBIT // 02', counter: '02 / 05', year: '2026', category: 'WEB · 2026', status: 'RELEASED', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrDHaiyJc78iebdILIBnEemJSmxyXxVb3IRJejEjMl_mnL_c4K17aVtHbEauCyBKJaAq6oAnyVzGkDZXFWEgTWhwYcWmRH022KA0YLUWl7tMlMwK78bF_YJds8C8tFzaPOo-3JORCmTNcNluuWpMR_821VLwEebdhdFGpoHvS_12CYodLOuTgmjkmSCmQlYpC9SfbCMEfPAxndObvUmYuNAzLWxXbBPaX25Qp8iBSffNrlyOvhlwyAs', title: 'FamVault — Keuangan Keluarga', summary: { en: 'Family finance dashboard: transactions, products, debts, and weekly balance in one unified view.', id: 'Dashboard keuangan keluarga: transaksi, produk, hutang, dan rekap saldo mingguan dalam satu tampilan.' }, highlights: { en: ['Weekly balance recap & debt tracking in one interface', 'Strongly typed Next.js & TypeScript architecture', 'Deployed live on Vercel (famvault-next.vercel.app)'], id: ['Rekap saldo mingguan dan pencatatan hutang dalam satu layar', 'Arsitektur Next.js & TypeScript yang terstruktur', 'Aktif di Vercel (famvault-next.vercel.app)'] }, stack: ['Next.js', 'TypeScript', 'React'], url: 'https://alfairuz-portofolio.vercel.app/en/work/famvault' },
-        { index: 'EXHIBIT // 03', counter: '03 / 05', year: '2026', category: 'WEB · 2026', status: 'RELEASED', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrBcDtBASQ5Q9FwTWXGRIuqQRG8UntiBKsBnhOAh9GgHgPXPOilUH3XXEzDjo7_-Z9vxiybwYAGQSzOuRb9U12xOkDdlQbuBdxS3bkvixhC0DV1R4KpbHrOEa_v9Dv-VT0dTIGy3x7JUUqAe0STwf_j0fCKQGiFdOWFBd3p1CiQo2cokkkd6LnMiURShvztPuYJ9Ld6ZkrykhHDbJTH-aDISzrsKUUHuTEoKIIqJ_qTZTJPDhZdPSTXhvA', title: 'Izin Satset — Perizinan Bangunan', summary: { en: 'Building permit (PBG) consultancy website: a guided process with tidy, measurable documentation.', id: 'Website konsultasi perizinan bangunan (PBG): alur terpandu dengan dokumentasi yang rapi dan terukur.' }, highlights: { en: ['Step-by-step permit guidance for clients', 'Clean responsive layout with Tailwind CSS', 'Production-ready Next.js & TypeScript build'], id: ['Panduan langkah demi langkah untuk kebutuhan perizinan klien', 'Tata letak responsif dengan Tailwind CSS', 'Build produksi menggunakan Next.js & TypeScript'] }, stack: ['Next.js', 'TypeScript', 'Tailwind CSS'], url: 'https://alfairuz-portofolio.vercel.app/en/work/izin-satset' },
-        { index: 'EXHIBIT // 04', counter: '04 / 05', year: '2026', category: 'AI & WEB · 2026', status: 'PROTOTYPE', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrDQdhjfXYTQm6bndHkPgaAZ9RmRENX9fDUBpO153C2Kcte2YXqPvFqjH0kQ16QQy2d1gxpUfMEltsTbY4vou7xP4rLCvAew8PXAmWHdPyR7FZ-5tJX5ZRvUPVyKnivJUfCKL658gsV6663fNaPrzdusPz8uYOymnqxfiuOxy9Awss_ksrcpbRsQ1L95wR4KrEIKLdqlFlWGvoZrbfrZE-7VjkBpsJ55tVuZRG5B4xSwTHC4', title: 'Project Develop Center — AI Command', summary: { en: 'A personal command center for monitoring AI agents across multiple GitHub projects in one dashboard.', id: 'Command center pribadi untuk memantau agen AI di banyak proyek GitHub dalam satu dashboard.' }, highlights: { en: ['Centralized multi-repo agent status monitoring', 'Designed for rapid developer triage', 'Modular Next.js & TypeScript component architecture'], id: ['Pemantauan status agen lintas repositori GitHub secara terpusat', 'Dirancang untuk triase pengembang yang cepat', 'Arsitektur komponen Next.js & TypeScript modular'] }, stack: ['Next.js', 'TypeScript', 'Tailwind CSS'], url: 'https://alfairuz-portofolio.vercel.app/en/work/project-develop-center' },
-        { index: 'EXHIBIT // 05', counter: '05 / 05', year: '2025', category: 'WEB · 2025', status: 'PROTOTYPE', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCF79XRIj5Vbly42ZwzWhMFhclvN5UdhZLpBd-xuNY_Zyg49hWbSg40WItAfmUNmlDIn5rgDhxvx2l-QUws17_ab4x6myXznwaWVTNqaKijrN0eIzf-fGuoXByI6sL8fJRgEBlGsXWgsU_L0jBbDRHhRkufsNgjsewqRH6v1ZUJQo12kic8pDRp_n35DkQyScB66cr3jt5N3cqesC-nfysHoYyns-_luxY7p10ssWJ2QDFiuYzRmeY1_G70', title: 'Kedai Seruni — Website Kopi Surabaya', summary: { en: 'Migrated from native HTML/CSS/JS to Next.js — data-driven menu, interactive cart, and WhatsApp checkout.', id: 'Website Kedai Seruni dimigrasi dari HTML/CSS/JS ke Next.js — berbasis data, dengan keranjang dan checkout WhatsApp.' }, highlights: { en: ['Full migration from static HTML to data-driven Next.js', 'Interactive cart state with direct WhatsApp order summary', 'Built for local Surabaya coffee shop brand'], id: ['Migrasi penuh dari HTML statis ke Next.js berbasis data', 'Keranjang interaktif dengan ringkasan pesanan langsung ke WhatsApp', 'Dirancang untuk kedai kopi lokal Surabaya'] }, stack: ['Next.js', 'React', 'TypeScript'], url: 'https://alfairuz-portofolio.vercel.app/en/work/kedai-seruni' }
+        { index: 'EXHIBIT // 01', counter: '01 / 05', year: '2026', category: 'WEB · 2026', status: 'IN PROGRESS', cover: '/images/projects/layanan-ktm-pengganti.webp', title: 'Layanan KTM Pengganti', summary: { en: 'Replacement student ID requests (lost/damaged) for ITS academic services — no login required, just the student number.', id: 'Layanan permohonan KTM pengganti (hilang/rusak) untuk layanan akademik ITS — tanpa login, cukup masukkan NRP mahasiswa.' }, highlights: { en: ['Built during ITS internship for Directorate of Academic Services', 'Zero-friction student lookup via student ID number', 'Validated PHP & MySQL CRUD pipeline'], id: ['Dibangun saat PKL di Direktorat Pendidikan ITS', 'Pencarian mahasiswa langsung menggunakan NRP tanpa login', 'Alur CRUD PHP & MySQL yang tervalidasi'] }, stack: ['PHP', 'CRUD', 'MySQL'], url: 'https://alfairuz-portofolio.vercel.app/en/work/layanan-ktm-pengganti' },
+        { index: 'EXHIBIT // 02', counter: '02 / 05', year: '2026', category: 'WEB · 2026', status: 'RELEASED', cover: '/images/projects/famvault.webp', title: 'FamVault — Keuangan Keluarga', summary: { en: 'Family finance dashboard: transactions, products, debts, and weekly balance in one unified view.', id: 'Dashboard keuangan keluarga: transaksi, produk, hutang, dan rekap saldo mingguan dalam satu tampilan.' }, highlights: { en: ['Weekly balance recap & debt tracking in one interface', 'Strongly typed Next.js & TypeScript architecture', 'Deployed live on Vercel (famvault-next.vercel.app)'], id: ['Rekap saldo mingguan dan pencatatan hutang dalam satu layar', 'Arsitektur Next.js & TypeScript yang terstruktur', 'Aktif di Vercel (famvault-next.vercel.app)'] }, stack: ['Next.js', 'TypeScript', 'React'], url: 'https://alfairuz-portofolio.vercel.app/en/work/famvault' },
+        { index: 'EXHIBIT // 03', counter: '03 / 05', year: '2026', category: 'WEB · 2026', status: 'RELEASED', cover: '/images/projects/izin-satset.webp', title: 'Izin Satset — Perizinan Bangunan', summary: { en: 'Building permit (PBG) consultancy website: a guided process with tidy, measurable documentation.', id: 'Website konsultasi perizinan bangunan (PBG): alur terpandu dengan dokumentasi yang rapi dan terukur.' }, highlights: { en: ['Step-by-step permit guidance for clients', 'Clean responsive layout with Tailwind CSS', 'Production-ready Next.js & TypeScript build'], id: ['Panduan langkah demi langkah untuk kebutuhan perizinan klien', 'Tata letak responsif dengan Tailwind CSS', 'Build produksi menggunakan Next.js & TypeScript'] }, stack: ['Next.js', 'TypeScript', 'Tailwind CSS'], url: 'https://alfairuz-portofolio.vercel.app/en/work/izin-satset' },
+        { index: 'EXHIBIT // 04', counter: '04 / 05', year: '2026', category: 'AI & WEB · 2026', status: 'PROTOTYPE', cover: '/images/projects/project-develop-center.webp', title: 'Project Develop Center — AI Command', summary: { en: 'A personal command center for monitoring AI agents across multiple GitHub projects in one dashboard.', id: 'Command center pribadi untuk memantau agen AI di banyak proyek GitHub dalam satu dashboard.' }, highlights: { en: ['Centralized multi-repo agent status monitoring', 'Designed for rapid developer triage', 'Modular Next.js & TypeScript component architecture'], id: ['Pemantauan status agen lintas repositori GitHub secara terpusat', 'Dirancang untuk triase pengembang yang cepat', 'Arsitektur komponen Next.js & TypeScript modular'] }, stack: ['Next.js', 'TypeScript', 'Tailwind CSS'], url: 'https://alfairuz-portofolio.vercel.app/en/work/project-develop-center' },
+        { index: 'EXHIBIT // 05', counter: '05 / 05', year: '2025', category: 'WEB · 2025', status: 'PROTOTYPE', cover: '/images/projects/kedai-seruni.webp', title: 'Kedai Seruni — Website Kopi Surabaya', summary: { en: 'Migrated from native HTML/CSS/JS to Next.js — data-driven menu, interactive cart, and WhatsApp checkout.', id: 'Website Kedai Seruni dimigrasi dari HTML/CSS/JS ke Next.js — berbasis data, dengan keranjang dan checkout WhatsApp.' }, highlights: { en: ['Full migration from static HTML to data-driven Next.js', 'Interactive cart state with direct WhatsApp order summary', 'Built for local Surabaya coffee shop brand'], id: ['Migrasi penuh dari HTML statis ke Next.js berbasis data', 'Keranjang interaktif dengan ringkasan pesanan langsung ke WhatsApp', 'Dirancang untuk kedai kopi lokal Surabaya'] }, stack: ['Next.js', 'React', 'TypeScript'], url: 'https://alfairuz-portofolio.vercel.app/en/work/kedai-seruni' }
       ];
 
       const milestones = [
@@ -834,11 +834,12 @@
           ease: 'power3.out',
           clearProps: 'transform'
         });
+        // Audit fix (issue #53): fade hero ke opacity 0 saat scroll meninggalkan
+        // hero menyisakan area hitam kosong sebelum section berikutnya masuk.
+        // Diubah menjadi drift halus tanpa menyentuh opacity.
         gsap.to('.hero-scroll-inner', {
-          opacity: 0,
-          y: -32,
-          scale: 0.97,
-          filter: 'blur(4px)',
+          y: -18,
+          scale: 0.99,
           ease: 'none',
           scrollTrigger: {
             trigger: '#hero',
@@ -863,34 +864,21 @@
             scrollTrigger: { trigger: '#craft', start: 'top 75%', toggleActions: 'play none none reverse' }
           }
         );
-        const mm = gsap.matchMedia();
-        mm.add('(min-width: 1024px)', () => {
-          ScrollTrigger.create({
-            trigger: '#work',
-            pin: '#work',
-            start: 'top 64px',
-            end: '+=1600',
-            scrub: true,
-            onUpdate: self => {
-              const p = self.progress;
-              const rail = document.getElementById('work-scroll-rail');
-              if (rail) rail.style.transform = `scaleX(${Math.max(0.2, p).toFixed(3)})`;
-              const targetIdx = Math.min(exhibits.length - 1, Math.floor(p * exhibits.length));
-              if (targetIdx !== currentExhibit) applyExhibitDom(targetIdx);
-            }
-          });
-        });
-        mm.add('(max-width: 1023px)', () => {
-          ScrollTrigger.create({
-            trigger: '#work',
-            start: 'top 75%',
-            end: 'bottom 25%',
-            scrub: true,
-            onUpdate: self => {
-              const rail = document.getElementById('work-scroll-rail');
-              if (rail) rail.style.transform = `scaleX(${Math.max(0.2, self.progress).toFixed(3)})`;
-            }
-          });
+        // Audit fix (issue #53): ScrollTrigger pin pada #work membuat section
+        // menjadi fixed + pin-spacer 1600px. Saat pin aktif sebelum posisi
+        // sticky header tercapai, stage terdorong keluar viewport sehingga
+        // muncul area hitam kosong besar di atas header "03 // THE WORK".
+        // Diganti progress rail tanpa pin: exhibit tetap dikontrol pill,
+        // tombol prev/next, keyboard, dan modal — tanpa mengubah posisi layout.
+        ScrollTrigger.create({
+          trigger: '#work',
+          start: 'top 80%',
+          end: 'bottom 25%',
+          scrub: true,
+          onUpdate: self => {
+            const rail = document.getElementById('work-scroll-rail');
+            if (rail) rail.style.transform = `scaleX(${Math.max(0.2, self.progress).toFixed(3)})`;
+          }
         });
         gsap.to('#overview-timeline-rail', {
           scaleY: 1,
@@ -930,20 +918,22 @@
           scrollFadesInitialized = true;
 
           gsap.utils.toArray('.scroll-fade-item').forEach(el => {
+            // Audit fix (issue #53): tween fade-out terakhir (opacity -> 0 saat
+            // `bottom 6%`) membuat section yang sedang meninggalkan viewport
+            // tak terlihat total, menyisakan void hitam sebelum #work.
+            // Sekarang animasi hanya masuk (top 94% -> top 30%) dan bertahan.
             const tl = gsap.timeline({
               scrollTrigger: {
                 trigger: el,
                 start: 'top 94%',
-                end: 'bottom 6%',
+                end: 'top 30%',
                 scrub: 0.45
               }
             });
             tl.fromTo(el,
               { opacity: 0, y: 34, scale: 0.975, filter: 'blur(4px)' },
-              { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.22, ease: 'power2.out' }
-            )
-              .to(el, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.56 })
-              .to(el, { opacity: 0, y: -26, scale: 0.98, filter: 'blur(3px)', duration: 0.22, ease: 'power2.in' });
+              { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 1, ease: 'power2.out' }
+            );
 
             const cards = el.querySelectorAll('.spotlight-card');
             if (cards.length > 1) {
