@@ -656,13 +656,15 @@ export function initPortfolioRuntime(): () => void {
       }
       function drawClickFx(now: number) {
         const ctx = fxCtx;
-        if (!ctx || !fxCanvas) { fxRaf = null; return; }
+        fxRaf = null;
+        if (!ctx || !fxCanvas) return;
         const dt = Math.min(0.05, (now - fxLastTs) / 1000);
         fxLastTs = now;
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
         fxBursts = fxBursts.filter(b => now - b.t0 < b.life);
         for (const b of fxBursts) {
-          const p = (now - b.t0) / b.life;
+          // Timestamp frame bisa mendahului waktu spawn — clamp wajib agar radius tidak negatif.
+          const p = Math.max(0, Math.min(1, (now - b.t0) / b.life));
           const alpha = Math.max(0, 1 - p);
           const reveal = Math.min(1, p * 2.4);
           for (const br of b.branches) {
