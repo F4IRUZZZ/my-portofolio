@@ -104,6 +104,29 @@
        jadi tidak ada pin-spacer / transform sisa yang mendorong stage keluar viewport. */
     #work-pin-wrap { opacity: 1; }
     #exhibit-stage { visibility: visible; }
+    /* Issue #55: transisi exhibit Work saat scrolling ala referensi
+       (andypradana.my.id) memakai sticky CSS murni, bukan pin GSAP.
+       Section dibuat tinggi (satu viewport sticky + ruang scroll per exhibit),
+       inner wrap menempel di bawah header 64px selama section dilewati.
+       JS (portfolio.js) hanya membaca progres scroll untuk mengganti exhibit
+       dan memperbarui rail — tidak ada elemen fixed/pin-spacer. */
+    @media (min-width: 1024px) {
+      #work { height: calc((100svh - 64px) + 4 * 80svh); }
+      #work-pin-wrap {
+        position: sticky;
+        top: 64px;
+        height: calc(100svh - 64px);
+        max-height: calc(100svh - 64px);
+        overflow: hidden;
+      }
+      #exhibit-stage { flex: 1; min-height: 0; }
+      #exhibit-stage > div { min-height: 0; }
+    }
+    /* Layar pendek: sticky dimatikan agar stage tidak terpotong. */
+    @media (min-width: 1024px) and (max-height: 760px) {
+      #work { height: auto; }
+      #work-pin-wrap { position: static; height: auto; max-height: none; overflow: visible; }
+    }
     .btn-tactile {
       position: relative;
       overflow: hidden;

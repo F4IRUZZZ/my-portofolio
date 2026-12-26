@@ -151,6 +151,8 @@
           timeline.hidden = false;
           tlBtn.classList.add('is-active');
           tlBtn.classList.remove('text-dark-outline');
+          // Refresh pill nav setelah view berganti (listener di init nav).
+          requestAnimationFrame(() => window.dispatchEvent(new Event('portfolio:viewchange')));
           if (window.gsap && !reduced) {
             gsap.fromTo(timeline, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.32, ease: 'power3.out', clearProps: 'transform,opacity' });
           }
@@ -160,6 +162,7 @@
           overview.hidden = false;
           tlBtn.classList.remove('is-active');
           tlBtn.classList.add('text-dark-outline');
+          requestAnimationFrame(() => window.dispatchEvent(new Event('portfolio:viewchange')));
           if (window.gsap && !reduced && !scrollTarget) {
             gsap.fromTo(overview, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.32, ease: 'power3.out', clearProps: 'transform,opacity' });
           }
@@ -357,16 +360,37 @@
       document.getElementById('lang-en').addEventListener('click', () => setLang('en'));
       document.getElementById('lang-id').addEventListener('click', () => setLang('id'));
       document.querySelectorAll('.domain-tab').forEach(btn => btn.addEventListener('click', () => renderDomain(Number(btn.dataset.domain), true)));
-      document.querySelectorAll('.exhibit-pill').forEach(pill => pill.addEventListener('click', () => renderExhibit(Number(pill.dataset.exhibit), true)));
-      document.getElementById('exhibit-prev').addEventListener('click', () => renderExhibit(currentExhibit - 1, true));
-      document.getElementById('exhibit-next').addEventListener('click', () => renderExhibit(currentExhibit + 1, true));
+      // Issue #55: di mode sticky desktop, pill/prev/next menggeser posisi
+      // scroll ke segmen exhibit tujuan agar tidak "balik" saat user scroll.
+      // Di luar mode itu (mobile/layar pendek) perilakunya tetap render langsung.
+      function isStickyWorkMode() {
+        return window.matchMedia('(min-width: 1024px)').matches
+          && window.matchMedia('(min-height: 761px)').matches;
+      }
+      function goToExhibit(idx) {
+        const target = (idx + exhibits.length) % exhibits.length;
+        const workEl = document.getElementById('work');
+        if (isStickyWorkMode() && workEl) {
+          const start = workEl.offsetTop;
+          const scrollable = Math.max(1, workEl.offsetHeight - window.innerHeight);
+          const y = start + (target / exhibits.length) * scrollable + 2;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+          // ScrollTrigger onUpdate akan merender exhibit; fallback bila belum aktif.
+          setTimeout(() => { if (currentExhibit !== target) renderExhibit(target, true); }, 450);
+        } else {
+          renderExhibit(target, true);
+        }
+      }
+      document.querySelectorAll('.exhibit-pill').forEach(pill => pill.addEventListener('click', () => goToExhibit(Number(pill.dataset.exhibit))));
+      document.getElementById('exhibit-prev').addEventListener('click', () => goToExhibit(currentExhibit - 1));
+      document.getElementById('exhibit-next').addEventListener('click', () => goToExhibit(currentExhibit + 1));
 
       document.addEventListener('keydown', e => {
         if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
         const overview = document.getElementById('view-overview');
         if (overview && !overview.hidden) {
-          if (e.key === 'ArrowRight') renderExhibit(currentExhibit + 1, true);
-          if (e.key === 'ArrowLeft') renderExhibit(currentExhibit - 1, true);
+          if (e.key === 'ArrowRight') goToExhibit(currentExhibit + 1);
+          if (e.key === 'ArrowLeft') goToExhibit(currentExhibit - 1);
         }
       });
 
@@ -748,6 +772,18 @@
         const navSections = ['#person', '#craft', '#work', '#archive', '#connect'].map(s => document.querySelector(s)).filter(Boolean);
         const navBtns = Array.from(document.querySelectorAll('.nav-link[data-scroll]'));
         function updateActiveNav() {
+          const tlBtnEl = document.getElementById('nav-timeline-btn');
+          const timelineViewEl = document.getElementById('view-timeline');
+          const inTimelineView = !!(timelineViewEl && !timelineViewEl.hidden);
+          // Di view Timeline penuh, tombol 04 LINIMASA selalu aktif (pill emas),
+          // sama seperti state aktif menu lain saat section-nya terlihat.
+          if (inTimelineView) {
+            navBtns.forEach(b => b.classList.remove('is-active'));
+            if (tlBtnEl) tlBtnEl.classList.add('is-active');
+            const activeTl = primaryNav ? primaryNav.querySelector('.nav-link.is-active') : null;
+            if (primaryNav && !primaryNav.matches(':hover')) moveNavPill(activeTl);
+            return;
+          }
           let activeId = null;
           if (window.scrollY > 80) {
             const anchorY = 160;
@@ -762,9 +798,17 @@
             }
           }
           navBtns.forEach(b => b.classList.toggle('is-active', b.dataset.scroll === activeId));
+          // Section Archive adalah rumah bagi preview linimasa di overview,
+          // jadi 04 LINIMASA yang aktif saat #archive berada di viewport.
+          if (tlBtnEl) {
+            const archiveActive = activeId === '#archive';
+            tlBtnEl.classList.toggle('is-active', archiveActive);
+            tlBtnEl.classList.toggle('text-dark-outline', !archiveActive);
+          }
           const activeNav = primaryNav ? primaryNav.querySelector('.nav-link.is-active') : null;
           if (primaryNav && !primaryNav.matches(':hover')) moveNavPill(activeNav);
         }
+        window.addEventListener('portfolio:viewchange', updateActiveNav);
         updateActiveNav();
         window.addEventListener('scroll', updateActiveNav, { passive: true });
         window.addEventListener('resize', updateActiveNav, { passive: true });
@@ -868,17 +912,43 @@
         // menjadi fixed + pin-spacer 1600px. Saat pin aktif sebelum posisi
         // sticky header tercapai, stage terdorong keluar viewport sehingga
         // muncul area hitam kosong besar di atas header "03 // THE WORK".
-        // Diganti progress rail tanpa pin: exhibit tetap dikontrol pill,
-        // tombol prev/next, keyboard, dan modal — tanpa mengubah posisi layout.
-        ScrollTrigger.create({
+        // Issue #55: kini sticky ditangani CSS murni (lihat globals.css) dan
+        // ScrollTrigger hanya membaca progres untuk mengganti exhibit saat
+        // scrolling (transisi slide/fade di renderExhibit) + rail. Tanpa pin,
+        // tanpa fixed, tanpa pin-spacer — void hitam tidak bisa muncul lagi.
+        // Di luar mode sticky (mobile/layar pendek) perilaku lama dipertahankan:
+        // rail saja, exhibit diganti lewat pill/prev/next/keyboard/modal.
+        const workRailTrigger = onUpdate => ScrollTrigger.create({
           trigger: '#work',
-          start: 'top 80%',
-          end: 'bottom 25%',
+          start: 'top 64px',
+          end: 'bottom bottom',
           scrub: true,
-          onUpdate: self => {
+          onUpdate
+        });
+        const mmWork = gsap.matchMedia();
+        mmWork.add('(min-width: 1024px) and (min-height: 761px)', () => {
+          const st = workRailTrigger(self => {
+            const p = self.progress;
             const rail = document.getElementById('work-scroll-rail');
-            if (rail) rail.style.transform = `scaleX(${Math.max(0.2, self.progress).toFixed(3)})`;
-          }
+            if (rail) rail.style.transform = `scaleX(${Math.max(0.2, p).toFixed(3)})`;
+            if (reduced) return;
+            const targetIdx = Math.min(exhibits.length - 1, Math.floor(p * exhibits.length));
+            if (targetIdx !== currentExhibit) renderExhibit(targetIdx, true);
+          });
+          return () => st.kill();
+        });
+        mmWork.add('(max-width: 1023px), (max-height: 760px)', () => {
+          const st = ScrollTrigger.create({
+            trigger: '#work',
+            start: 'top 80%',
+            end: 'bottom 25%',
+            scrub: true,
+            onUpdate: self => {
+              const rail = document.getElementById('work-scroll-rail');
+              if (rail) rail.style.transform = `scaleX(${Math.max(0.2, self.progress).toFixed(3)})`;
+            }
+          });
+          return () => st.kill();
         });
         gsap.to('#overview-timeline-rail', {
           scaleY: 1,
