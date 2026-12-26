@@ -1,5 +1,71 @@
-(function () {
-      const i18n = {
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+declare global {
+  interface Window {
+    __portfolioCleanup?: () => void;
+  }
+}
+
+export type Lang = 'en' | 'id';
+
+export interface LocalizedText {
+  en: string;
+  id: string;
+}
+
+export interface LocalizedList {
+  en: string[];
+  id: string[];
+}
+
+export interface SkillItem {
+  name: string;
+  level: number;
+  tag: string;
+}
+
+export interface SkillDomain {
+  eyebrow: string;
+  count: string;
+  title: LocalizedText;
+  desc: LocalizedText;
+  items: SkillItem[];
+}
+
+export interface Exhibit {
+  index: string;
+  counter: string;
+  year: string;
+  category: string;
+  status: string;
+  cover: string;
+  title: string;
+  summary: LocalizedText;
+  highlights: LocalizedList;
+  stack: string[];
+  url: string;
+}
+
+export interface Milestone {
+  id: string;
+  category: string;
+  typeLabel: LocalizedText;
+  date: LocalizedText;
+  shortDate: string;
+  title: LocalizedText;
+  org: string;
+  summary: LocalizedText;
+  outcomes: LocalizedList;
+  tags: string[];
+  link: string;
+  linkType: string;
+}
+
+export function initPortfolioRuntime(): () => void {
+  gsap.registerPlugin(ScrollTrigger);
+
+      const i18n: Record<Lang, Record<string, string>> = {
         en: {
           nav_person: 'Person', nav_craft: 'Craft', nav_work: 'Project', nav_timeline: 'Timeline', nav_connect: 'Connect',
           nav_cta: 'Say hello', back_home: 'Overview', open_timeline: 'Open interactive timeline',
@@ -92,7 +158,7 @@
         }
       };
 
-      const domains = [
+      const domains: SkillDomain[] = [
         { eyebrow: 'DOMAIN SPEC // FRAGMENT 01', count: '04 ENTRIES', title: { en: 'Languages & Core', id: 'Bahasa & Inti' }, desc: { en: 'Foundation languages for web apps, academic services, and AI scripting.', id: 'Bahasa fondasi untuk aplikasi web, layanan akademik, dan skrip AI.' }, items: [{ name: 'TypeScript', level: 88, tag: 'PROD' }, { name: 'PHP', level: 85, tag: 'PROD' }, { name: 'Python', level: 82, tag: 'AI/ML' }, { name: 'Dart', level: 74, tag: 'MOBILE' }] },
         { eyebrow: 'DOMAIN SPEC // FRAGMENT 02', count: '04 ENTRIES', title: { en: 'Frameworks & UI', id: 'Framework & Antarmuka' }, desc: { en: 'Web and mobile interface frameworks for responsive, structured products.', id: 'Framework web dan mobile untuk antarmuka yang responsif dan terstruktur.' }, items: [{ name: 'Next.js', level: 90, tag: 'CORE' }, { name: 'React', level: 88, tag: 'CORE' }, { name: 'Flutter', level: 75, tag: 'MOBILE' }, { name: 'Tailwind CSS', level: 92, tag: 'UI' }] },
         { eyebrow: 'DOMAIN SPEC // FRAGMENT 03', count: '04 ENTRIES', title: { en: 'Data & Backend', id: 'Data & Backend' }, desc: { en: 'Relational databases, validated CRUD flows, and clean API integration.', id: 'Basis data relasional, alur CRUD tervalidasi, dan integrasi REST API.' }, items: [{ name: 'MySQL', level: 86, tag: 'DB' }, { name: 'Dashboard', level: 88, tag: 'SYSTEM' }, { name: 'CRUD', level: 92, tag: 'FLOW' }, { name: 'REST API', level: 84, tag: 'API' }] },
@@ -100,7 +166,7 @@
         { eyebrow: 'DOMAIN SPEC // FRAGMENT 05', count: '03 ENTRIES', title: { en: 'Artificial Intelligence', id: 'Kecerdasan Buatan' }, desc: { en: 'Applied AI/ML exploration — proven twice at Surabaya LKS AI 2026.', id: 'Eksplorasi AI/ML terapan — dibuktikan dua kali di LKS AI Surabaya 2026.' }, items: [{ name: 'AI / ML Concepts', level: 84, tag: 'LKS 3RD' }, { name: 'Classification', level: 82, tag: 'MODEL' }, { name: 'Task Automation', level: 80, tag: 'AGENT' }] }
       ];
 
-      const exhibits = [
+      const exhibits: Exhibit[] = [
         { index: 'EXHIBIT // 01', counter: '01 / 05', year: '2026', category: 'WEB · 2026', status: 'IN PROGRESS', cover: '/images/projects/layanan-ktm-pengganti.webp', title: 'Layanan KTM Pengganti', summary: { en: 'Replacement student ID requests (lost/damaged) for ITS academic services — no login required, just the student number.', id: 'Layanan permohonan KTM pengganti (hilang/rusak) untuk layanan akademik ITS — tanpa login, cukup masukkan NRP mahasiswa.' }, highlights: { en: ['Built during ITS internship for Directorate of Academic Services', 'Zero-friction student lookup via student ID number', 'Validated PHP & MySQL CRUD pipeline'], id: ['Dibangun saat PKL di Direktorat Pendidikan ITS', 'Pencarian mahasiswa langsung menggunakan NRP tanpa login', 'Alur CRUD PHP & MySQL yang tervalidasi'] }, stack: ['PHP', 'CRUD', 'MySQL'], url: 'https://alfairuz-portofolio.vercel.app/en/work/layanan-ktm-pengganti' },
         { index: 'EXHIBIT // 02', counter: '02 / 05', year: '2026', category: 'WEB · 2026', status: 'RELEASED', cover: '/images/projects/famvault.webp', title: 'FamVault — Keuangan Keluarga', summary: { en: 'Family finance dashboard: transactions, products, debts, and weekly balance in one unified view.', id: 'Dashboard keuangan keluarga: transaksi, produk, hutang, dan rekap saldo mingguan dalam satu tampilan.' }, highlights: { en: ['Weekly balance recap & debt tracking in one interface', 'Strongly typed Next.js & TypeScript architecture', 'Deployed live on Vercel (famvault-next.vercel.app)'], id: ['Rekap saldo mingguan dan pencatatan hutang dalam satu layar', 'Arsitektur Next.js & TypeScript yang terstruktur', 'Aktif di Vercel (famvault-next.vercel.app)'] }, stack: ['Next.js', 'TypeScript', 'React'], url: 'https://alfairuz-portofolio.vercel.app/en/work/famvault' },
         { index: 'EXHIBIT // 03', counter: '03 / 05', year: '2026', category: 'WEB · 2026', status: 'RELEASED', cover: '/images/projects/izin-satset.webp', title: 'Izin Satset — Perizinan Bangunan', summary: { en: 'Building permit (PBG) consultancy website: a guided process with tidy, measurable documentation.', id: 'Website konsultasi perizinan bangunan (PBG): alur terpandu dengan dokumentasi yang rapi dan terukur.' }, highlights: { en: ['Step-by-step permit guidance for clients', 'Clean responsive layout with Tailwind CSS', 'Production-ready Next.js & TypeScript build'], id: ['Panduan langkah demi langkah untuk kebutuhan perizinan klien', 'Tata letak responsif dengan Tailwind CSS', 'Build produksi menggunakan Next.js & TypeScript'] }, stack: ['Next.js', 'TypeScript', 'Tailwind CSS'], url: 'https://alfairuz-portofolio.vercel.app/en/work/izin-satset' },
@@ -108,7 +174,7 @@
         { index: 'EXHIBIT // 05', counter: '05 / 05', year: '2025', category: 'WEB · 2025', status: 'PROTOTYPE', cover: '/images/projects/kedai-seruni.webp', title: 'Kedai Seruni — Website Kopi Surabaya', summary: { en: 'Migrated from native HTML/CSS/JS to Next.js — data-driven menu, interactive cart, and WhatsApp checkout.', id: 'Website Kedai Seruni dimigrasi dari HTML/CSS/JS ke Next.js — berbasis data, dengan keranjang dan checkout WhatsApp.' }, highlights: { en: ['Full migration from static HTML to data-driven Next.js', 'Interactive cart state with direct WhatsApp order summary', 'Built for local Surabaya coffee shop brand'], id: ['Migrasi penuh dari HTML statis ke Next.js berbasis data', 'Keranjang interaktif dengan ringkasan pesanan langsung ke WhatsApp', 'Dirancang untuk kedai kopi lokal Surabaya'] }, stack: ['Next.js', 'React', 'TypeScript'], url: 'https://alfairuz-portofolio.vercel.app/en/work/kedai-seruni' }
       ];
 
-      const milestones = [
+      const milestones: Milestone[] = [
         { id: 'lks-dec-2026', category: 'award', typeLabel: { en: 'AWARD', id: 'PENGHARGAAN' }, date: { en: '14–16 DECEMBER 2026', id: '14–16 DESEMBER 2026' }, shortDate: 'DEC 2026', title: { en: '3rd Place — LKS Artificial Intelligence', id: 'Juara 3 — LKS Artificial Intelligence' }, org: 'MKKS Kota Surabaya · SMKN 10 Surabaya', summary: { en: 'Second 2026 podium in Artificial Intelligence at the Surabaya Student Competency Competition (LKS Dikmen), earned with one teammate.', id: 'Meraih Juara 3 bidang Kecerdasan Buatan untuk kedua kalinya pada 2026 di LKS Dikmen Kota Surabaya bersama satu rekan tim.' }, outcomes: { en: ['Certificate No. 50.500.5.7.10 / 6667 / 101.6.25 / 2026', 'Applied machine learning classification & task automation under competition constraints', 'Represented SMKN 10 Surabaya at city-level Dikmen competition'], id: ['Nomor Piagam: 50.500.5.7.10 / 6667 / 101.6.25 / 2026', 'Penerapan klasifikasi machine learning & otomasi tugas di bawah batas waktu lomba', 'Mewakili SMKN 10 Surabaya di tingkat LKS Dikmen Kota Surabaya'] }, tags: ['Artificial Intelligence', 'Classification', 'LKS Surabaya'], link: 'https://alfairuz-portofolio.vercel.app/img/awards/piagam-lks-desember-2026.jpg', linkType: 'cert' },
         { id: 'pkl-daksa-2026', category: 'internship', typeLabel: { en: 'INTERNSHIP', id: 'PKL INDUSTRI' }, date: { en: '29 JULY – 16 OCTOBER 2026', id: '29 JULI – 16 OKTOBER 2026' }, shortDate: 'JUL – OCT 2026', title: { en: 'Internship — PT. Daksa Indonesia Konsultan', id: 'PKL — PT. Daksa Indonesia Konsultan' }, org: 'Jl. Ngagel Jaya Tengah VI No.11, Surabaya', summary: { en: 'Second industry internship period at a consulting firm in Surabaya, following the earlier academic systems internship at ITS.', id: 'Periode praktik kerja lapangan kedua di perusahaan konsultan di Surabaya, setelah menyelesaikan PKL pertama di ITS.' }, outcomes: { en: ['Built and refined consultancy web workflows in a professional team environment', 'Collaborated on client-facing documentation and structured UI delivery', 'Completed 11-week on-site engineering placement in Surabaya'], id: ['Mengembangkan dan merapikan alur kerja web perusahaan konsultan dalam tim profesional', 'Berkolaborasi pada dokumentasi klien dan pengiriman antarmuka terstruktur', 'Menyelesaikan penempatan PKL 11 minggu di Surabaya'] }, tags: ['Web Development', 'Consultancy', 'Surabaya'], link: 'https://alfairuz-portofolio.vercel.app/en#perjalanan', linkType: 'proj' },
         { id: 'lks-feb-2026', category: 'award', typeLabel: { en: 'AWARD', id: 'PENGHARGAAN' }, date: { en: '9–11 FEBRUARY 2026', id: '9–11 FEBRUARI 2026' }, shortDate: 'FEB 2026', title: { en: '3rd Place — LKS Artificial Intelligence', id: 'Juara 3 — LKS Artificial Intelligence' }, org: 'MKKS Kota Surabaya · SMKN 10 Surabaya', summary: { en: 'First 2026 city-level LKS Dikmen podium in Artificial Intelligence for SMKN 10 Surabaya, earned alongside one teammate.', id: 'Podium pertama pada 2026 di LKS Dikmen Kota Surabaya bidang Kecerdasan Buatan untuk SMKN 10 Surabaya bersama satu rekan tim.' }, outcomes: { en: ['Certificate No. 29 / 000.6.5.6 / 0720 / 101.6.25 / 2026', 'Validated foundational Python & AI/ML problem solving in competitive evaluation', 'Issued 11 February 2026 by MKKS Kota Surabaya'], id: ['Nomor Piagam: 29 / 000.6.5.6 / 0720 / 101.6.25 / 2026', 'Membuktikan penguasaan Python & pemecahan masalah AI/ML dalam evaluasi kompetitif', 'Diterbitkan 11 Februari 2026 oleh MKKS Kota Surabaya'] }, tags: ['Python', 'AI / ML', 'LKS Surabaya'], link: 'https://alfairuz-portofolio.vercel.app/img/awards/piagam-lks-februari-2026.jpg', linkType: 'cert' },
@@ -117,7 +183,7 @@
         { id: 'smkn10-2024', category: 'education', typeLabel: { en: 'EDUCATION', id: 'PENDIDIKAN' }, date: { en: '2024 – 2026', id: '2024 – 2026' }, shortDate: '2024 – 2026', title: { en: 'SMKN 10 Surabaya — XII RPL 1', id: 'SMKN 10 Surabaya — XII RPL 1' }, org: 'Software Engineering (Rekayasa Perangkat Lunak)', summary: { en: 'Vocational Software Engineering track: building web interfaces, structuring relational databases, and writing readable, maintainable code.', id: 'Jurusan Rekayasa Perangkat Lunak: membangun antarmuka web, merapikan basis data relasional, dan menulis kode yang mudah dibaca.' }, outcomes: { en: ['Core languages: TypeScript, PHP, Python, Dart', 'Web & mobile frameworks: Next.js, React, Flutter, Tailwind CSS', 'Planning university study alongside part-time software engineering work'], id: ['Bahasa utama: TypeScript, PHP, Python, Dart', 'Framework web & mobile: Next.js, React, Flutter, Tailwind CSS', 'Berencana melanjutkan kuliah sambil bekerja part-time di bidang perangkat lunak'] }, tags: ['RPL', 'Fullstack', 'SMKN 10 Surabaya'], link: 'https://alfairuz-portofolio.vercel.app/en', linkType: 'proj' }
       ];
 
-      let currentLang = 'id';
+      let currentLang: Lang = 'id';
       let currentDomain = 0;
       let currentExhibit = 0;
       let currentFilter = 'all';
@@ -134,7 +200,7 @@
         });
       }
 
-      function switchView(view, scrollTarget) {
+      function switchView(view, scrollTarget?: string) {
         const overview = document.getElementById('view-overview');
         const timeline = document.getElementById('view-timeline');
         const tlBtn = document.getElementById('nav-timeline-btn');
@@ -153,7 +219,7 @@
           tlBtn.classList.remove('text-dark-outline');
           // Refresh pill nav setelah view berganti (listener di init nav).
           requestAnimationFrame(() => window.dispatchEvent(new Event('portfolio:viewchange')));
-          if (window.gsap && !reduced) {
+          if (gsap && !reduced) {
             gsap.fromTo(timeline, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.32, ease: 'power3.out', clearProps: 'transform,opacity' });
           }
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -163,7 +229,7 @@
           tlBtn.classList.remove('is-active');
           tlBtn.classList.add('text-dark-outline');
           requestAnimationFrame(() => window.dispatchEvent(new Event('portfolio:viewchange')));
-          if (window.gsap && !reduced && !scrollTarget) {
+          if (gsap && !reduced && !scrollTarget) {
             gsap.fromTo(overview, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.32, ease: 'power3.out', clearProps: 'transform,opacity' });
           }
           if (scrollTarget) {
@@ -175,7 +241,7 @@
         }
       }
 
-      document.querySelectorAll('.nav-link').forEach(btn => {
+      document.querySelectorAll<HTMLButtonElement>('.nav-link').forEach(btn => {
         btn.addEventListener('click', () => switchView(btn.dataset.nav, btn.dataset.scroll));
       });
       document.getElementById('brand-home').addEventListener('click', () => switchView('overview'));
@@ -206,11 +272,11 @@
             </div>
           </div>
         `).join('');
-        if (animate && window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (animate && gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           gsap.fromTo(trayEl.children, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.28, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity' });
           gsap.fromTo(trayEl.querySelectorAll('.skill-bar-fill'), { scaleX: 0 }, { scaleX: 1, duration: 0.5, stagger: 0.06, ease: 'power3.out', clearProps: 'transform' });
         }
-        document.querySelectorAll('.domain-tab').forEach((btn, i) => {
+        document.querySelectorAll<HTMLButtonElement>('.domain-tab').forEach((btn, i) => {
           const active = i === idx;
           btn.setAttribute('aria-selected', active ? 'true' : 'false');
           btn.className = active
@@ -247,12 +313,12 @@
         document.getElementById('exhibit-stack').innerHTML = ex.stack
           .map(s => `<span class="px-2.5 py-1 rounded-sm bg-dark-surface border border-dark-outline-variant font-mono text-mono-sm uppercase text-dark-on-surface-variant hover:border-dark-accent hover:text-dark-accent transition-colors">${s}</span>`)
           .join('');
-        document.getElementById('exhibit-link').href = ex.url;
-        document.getElementById('exhibit-cover').src = ex.cover;
-        document.getElementById('exhibit-cover').alt = ex.title;
+        document.querySelector<HTMLAnchorElement>('#exhibit-link').href = ex.url;
+        document.querySelector<HTMLImageElement>('#exhibit-cover').src = ex.cover;
+        document.querySelector<HTMLImageElement>('#exhibit-cover').alt = ex.title;
         document.getElementById('seq-current').textContent = '0' + (currentExhibit + 1);
         document.getElementById('seq-bar').style.width = ((currentExhibit + 1) / exhibits.length * 100) + '%';
-        document.querySelectorAll('.exhibit-pill').forEach((pill, i) => {
+        document.querySelectorAll<HTMLButtonElement>('.exhibit-pill').forEach((pill, i) => {
           const active = i === currentExhibit;
           pill.className = active
             ? 'exhibit-pill btn-tactile px-3.5 py-2 rounded-sm bg-dark-accent text-dark-on-accent font-mono text-mono-sm uppercase'
@@ -260,19 +326,19 @@
         });
       }
 
-      function renderExhibit(idx, animate, isScrub) {
+      function renderExhibit(idx, animate, isScrub = false) {
         const nextIdx = (idx + exhibits.length) % exhibits.length;
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const stage = document.getElementById('exhibit-stage');
         if (isScrub) {
           applyExhibitDom(nextIdx);
-          if (window.gsap && stage) {
+          if (gsap && stage) {
             gsap.killTweensOf(stage);
             gsap.set(stage, { opacity: 1, x: 0, scale: 1, clearProps: 'opacity,transform' });
           }
           return;
         }
-        if (animate && nextIdx !== currentExhibit && window.gsap && !reduced) {
+        if (animate && nextIdx !== currentExhibit && gsap && !reduced) {
           const dir = nextIdx > currentExhibit ? 1 : -1;
           gsap.killTweensOf(stage);
           if (stage) {
@@ -320,7 +386,7 @@
           });
         } else {
           applyExhibitDom(nextIdx);
-          if (window.gsap && stage) {
+          if (gsap && stage) {
             gsap.set(stage, { opacity: 1, clearProps: 'opacity' });
           }
         }
@@ -347,7 +413,7 @@
             </button>
           `;
         }).join('');
-        document.querySelectorAll('.timeline-item').forEach(btn => {
+        document.querySelectorAll<HTMLButtonElement>('.timeline-item').forEach(btn => {
           btn.addEventListener('click', () => {
             selectedId = btn.dataset.id;
             renderTimeline();
@@ -369,15 +435,15 @@
         document.getElementById('insp-counter').textContent = `0${idx + 1} / 0${list.length}`;
         document.getElementById('insp-outcomes').innerHTML = m.outcomes[currentLang].map(item => `<li class="flex items-start gap-2"><span class="font-mono text-mono-sm text-dark-accent mt-0.5">—</span><span>${item}</span></li>`).join('');
         document.getElementById('insp-tags').innerHTML = m.tags.map(t => `<span class="px-3 py-1 rounded-sm bg-dark-surface-low border border-dark-outline-variant font-mono text-mono-sm uppercase text-dark-on-surface-variant">${t}</span>`).join('');
-        document.getElementById('insp-link').href = m.link;
+        document.querySelector<HTMLAnchorElement>('#insp-link').href = m.link;
         document.getElementById('insp-link-label').textContent = m.linkType === 'cert' ? i18n[currentLang].view_cert : i18n[currentLang].view_proj;
-        if (animate && window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (animate && gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           const card = document.getElementById('inspector-card');
           if (card) gsap.fromTo(card, { opacity: 0.4, y: 8 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out', clearProps: 'transform,opacity' });
         }
       }
 
-      function setLang(lang) {
+      function setLangCore(lang: Lang) {
         currentLang = lang;
         document.documentElement.lang = lang;
         document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -394,7 +460,7 @@
 
       document.getElementById('lang-en').addEventListener('click', () => setLang('en'));
       document.getElementById('lang-id').addEventListener('click', () => setLang('id'));
-      document.querySelectorAll('.domain-tab').forEach(btn => btn.addEventListener('click', () => renderDomain(Number(btn.dataset.domain), true)));
+      document.querySelectorAll<HTMLButtonElement>('.domain-tab').forEach(btn => btn.addEventListener('click', () => renderDomain(Number(btn.dataset.domain), true)));
       // Issue #55: di mode sticky desktop, pill/prev/next menggeser posisi
       // scroll ke segmen exhibit tujuan agar tidak "balik" saat user scroll.
       // Di luar mode itu (mobile/layar pendek) perilakunya tetap render langsung.
@@ -420,7 +486,7 @@
       function applyWorkParallax() {
         workShownFrac += (workTargetFrac - workShownFrac) * 0.16;
         if (Math.abs(workTargetFrac - workShownFrac) < 0.001) workShownFrac = workTargetFrac;
-        const coverImg = document.getElementById('exhibit-cover');
+        const coverImg = document.querySelector<HTMLImageElement>('#exhibit-cover');
         if (coverImg) {
           coverImg.style.transform = `scale(1.14) translateX(${((workShownFrac - 0.5) * -16).toFixed(2)}px)`;
         }
@@ -445,7 +511,7 @@
         if (scrollable <= 0) return;
         // Hanya saat wrap sedang sticky (section menutupi viewport).
         if (rect.top > 64 || rect.bottom < window.innerHeight - 64) {
-          const coverImg = document.getElementById('exhibit-cover');
+          const coverImg = document.querySelector<HTMLImageElement>('#exhibit-cover');
           if (coverImg) coverImg.style.transform = '';
           return;
         }
@@ -479,12 +545,12 @@
           renderExhibit(target, true);
         }
       }
-      document.querySelectorAll('.exhibit-pill').forEach(pill => pill.addEventListener('click', () => goToExhibit(Number(pill.dataset.exhibit))));
+      document.querySelectorAll<HTMLButtonElement>('.exhibit-pill').forEach(pill => pill.addEventListener('click', () => goToExhibit(Number(pill.dataset.exhibit))));
       document.getElementById('exhibit-prev').addEventListener('click', () => goToExhibit(currentExhibit - 1));
       document.getElementById('exhibit-next').addEventListener('click', () => goToExhibit(currentExhibit + 1));
 
       document.addEventListener('keydown', e => {
-        if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+        if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement).tagName)) return;
         const overview = document.getElementById('view-overview');
         if (overview && !overview.hidden) {
           if (e.key === 'ArrowRight') goToExhibit(currentExhibit + 1);
@@ -492,10 +558,10 @@
         }
       });
 
-      document.querySelectorAll('.filter-chip').forEach(chip => {
+      document.querySelectorAll<HTMLButtonElement>('.filter-chip').forEach(chip => {
         chip.addEventListener('click', () => {
           currentFilter = chip.dataset.filter;
-          document.querySelectorAll('.filter-chip').forEach(c => {
+          document.querySelectorAll<HTMLButtonElement>('.filter-chip').forEach(c => {
             const active = c === chip;
             c.setAttribute('aria-selected', active ? 'true' : 'false');
             c.className = active
@@ -530,7 +596,7 @@
         text.textContent = msg;
         banner.hidden = false;
         clearTimeout(toastTimer);
-        if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           gsap.fromTo(banner, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.24, ease: 'power2.out', clearProps: 'transform,opacity' });
         }
         toastTimer = setTimeout(() => { banner.hidden = true; }, 2400);
@@ -551,10 +617,10 @@
       document.getElementById('copy-footer-email').addEventListener('click', e => handleCopy(e.currentTarget));
 
       let selectedTopic = 'Internship / Part-time';
-      document.querySelectorAll('.topic-chip').forEach(chip => {
+      document.querySelectorAll<HTMLButtonElement>('.topic-chip').forEach(chip => {
         chip.addEventListener('click', () => {
           selectedTopic = chip.dataset.topic || 'General';
-          document.querySelectorAll('.topic-chip').forEach(c => {
+          document.querySelectorAll<HTMLButtonElement>('.topic-chip').forEach(c => {
             c.className = c === chip
               ? 'topic-chip btn-tactile px-3 py-1.5 rounded-sm bg-dark-accent border border-dark-accent text-dark-on-accent font-mono text-mono-sm uppercase'
               : 'topic-chip btn-tactile px-3 py-1.5 rounded-sm bg-dark-surface border border-dark-outline-variant text-dark-on-surface-variant font-mono text-mono-sm uppercase hover:border-dark-accent';
@@ -562,15 +628,15 @@
         });
       });
 
-      const noteForm = document.getElementById('note-form');
-      const nameEl = document.getElementById('note-name');
-      const emailEl = document.getElementById('note-email');
-      const msgEl = document.getElementById('note-message');
+      const noteForm = document.querySelector<HTMLFormElement>('#note-form');
+      const nameEl = document.querySelector<HTMLInputElement>('#note-name');
+      const emailEl = document.querySelector<HTMLInputElement>('#note-email');
+      const msgEl = document.querySelector<HTMLTextAreaElement>('#note-message');
       const countEl = document.getElementById('msg-count');
       const errNameEl = document.getElementById('err-name');
       const errEmailEl = document.getElementById('err-email');
       const errMsgEl = document.getElementById('err-message');
-      const submitBtn = document.getElementById('form-submit-btn');
+      const submitBtn = document.querySelector<HTMLButtonElement>('#form-submit-btn');
       const submitLabel = document.getElementById('form-submit-label');
       const successState = document.getElementById('form-success-state');
       const resetBtn = document.getElementById('form-reset-btn');
@@ -657,14 +723,14 @@
 
           const subject = encodeURIComponent(`[${selectedTopic}] Note from ${nameVal}`);
           const body = encodeURIComponent(`From: ${nameVal} <${emailVal}>\nTopic: ${selectedTopic}\n\n${msgVal}`);
-          document.getElementById('form-mailto-btn').href = `mailto:alfairuzatthariqs@gmail.com?subject=${subject}&body=${body}`;
+          document.querySelector<HTMLAnchorElement>('#form-mailto-btn').href = `mailto:alfairuzatthariqs@gmail.com?subject=${subject}&body=${body}`;
 
           noteForm.hidden = true;
           successState.hidden = false;
           submitBtn.disabled = false;
           submitLabel.textContent = i18n[currentLang].form_submit;
 
-          if (window.gsap) {
+          if (gsap) {
             gsap.fromTo(successState, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' });
           }
           showToast(currentLang === 'id' ? 'CATATAN TERKIRIM // 200 OK' : 'NOTE TRANSMITTED // 200 OK');
@@ -681,14 +747,14 @@
         setFieldState(msgEl, errMsgEl, '');
         successState.hidden = true;
         noteForm.hidden = false;
-        if (window.gsap) {
+        if (gsap) {
           gsap.fromTo(noteForm, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' });
         }
         nameEl.focus();
       });
 
       document.addEventListener('pointermove', e => {
-        const card = e.target.closest('.spotlight-card');
+        const card = (e.target as HTMLElement).closest('.spotlight-card') as HTMLElement | null;
         if (!card) return;
         const rect = card.getBoundingClientRect();
         card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
@@ -714,7 +780,7 @@
             </button>
           </div>
         `).join('');
-        listEl.querySelectorAll('.ov-tl-card').forEach(btn => {
+        listEl.querySelectorAll<HTMLButtonElement>('.ov-tl-card').forEach(btn => {
           btn.addEventListener('click', () => {
             selectedId = btn.dataset.ovId;
             renderTimeline();
@@ -722,7 +788,7 @@
             switchView('timeline');
           });
         });
-        if (animate && window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (animate && gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           gsap.fromTo(listEl.children, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.28, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity' });
         }
         bindTimelineDots();
@@ -733,19 +799,19 @@
       // elemen) — sebelumnya trigger hanya dibuat sekali saat init sehingga
       // titik pada render berikutnya kehilangan state-nya.
       function bindTimelineDots() {
-        if (!window.ScrollTrigger) return;
+        if (!ScrollTrigger) return;
         document.querySelectorAll('.ov-tl-row').forEach(row => {
-          const dot = row.querySelector('.ov-tl-dot');
+          const dot = row.querySelector<HTMLElement>('.ov-tl-dot');
           if (!dot) return;
           const dotId = dot.dataset ? dot.dataset.dotId : null;
           const triggerId = dotId ? 'ov-dot-' + dotId : null;
           if (triggerId) {
-            const existing = window.ScrollTrigger.getById(triggerId);
+            const existing = ScrollTrigger.getById(triggerId);
             if (existing) existing.kill();
           }
           dot.classList.remove('bg-dark-accent', 'scale-125');
           dot.classList.add('bg-dark-surface');
-          window.ScrollTrigger.create({
+          ScrollTrigger.create({
             id: triggerId || undefined,
             trigger: row,
             start: 'top 72%',
@@ -757,10 +823,10 @@
         });
       }
 
-      document.querySelectorAll('.ov-filter-chip').forEach(chip => {
+      document.querySelectorAll<HTMLButtonElement>('.ov-filter-chip').forEach(chip => {
         chip.addEventListener('click', () => {
           ovFilter = chip.dataset.ovFilter;
-          document.querySelectorAll('.ov-filter-chip').forEach(c => {
+          document.querySelectorAll<HTMLButtonElement>('.ov-filter-chip').forEach(c => {
             const active = c === chip;
             c.className = active
               ? 'ov-filter-chip btn-tactile px-3 py-1.5 rounded-sm bg-dark-accent border border-dark-accent text-dark-on-accent font-mono text-mono-sm uppercase'
@@ -779,10 +845,10 @@
         document.getElementById('modal-category').textContent = ex.category;
         document.getElementById('modal-title').textContent = ex.title;
         document.getElementById('modal-summary').textContent = ex.summary[currentLang];
-        document.getElementById('modal-cover').src = ex.cover;
-        document.getElementById('modal-cover').alt = ex.title;
+        document.querySelector<HTMLImageElement>('#modal-cover').src = ex.cover;
+        document.querySelector<HTMLImageElement>('#modal-cover').alt = ex.title;
         document.getElementById('modal-counter').textContent = ex.counter;
-        document.getElementById('modal-link').href = ex.url;
+        document.querySelector<HTMLAnchorElement>('#modal-link').href = ex.url;
         document.getElementById('modal-highlights').innerHTML = ex.highlights[currentLang].map(h => `<li class="flex items-start gap-2"><span class="font-mono text-mono-sm text-dark-accent mt-0.5">—</span><span>${h}</span></li>`).join('');
         document.getElementById('modal-stack').innerHTML = ex.stack.map(s => `<span class="px-3 py-1 rounded-sm bg-dark-surface border border-dark-outline-variant font-mono text-mono-sm uppercase text-dark-on-surface-variant hover:border-dark-accent hover:text-dark-accent transition-colors">${s}</span>`).join('');
       }
@@ -790,7 +856,7 @@
         if (!modalEl) return;
         populateModal(currentExhibit);
         modalEl.hidden = false;
-        if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           gsap.fromTo(modalEl, { opacity: 0 }, { opacity: 1, duration: 0.22, ease: 'power2.out', clearProps: 'opacity' });
           gsap.fromTo(modalCard, { opacity: 0, scale: 0.94, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.34, ease: 'power3.out', clearProps: 'transform,opacity' });
           gsap.fromTo('#modal-title, #modal-summary, #modal-highlights > li, #modal-stack > span',
@@ -801,7 +867,7 @@
       }
       function closeProjectModal() {
         if (!modalEl || modalEl.hidden) return;
-        if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           gsap.to(modalCard, { opacity: 0, scale: 0.96, y: 10, duration: 0.18, ease: 'power2.in' });
           gsap.to(modalEl, {
             opacity: 0,
@@ -819,7 +885,7 @@
       function cycleModal(step) {
         const next = (currentExhibit + step + exhibits.length) % exhibits.length;
         renderExhibit(next, true);
-        if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           gsap.to(modalCard, {
             opacity: 0.65,
             x: step * -12,
@@ -849,9 +915,8 @@
         if (e.key === 'ArrowRight') cycleModal(1);
       });
 
-      const origSetLang = setLang;
-      setLang = function (lang) {
-        origSetLang(lang);
+      function setLang(lang: Lang) {
+        setLangCore(lang);
         renderOverviewTimeline(false);
         if (modalEl && !modalEl.hidden) populateModal(currentExhibit);
       };
@@ -898,7 +963,7 @@
         }
 
         const navSections = ['#person', '#craft', '#work', '#archive', '#connect'].map(s => document.querySelector(s)).filter(Boolean);
-        const navBtns = Array.from(document.querySelectorAll('.nav-link[data-scroll]'));
+        const navBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.nav-link[data-scroll]'));
         function updateActiveNav() {
           const tlBtnEl = document.getElementById('nav-timeline-btn');
           const timelineViewEl = document.getElementById('view-timeline');
@@ -943,7 +1008,7 @@
 
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!reduced && window.matchMedia('(pointer: fine)').matches) {
-          document.querySelectorAll('a.btn-tactile.bg-dark-accent, button.btn-tactile.bg-dark-accent').forEach(btn => {
+          document.querySelectorAll<HTMLElement>('a.btn-tactile.bg-dark-accent, button.btn-tactile.bg-dark-accent').forEach(btn => {
             btn.addEventListener('pointermove', e => {
               const r = btn.getBoundingClientRect();
               const dx = ((e.clientX - r.left) / r.width - 0.5) * 6;
@@ -957,8 +1022,8 @@
 
           const trayItemsEl = document.getElementById('tray-items');
           if (trayItemsEl) {
-            trayItemsEl.addEventListener('pointermove', e => {
-              const card = e.target.closest('.spotlight-card');
+            trayItemsEl.addEventListener('pointermove', (e: PointerEvent) => {
+              const card = (e.target as HTMLElement).closest('.spotlight-card') as HTMLElement | null;
               if (!card) return;
               const r = card.getBoundingClientRect();
               const rx = (((e.clientY - r.top) / r.height) - 0.5) * -6;
@@ -966,8 +1031,8 @@
               card.style.transform = `perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
             });
             trayItemsEl.addEventListener('pointerout', e => {
-              const card = e.target.closest('.spotlight-card');
-              if (card && !card.contains(e.relatedTarget)) {
+              const card = (e.target as HTMLElement).closest('.spotlight-card') as HTMLElement | null;
+              if (card && !card.contains(e.relatedTarget as Node)) {
                 card.style.transform = '';
               }
             });
@@ -975,11 +1040,11 @@
         }
 
         if (reduced) return;
-        if (!window.gsap || !window.ScrollTrigger) {
+        if (!gsap || !ScrollTrigger) {
           let attempts = 0;
           const waitTimer = setInterval(() => {
             attempts += 1;
-            if (window.gsap && window.ScrollTrigger) {
+            if (gsap && ScrollTrigger) {
               clearInterval(waitTimer);
               initGsapAnimations();
             } else if (attempts >= 50) {
@@ -993,7 +1058,7 @@
       }
       function initGsapAnimations() {
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!window.gsap || !window.ScrollTrigger || reduced) return;
+        if (!gsap || !ScrollTrigger || reduced) return;
         window.__portfolioCleanup = () => {
           ScrollTrigger.getAll().forEach(t => t.kill());
         };
@@ -1068,9 +1133,9 @@
           ease: 'none',
           scrollTrigger: { trigger: '#overview-timeline-list', start: 'top 80%', end: 'bottom 65%', scrub: 0.3 }
         });
-        gsap.utils.toArray('#overview-timeline-list .ov-tl-row').forEach(row => {
+        gsap.utils.toArray<HTMLElement>('#overview-timeline-list .ov-tl-row').forEach(row => {
           const card = row.querySelector('.ov-tl-card');
-          const dot = row.querySelector('.ov-tl-dot');
+          const dot = row.querySelector<HTMLElement>('.ov-tl-dot');
           if (card) {
             gsap.fromTo(card,
               { x: 18, y: 12, scale: 0.985 },
@@ -1095,7 +1160,7 @@
           if (scrollFadesInitialized) return;
           scrollFadesInitialized = true;
 
-          gsap.utils.toArray('.scroll-fade-item').forEach(el => {
+          gsap.utils.toArray<HTMLElement>('.scroll-fade-item').forEach(el => {
             // Audit fix (issue #53): tween fade-out terakhir (opacity -> 0 saat
             // `bottom 6%`) membuat section yang sedang meninggalkan viewport
             // tak terlihat total, menyisakan void hitam sebelum #work.
@@ -1137,7 +1202,7 @@
 
           gsap.set('#work-pin-wrap', { opacity: 1, clearProps: 'opacity,transform,filter' });
 
-          gsap.utils.toArray('.connect-fade-item').forEach(el => {
+          gsap.utils.toArray<HTMLElement>('.connect-fade-item').forEach(el => {
             gsap.fromTo(el,
               { opacity: 0, y: 30, scale: 0.975, filter: 'blur(4px)' },
               {
@@ -1156,7 +1221,7 @@
             );
           });
 
-          gsap.utils.toArray('#overview-timeline-list .ov-tl-row .ov-tl-card').forEach(card => {
+          gsap.utils.toArray<HTMLElement>('#overview-timeline-list .ov-tl-row .ov-tl-card').forEach(card => {
             gsap.fromTo(card,
               { opacity: 0 },
               {
@@ -1187,4 +1252,12 @@
       } else {
         initPortfolioAnimations();
       }
-    })();
+
+  return () => {
+    if (typeof window.__portfolioCleanup === 'function') {
+      window.__portfolioCleanup();
+      window.__portfolioCleanup = undefined;
+    }
+    ScrollTrigger.getAll().forEach(t => t.kill());
+  };
+}
