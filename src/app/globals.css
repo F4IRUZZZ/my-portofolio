@@ -126,6 +126,15 @@
       #exhibit-stage.is-reverse .exhibit-visual { order: 2; }
       #exhibit-stage.is-reverse .exhibit-spec { order: 1; }
     }
+    /* Smoothness (semua ukuran layar): saat GSAP menganimasikan card exhibit,
+       transisi CSS .spotlight-card (320ms) harus mati — kalau tidak, setiap
+       frame transform dari GSAP dikejar transisi CSS sehingga terasa lag/jank.
+       Class exhibit-animating dipasang JS selama animasi, lalu dicabut. */
+    #exhibit-stage { will-change: transform, opacity; }
+    #exhibit-stage .exhibit-visual,
+    #exhibit-stage .exhibit-spec { will-change: transform, opacity; }
+    #exhibit-stage.exhibit-animating .exhibit-visual,
+    #exhibit-stage.exhibit-animating .exhibit-spec { transition: none !important; }
     /* Layar pendek: sticky TETAP aktif (sebelumnya batas 760px mematikan
        total fitur di laptop 768px) dengan layout compact agar stage muat:
        padding wrap diperkecil, cover lebih lebar-pendek, judul dikecilkan. */

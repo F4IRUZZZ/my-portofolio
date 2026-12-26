@@ -1,7 +1,7 @@
 (function () {
       const i18n = {
         en: {
-          nav_person: 'Person', nav_craft: 'Craft', nav_work: 'Work', nav_timeline: 'Timeline', nav_connect: 'Connect',
+          nav_person: 'Person', nav_craft: 'Craft', nav_work: 'Project', nav_timeline: 'Timeline', nav_connect: 'Connect',
           nav_cta: 'Say hello', back_home: 'Overview', open_timeline: 'Open interactive timeline',
           hero_status: 'Open to part-time & internships',
           hero_subtitle: 'Grade-12 Software Engineering (RPL) Student · Web & AI Developer',
@@ -21,7 +21,7 @@
           craft_desc: 'Select any domain index below to inspect the active stack, frameworks, and tools used across school, internship, and personal builds.',
           dom_0: 'Languages & Core', dom_1: 'Frameworks & UI', dom_2: 'Data & Backend', dom_3: 'Tools & Workflow', dom_4: 'Artificial Intelligence',
           exhibit_spec_label: 'ENGINEERING SPECIFICATION', exhibit_highlights_label: 'KEY HIGHLIGHTS', exhibit_cta: 'View project',
-          exhibit_inspect: 'Quick inspect', inspect_overlay: 'QUICK INSPECT ↗', work_scroll_hint: 'SCROLL TO TRANSITION · 5 EXHIBITS',
+          exhibit_inspect: 'Quick inspect', inspect_overlay: 'QUICK INSPECT ↗', work_scroll_hint: 'SCROLL TO TRANSITION · 5 PROJECTS', work_heading: '03 // THE PROJECT',
           ov_tl_heading: 'Internships, Competitions & Education',
           ov_f_all: 'All', ov_f_intern: 'Internships', ov_f_award: 'Awards', ov_f_edu: 'Education',
           award_1_title: '3rd Place — LKS Artificial Intelligence',
@@ -42,11 +42,11 @@
           tl_title: 'Experience, Internships & Milestones',
           tl_lead: 'A chronological index of industry internships, city-level AI competition awards, and independent software engineering milestones from SMKN 10 Surabaya.',
           stat_interns: 'Internships', stat_awards: 'LKS AI Awards', stat_records: 'Records',
-          f_all: 'All (06)', f_intern: 'Internships (02)', f_award: 'Awards (02)', f_edu: 'Education & Builds (02)',
+          f_all: 'All (06)', f_intern: 'Internships (02)', f_award: 'Awards (02)', f_edu: 'Education & Projects (02)',
           insp_deliverables: 'KEY OUTCOMES & DETAILS'
         },
         id: {
-          nav_person: 'Profil', nav_craft: 'Keahlian', nav_work: 'Karya', nav_timeline: 'Linimasa', nav_connect: 'Kontak',
+          nav_person: 'Profil', nav_craft: 'Keahlian', nav_work: 'Proyek', nav_timeline: 'Linimasa', nav_connect: 'Kontak',
           nav_cta: 'Sapa saya', back_home: 'Beranda', open_timeline: 'Buka linimasa interaktif',
           hero_status: 'Terbuka untuk part-time & magang',
           hero_subtitle: 'Siswa Kelas XII RPL · Pengembang Web & AI',
@@ -66,7 +66,7 @@
           craft_desc: 'Pilih domain di bawah untuk memeriksa stack, framework, dan alat yang digunakan di proyek sekolah, PKL, dan riset pribadi.',
           dom_0: 'Bahasa & Inti', dom_1: 'Framework & Antarmuka', dom_2: 'Data & Backend', dom_3: 'Alat & Alur Kerja', dom_4: 'Kecerdasan Buatan',
           exhibit_spec_label: 'SPESIFIKASI REKAYASA', exhibit_highlights_label: 'SOROTAN UTAMA', exhibit_cta: 'Lihat proyek',
-          exhibit_inspect: 'Pratinjau cepat', inspect_overlay: 'PRATINJAU CEPAT ↗', work_scroll_hint: 'SCROLL UNTUK TRANSISI · 5 PROYEK',
+          exhibit_inspect: 'Pratinjau cepat', inspect_overlay: 'PRATINJAU CEPAT ↗', work_scroll_hint: 'SCROLL UNTUK TRANSISI · 5 PROYEK', work_heading: '03 // PROYEK',
           ov_tl_heading: 'Pengalaman PKL, Kompetisi & Pendidikan',
           ov_f_all: 'Semua', ov_f_intern: 'PKL', ov_f_award: 'Penghargaan', ov_f_edu: 'Pendidikan',
           award_1_title: 'Juara 3 — LKS Artificial Intelligence',
@@ -87,7 +87,7 @@
           tl_title: 'Pengalaman, PKL & Linimasa',
           tl_lead: 'Indeks kronologis pengalaman PKL industri, prestasi LKS AI tingkat kota, serta pencapaian rekayasa perangkat lunak dari SMKN 10 Surabaya.',
           stat_interns: 'Periode PKL', stat_awards: 'Juara LKS AI', stat_records: 'Catatan',
-          f_all: 'Semua (06)', f_intern: 'PKL (02)', f_award: 'Penghargaan (02)', f_edu: 'Pendidikan & Karya (02)',
+          f_all: 'Semua (06)', f_intern: 'PKL (02)', f_award: 'Penghargaan (02)', f_edu: 'Pendidikan & Proyek (02)',
           insp_deliverables: 'HASIL UTAMA & RINCIAN'
         }
       };
@@ -275,13 +275,19 @@
         if (animate && nextIdx !== currentExhibit && window.gsap && !reduced) {
           const dir = nextIdx > currentExhibit ? 1 : -1;
           gsap.killTweensOf(stage);
-          if (stage) gsap.killTweensOf(stage.querySelectorAll('.exhibit-visual, .exhibit-spec'));
+          if (stage) {
+            gsap.killTweensOf(stage.querySelectorAll('.exhibit-visual, .exhibit-spec'));
+            // Matikan transisi CSS card selama GSAP berjalan (anti-lag), cabut setelah animasi selesai.
+            stage.classList.add('exhibit-animating');
+            gsap.delayedCall(0.95, () => stage.classList.remove('exhibit-animating'));
+          }
           gsap.to(stage, {
-            opacity: 0.2,
-            x: dir * -22,
-            scale: 0.985,
-            duration: 0.16,
-            ease: 'power2.in',
+            opacity: 0.38,
+            x: dir * -26,
+            scale: 0.99,
+            duration: 0.24,
+            ease: 'power2.inOut',
+            overwrite: 'auto',
             onComplete: () => {
               applyExhibitDom(nextIdx);
               // Kedua card masuk dari sisi layout barunya (visual/spec saling
@@ -292,23 +298,23 @@
               const reverse = currentExhibit % 2 === 1;
               if (visualCard) {
                 gsap.fromTo(visualCard,
-                  { opacity: 0.25, x: reverse ? 44 : -44, scale: 0.99 },
-                  { opacity: 1, x: 0, scale: 1, duration: 0.46, ease: 'power3.out', clearProps: 'transform,opacity' }
+                  { opacity: 0.3, x: reverse ? 56 : -56, scale: 0.985 },
+                  { opacity: 1, x: 0, scale: 1, duration: 0.68, ease: 'power3.out', overwrite: 'auto', clearProps: 'transform,opacity' }
                 );
               }
               if (specCard) {
                 gsap.fromTo(specCard,
-                  { opacity: 0.25, x: reverse ? -44 : 44, scale: 0.99 },
-                  { opacity: 1, x: 0, scale: 1, duration: 0.46, delay: 0.06, ease: 'power3.out', clearProps: 'transform,opacity' }
+                  { opacity: 0.3, x: reverse ? -56 : 56, scale: 0.985 },
+                  { opacity: 1, x: 0, scale: 1, duration: 0.68, delay: 0.08, ease: 'power3.out', overwrite: 'auto', clearProps: 'transform,opacity' }
                 );
               }
               gsap.fromTo(stage,
-                { opacity: 0.55, scale: 0.995 },
-                { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out', clearProps: 'transform,opacity' }
+                { opacity: 0.62, x: dir * 14, scale: 0.995 },
+                { opacity: 1, x: 0, scale: 1, duration: 0.42, ease: 'power3.out', overwrite: 'auto', clearProps: 'transform,opacity' }
               );
               gsap.fromTo('#exhibit-highlights > li, #exhibit-stack > span',
-                { opacity: 0, y: 8 },
-                { opacity: 1, y: 0, duration: 0.26, stagger: 0.035, delay: 0.1, ease: 'power2.out', clearProps: 'transform,opacity' }
+                { opacity: 0, y: 10 },
+                { opacity: 1, y: 0, duration: 0.34, stagger: 0.045, delay: 0.18, ease: 'power2.out', clearProps: 'transform,opacity' }
               );
             }
           });
