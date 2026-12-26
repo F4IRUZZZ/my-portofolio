@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -24,14 +23,6 @@ export default function RootLayout({
       </head>
       <body className="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-accent selection:text-dark-on-accent">
         {children}
-        <Script
-          src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
-          strategy="afterInteractive"
-        />
-        <Script
-          src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   );
