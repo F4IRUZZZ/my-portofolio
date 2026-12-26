@@ -1,3 +1,4 @@
+import forms from '@tailwindcss/forms';
 /** @type {import('tailwindcss').Config} */
 const config = {
       darkMode: 'class',
@@ -53,4 +54,5 @@ config.content = [
   // pada titik timeline tidak pernah ter-generate (issue #57).
   './src/lib/**/*.{ts,tsx}',
 ];
+config.plugins = [forms];
 export default config;
