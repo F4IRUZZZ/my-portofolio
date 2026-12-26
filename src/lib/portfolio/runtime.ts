@@ -940,11 +940,12 @@ export function initPortfolioRuntime(): () => void {
             navPill.style.opacity = '0';
             return;
           }
-          const navRect = primaryNav.getBoundingClientRect();
-          const btnRect = targetBtn.getBoundingClientRect();
-          if (btnRect.width === 0) return;
-          navPill.style.width = btnRect.width + 'px';
-          navPill.style.transform = `translateX(${(btnRect.left - navRect.left - 4).toFixed(1)}px)`;
+          // offsetLeft/offsetWidth relatif ke padding box nav (pill memakai
+          // left:0 di padding box yang sama) — selisih rect lama menggeser
+          // pill 3,2px ke kiri dari tombol, terlihat jelas di ujung kanan.
+          if (!targetBtn.offsetWidth) return;
+          navPill.style.width = targetBtn.offsetWidth + 'px';
+          navPill.style.transform = `translateX(${targetBtn.offsetLeft}px)`;
           navPill.style.opacity = '1';
         }
         if (primaryNav && navPill) {
