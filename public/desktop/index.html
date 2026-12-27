@@ -1690,6 +1690,7 @@
       <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
         <div class="md:col-span-5 group aspect-[16/10] w-full rounded-sm bg-dark-surface border border-dark-outline-variant overflow-hidden">
           <img id="modal-cover" src="../images/projects/layanan-ktm-pengganti.webp" alt class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]">
+          <video id="modal-video" class="w-full h-full object-contain bg-black" controls playsinline preload="none" poster="../images/projects/rancang-mall.webp" hidden aria-label="Rancang Mall — Animasi 3D video"></video>
         </div>
         <div class="md:col-span-7 flex flex-col gap-2">
           <span id="modal-category" class="font-mono text-mono-sm uppercase text-dark-accent">WEB · 2026</span>
@@ -2065,7 +2066,7 @@
         { type: 'web', index: 'EXHIBIT // 05', counter: '05 / 08', year: '2025', category: 'WEB · 2025', status: 'PROTOTYPE', comingSoon: true, cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCMWn1xmMmWoyB7xON7E1Wg_xTM7SaLC3lInSk-SGwcjW1riwK5MK8xRnlu5wCmd_SLEeuZKtCDKHtF3KYb0094yJOsyHkNOqWTs2btzoAt_8DLwuDQh8oF5a2CPBtnGrTYhCmSZHoeq5qbpmpA2OQ1-yOUj8GzbX3swrrCV4tk_C0fJxWx4WxQaKkdWFZqVwYoTl9F6WIrWOwSPKS6EFRbeLTK1jnI-VR9az0j9FVgWaTV9347ZZCk8VFq', title: 'Kedai Seruni — Website Kopi Surabaya', summary: { en: 'Migrated from native HTML/CSS/JS to Next.js — data-driven menu, interactive cart, and WhatsApp checkout.', id: 'Website Kedai Seruni dimigrasi dari HTML/CSS/JS ke Next.js — berbasis data, dengan keranjang dan checkout WhatsApp.' }, caseStudy: { problem: { en: 'The legacy static site was hard to update and lacked a practical cart-to-order flow.', id: 'Website statis lama sulit diperbarui menunya dan belum memiliki alur pemesanan keranjang yang praktis.' }, solution: { en: 'Migrated to data-driven Next.js with interactive cart state and direct WhatsApp order formatting.', id: 'Migrasi penuh ke Next.js berbasis data dengan state keranjang interaktif dan format checkout langsung ke WhatsApp.' }, impact: { en: 'Sped up menu updates and let customers send structured order summaries in a single tap.', id: 'Pembaruan menu lebih cepat dan pelanggan dapat mengirim ringkasan pesanan langsung dalam satu klik.' } }, highlights: { en: ['Full migration from static HTML to data-driven Next.js', 'Interactive cart state with direct WhatsApp order summary', 'Built for local Surabaya coffee shop brand'], id: ['Migrasi penuh dari HTML statis ke Next.js berbasis data', 'Keranjang interaktif dengan ringkasan pesanan langsung ke WhatsApp', 'Dirancang untuk kedai kopi lokal Surabaya'] }, stack: ['Next.js', 'React', 'TypeScript'], url: '', repo: 'https://github.com/F4IRUZZZ/kedai-seruni' },
         { type: 'game', index: 'EXHIBIT // 06', counter: '06 / 08', year: '2026', category: '3D GAME · 2026', status: 'LIVE DEMO', cover: '../images/projects/benteng-nusantara.webp', title: 'Benteng Nusantara — 3D Tower Defense', summary: { en: 'Interactive 3D browser tower defense game built with HTML5 & JavaScript — deploy Nusantara turrets, defend paths, and survive enemy waves.', id: 'Game 3D tower defense interaktif berbasis HTML5 & JavaScript — tempatkan menara pertahanan Nusantara, jaga jalur, dan tahan gelombang musuh.' }, caseStudy: { problem: { en: 'Delivering smooth 3D tower placement, enemy pathfinding, and real-time wave logic directly in a lightweight browser tab.', id: 'Menghadirkan penempatan menara 3D, pathfinding musuh, dan logika gelombang real-time yang ringan langsung di browser.' }, solution: { en: 'Engineered a modular HTML5 & JavaScript 3D game loop with camera controls, turret upgrade states, and wave spawning.', id: 'Membangun game loop 3D berbasis HTML5 & JavaScript dengan kontrol kamera, sistem upgrade menara, dan wave spawner.' }, impact: { en: 'Playable directly on Vercel with zero installation across desktop and mobile browsers.', id: 'Dapat langsung dimainkan online di Vercel tanpa instalasi melalui browser desktop maupun mobile.' } }, highlights: { en: ['Real-time 3D tower defense running natively in HTML & JS', 'Interactive turret placement, wave system & combat HUD', 'Playable live demo deployed on Vercel'], id: ['Game 3D tower defense real-time berbasis HTML & JS murni', 'Penempatan menara interaktif, sistem wave & HUD pertarungan', 'Demo interaktif langsung tayang di Vercel'] }, stack: ['HTML5', 'JavaScript', '3D WebGL'], url: 'https://tower-defense-3d-demo.vercel.app/', repo: 'https://github.com/F4IRUZZZ' },
         { type: 'game', index: 'EXHIBIT // 07', counter: '07 / 08', year: '2026', category: '3D GAME · 2026', status: 'LIVE DEMO', cover: '../images/projects/ular-tangga-3d.webp', title: 'Ular Tangga 3D — Board Game', summary: { en: 'Classic Indonesian snakes & ladders reimagined in 3D HTML & JavaScript with animated dice rolls and board traversal.', id: 'Permainan klasik Ular Tangga dalam tampilan 3D berbasis HTML & JavaScript dengan animasi dadu dan perpindahan pion di papan.' }, caseStudy: { problem: { en: 'Translating classic turn-based board game rules into an engaging 3D spatial experience with clear camera framing.', id: 'Mengubah aturan permainan papan klasik berbasis giliran menjadi pengalaman 3D yang seru dengan sudut kamera yang jelas.' }, solution: { en: 'Built 3D board tile mapping, animated dice physics, and automatic ladder/snake traversal in pure HTML & JavaScript.', id: 'Merancang pemetaan petak papan 3D, animasi lemparan dadu, serta perpindahan otomatis tangga dan ular dengan HTML & JS.' }, impact: { en: 'Shipped as an instant-play 3D web demo on Vercel for casual multiplayer sessions.', id: 'Dirilis sebagai demo web 3D siap main di Vercel untuk sesi bermain santai langsung dari browser.' } }, highlights: { en: ['3D board grid with animated dice & pawn movement', 'Automated snake & ladder tile jump logic', 'Instant browser play deployed on Vercel'], id: ['Papan 3D dengan animasi dadu dan pergerakan pion', 'Logika otomatis naik tangga & turun ular', 'Langsung bisa dimainkan via browser di Vercel'] }, stack: ['HTML5', 'JavaScript', '3D Canvas'], url: 'https://snake-ladders-3d-demo.vercel.app/', repo: 'https://github.com/F4IRUZZZ' },
-        { type: 'video', index: 'EXHIBIT // 08', counter: '08 / 08', year: '2026', category: '3D ANIMATION · 2026', status: 'PROTOTYPE', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrBIfH-rsZE7SWkanP80JpvdnKg40RKBsEwPVflYzWf6gmegQgfrzGeEHauzyil-BQW1n7q-JQHWsDKpy2JQollNzTiAKO0S_WyyBYmDbmAH6Z91uAY3iN-3MxxFeRcgOvhjMhhvVQ2Y1JWecw2kzc4O5GHs9juv239ASsvE2mkzmBY0mNRZx2gA7SicAQfb97T0pcAX-5pyQ5wrBvD798AM8th8tssD9rdo8TkYy-zh7foEE28BfWUMeV8', title: 'Prototype Animasi 3D — Motion Reel', summary: { en: '3D animation prototype exploring camera pacing, lighting mood, and keyframe motion sequences (~30MB video preview on Google Drive).', id: 'Prototype animasi 3D yang mengeksplorasi ritme kamera, pencahayaan, dan sekuens gerak keyframe (pratinjau video ~30MB di Google Drive).' }, caseStudy: { problem: { en: 'Testing 3D scene pacing, lighting contrast, and smooth camera transitions before full production rendering.', id: 'Menguji ritme adegan 3D, kontras pencahayaan, dan transisi kamera yang halus sebelum tahap render produksi penuh.' }, solution: { en: 'Assembled a prototype 3D motion sequence with staged lighting and exported a high-bitrate preview reel.', id: 'Menyusun sekuens gerak 3D prototype dengan tata cahaya bertahap dan mengekspor video pratinjau beresolusi jernih.' }, impact: { en: 'Established a repeatable 3D visual storytelling pipeline alongside web and AI engineering.', id: 'Membentuk alur eksplorasi storytelling visual 3D yang melengkapi keahlian web dan AI.' } }, highlights: { en: ['3D prototype animation focusing on lighting & camera motion', 'Full ~30MB video preview hosted on Google Drive', 'Expands technical craft into 3D visual prototyping'], id: ['Animasi 3D prototype dengan fokus pencahayaan & gerak kamera', 'Pratinjau video lengkap (~30MB) tersedia di Google Drive', 'Memperluas eksplorasi teknis ke prototyping visual 3D'] }, stack: ['3D Animation', 'Motion', 'Prototype'], url: 'https://drive.google.com/file/d/123sYrCXfJBrNTK2clSGzlHv4ZvFr2_pn/view?usp=sharing', repo: 'https://github.com/F4IRUZZZ' }
+        { type: 'video', index: 'EXHIBIT // 08', counter: '08 / 08', year: '2026', category: '3D ANIMATION · 2026', status: 'PROTOTYPE', videoSrc: '../videos/rancang-mall.mp4', cover: '../images/projects/rancang-mall.webp', title: 'Prototype Animasi 3D — Motion Reel', summary: { en: '3D animation prototype exploring camera pacing, lighting mood, and keyframe motion sequences (54-second video, playable right on this page).', id: 'Prototype animasi 3D yang mengeksplorasi ritme kamera, pencahayaan, dan sekuens gerak keyframe (video 54 detik, dapat diputar langsung di halaman ini).' }, caseStudy: { problem: { en: 'Testing 3D scene pacing, lighting contrast, and smooth camera transitions before full production rendering.', id: 'Menguji ritme adegan 3D, kontras pencahayaan, dan transisi kamera yang halus sebelum tahap render produksi penuh.' }, solution: { en: 'Assembled a prototype 3D motion sequence with staged lighting and exported a high-bitrate preview reel.', id: 'Menyusun sekuens gerak 3D prototype dengan tata cahaya bertahap dan mengekspor video pratinjau beresolusi jernih.' }, impact: { en: 'Established a repeatable 3D visual storytelling pipeline alongside web and AI engineering.', id: 'Membentuk alur eksplorasi storytelling visual 3D yang melengkapi keahlian web dan AI.' } }, highlights: { en: ['3D prototype animation focusing on lighting & camera motion', '54-second video playable inline — no external redirects', 'Expands technical craft into 3D visual prototyping'], id: ['Animasi 3D prototype dengan fokus pencahayaan & gerak kamera', 'Video 54 detik dapat diputar langsung di halaman ini', 'Memperluas eksplorasi teknis ke prototyping visual 3D'] }, stack: ['3D Animation', 'Motion', 'Prototype'], url: '', repo: 'https://github.com/F4IRUZZZ' }
       ];
 
       const milestones = [
@@ -2436,9 +2437,10 @@
           .map(s => `<span role="button" tabindex="0" class="exhibit-stack-chip px-2.5 py-1 rounded-sm bg-dark-surface border border-dark-outline-variant font-mono text-mono-sm uppercase text-dark-on-surface-variant">${s}</span>`)
           .join('');
         const exhibitLinkEl = document.getElementById('exhibit-link');
-        exhibitLinkEl.href = ex.comingSoon ? '#' : ex.url;
+        exhibitLinkEl.href = (ex.comingSoon || ex.type === 'video') ? '#' : ex.url;
         exhibitLinkEl.setAttribute('aria-disabled', ex.comingSoon ? 'true' : 'false');
         exhibitLinkEl.dataset.comingSoon = ex.comingSoon ? 'true' : '';
+        exhibitLinkEl.dataset.video = ex.type === 'video' ? 'true' : '';
         const exhibitGhLink = document.getElementById('exhibit-github-link');
         if (exhibitGhLink) exhibitGhLink.hidden = !ex.repo;
         if (exhibitGhLink && ex.repo) exhibitGhLink.href = ex.repo;
@@ -2669,6 +2671,9 @@
           if (e.currentTarget.dataset.comingSoon === 'true') {
             e.preventDefault();
             showToast(currentLang === 'id' ? 'MASIH DALAM PENGERJAAN // SEGERA HADIR' : 'IN PROGRESS // COMING SOON');
+          } else if (e.currentTarget.dataset.video === 'true') {
+            e.preventDefault();
+            openProjectModal();
           }
         });
       });
@@ -2941,13 +2946,29 @@
         if (probEl && cs.problem) probEl.textContent = cs.problem[currentLang] || '';
         if (solEl && cs.solution) solEl.textContent = cs.solution[currentLang] || '';
         if (impEl && cs.impact) impEl.textContent = cs.impact[currentLang] || '';
-        document.getElementById('modal-cover').src = ex.cover;
-        document.getElementById('modal-cover').alt = ex.title;
+        const modalCoverEl = document.getElementById('modal-cover');
+        modalCoverEl.src = ex.cover;
+        modalCoverEl.alt = ex.title;
+        const modalVideoEl = document.getElementById('modal-video');
+        const isVideoExhibit = ex.type === 'video' && !!ex.videoSrc;
+        if (modalVideoEl) {
+          modalVideoEl.hidden = !isVideoExhibit;
+          if (isVideoExhibit) {
+            if (modalVideoEl.getAttribute('src') !== ex.videoSrc) modalVideoEl.src = ex.videoSrc;
+            modalVideoEl.poster = ex.cover;
+          } else {
+            modalVideoEl.pause();
+            modalVideoEl.removeAttribute('src');
+            modalVideoEl.load();
+          }
+        }
+        if (modalCoverEl) modalCoverEl.hidden = isVideoExhibit;
         document.getElementById('modal-counter').textContent = ex.counter;
         const modalLinkEl = document.getElementById('modal-link');
         modalLinkEl.href = ex.comingSoon ? '#' : ex.url;
         modalLinkEl.setAttribute('aria-disabled', ex.comingSoon ? 'true' : 'false');
         modalLinkEl.dataset.comingSoon = ex.comingSoon ? 'true' : '';
+        modalLinkEl.hidden = isVideoExhibit;
         const modalGhLink = document.getElementById('modal-github-link');
         if (modalGhLink) modalGhLink.hidden = !ex.repo;
         if (modalGhLink && ex.repo) modalGhLink.href = ex.repo;
@@ -2969,6 +2990,8 @@
       }
       function closeProjectModal() {
         if (!modalEl || modalEl.hidden) return;
+        const modalVideoEl = document.getElementById('modal-video');
+        if (modalVideoEl) modalVideoEl.pause();
         if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           gsap.to(modalCard, { opacity: 0, scale: 0.96, y: 10, duration: 0.18, ease: 'power2.in' });
           gsap.to(modalEl, {
