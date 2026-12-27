@@ -2666,6 +2666,33 @@
       });
 
       let toastTimer = null;
+      // Refresh ScrollTrigger yang aman: JANGAN pernah refresh saat modal terbuka,
+      // saat fullscreen, atau saat posisi scroll berada di dalam rentang pin #work —
+      // refresh di tengah pin menggeser pin-spacer dan menyisakan void saat scroll ke atas.
+      // Permintaan refresh ditunda (pending) dan dijalankan begitu kondisi aman.
+      let pendingScrollRefresh = false;
+      let scrollRefreshTimer = null;
+      function safeScrollRefresh() {
+        const modal = document.getElementById('project-modal');
+        if (modal && modal.hidden === false) return false;
+        if (document.fullscreenElement) return false;
+        const spacer = document.querySelector('.pin-spacer');
+        if (spacer) {
+          const pinStart = spacer.getBoundingClientRect().top + window.scrollY - 64;
+          if (window.scrollY > pinStart && window.scrollY < pinStart + 1600) return false;
+        }
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+        pendingScrollRefresh = false;
+        return true;
+      }
+      function scheduleSafeScrollRefresh() {
+        pendingScrollRefresh = true;
+        clearTimeout(scrollRefreshTimer);
+        scrollRefreshTimer = setTimeout(() => { if (pendingScrollRefresh) safeScrollRefresh(); }, 250);
+      }
+      window.addEventListener('resize', scheduleSafeScrollRefresh);
+      window.addEventListener('scroll', () => { if (pendingScrollRefresh) safeScrollRefresh(); }, { passive: true });
+
 // Setelah keluar fullscreen video: bersihkan sisa transform animasi exhibit
       // dan sinkronkan ulang ScrollTrigger agar layout tidak tertinggal di tengah transisi.
       document.addEventListener('fullscreenchange', () => {
@@ -2679,6 +2706,7 @@
           gsap.set([stage, visualCard, specCard].filter(Boolean), { clearProps: 'transform,opacity,filter' });
         }
         if (typeof applyExhibitDom === 'function') applyExhibitDom(currentExhibit);
+        scheduleSafeScrollRefresh();
       });
 
       // View Project untuk proyek comingSoon: jangan navigasi, tampilkan toast.
@@ -3008,6 +3036,7 @@
         if (!modalEl || modalEl.hidden) return;
         const modalVideoEl = document.getElementById('modal-video');
         if (modalVideoEl) modalVideoEl.pause();
+        scheduleSafeScrollRefresh();
         if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           gsap.to(modalCard, { opacity: 0, scale: 0.96, y: 10, duration: 0.18, ease: 'power2.in' });
           gsap.to(modalEl, {
@@ -3346,6 +3375,7 @@
 
         if (!window.gsap || !window.ScrollTrigger || reduced) return;
         gsap.registerPlugin(ScrollTrigger);
+        if (window.ScrollTrigger) ScrollTrigger.config({ autoRefresh: false });
         gsap.from('#hero h1, #hero .spotlight-card', {
           y: 14,
           duration: 0.52,
@@ -3385,6 +3415,7 @@
         const mm = gsap.matchMedia();
         mm.add('(min-width: 1024px)', () => {
           ScrollTrigger.create({
+            id: 'workPin',
             trigger: '#work',
             pin: '#work',
             start: 'top 64px',
