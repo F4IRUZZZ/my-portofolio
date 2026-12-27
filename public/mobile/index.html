@@ -2304,8 +2304,8 @@
       }
       document.getElementById('exhibit-cover-trigger').addEventListener('click', openProjectModal);
       document.getElementById('open-project-modal').addEventListener('click', openProjectModal);
-      document.getElementById('close-project-modal').addEventListener('click', () => { const v = document.getElementById('modal-video'); if (v) v.pause(); modalEl.hidden = true; setTimeout(() => { if (window.ScrollTrigger) ScrollTrigger.refresh(); }, 350); });
-      modalEl.addEventListener('click', e => { if (e.target === modalEl) { const v = document.getElementById('modal-video'); if (v) v.pause(); modalEl.hidden = true; setTimeout(() => { if (window.ScrollTrigger) ScrollTrigger.refresh(); }, 350); } });
+      document.getElementById('close-project-modal').addEventListener('click', () => { const v = document.getElementById('modal-video'); if (v) v.pause(); modalEl.hidden = true; });
+      modalEl.addEventListener('click', e => { if (e.target === modalEl) { const v = document.getElementById('modal-video'); if (v) v.pause(); modalEl.hidden = true; } });
       document.getElementById('modal-prev').addEventListener('click', () => { renderExhibit(currentExhibit - 1, true); populateModal(currentExhibit); });
       document.getElementById('modal-next').addEventListener('click', () => { renderExhibit(currentExhibit + 1, true); populateModal(currentExhibit); });
 
@@ -2441,7 +2441,6 @@
           gsap.set([stage, visualCard, specCard].filter(Boolean), { clearProps: 'transform,opacity,filter' });
         }
         if (typeof applyExhibitDom === 'function') applyExhibitDom(currentExhibit);
-        setTimeout(() => { if (window.ScrollTrigger) ScrollTrigger.refresh(); }, 300);
       });
 
       // View Project untuk proyek comingSoon: jangan navigasi, tampilkan toast.

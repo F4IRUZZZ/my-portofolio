@@ -2679,7 +2679,6 @@
           gsap.set([stage, visualCard, specCard].filter(Boolean), { clearProps: 'transform,opacity,filter' });
         }
         if (typeof applyExhibitDom === 'function') applyExhibitDom(currentExhibit);
-        setTimeout(() => { if (window.ScrollTrigger) ScrollTrigger.refresh(); }, 300);
       });
 
       // View Project untuk proyek comingSoon: jangan navigasi, tampilkan toast.
@@ -3009,7 +3008,6 @@
         if (!modalEl || modalEl.hidden) return;
         const modalVideoEl = document.getElementById('modal-video');
         if (modalVideoEl) modalVideoEl.pause();
-        setTimeout(() => { if (window.ScrollTrigger) ScrollTrigger.refresh(); }, 350);
         if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           gsap.to(modalCard, { opacity: 0, scale: 0.96, y: 10, duration: 0.18, ease: 'power2.in' });
           gsap.to(modalEl, {
