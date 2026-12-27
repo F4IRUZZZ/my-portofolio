@@ -789,7 +789,7 @@
               </div>
 
               <button type="button" id="exhibit-cover-trigger" aria-label="Inspect project showcase" class="relative flex-1 min-h-[220px] lg:min-h-[260px] w-full rounded-sm bg-dark-surface border border-dark-outline-variant overflow-hidden text-left">
-                <img id="exhibit-cover" src="../images/projects/layanan-ktm-pengganti.webp" alt="Layanan KTM Pengganti" class="w-full h-full object-cover">
+                <img id="exhibit-cover" src="../images/projects/layanan-ktm-pengganti.webp" alt="Layanan KTM Pengganti" class="absolute inset-0 w-full h-full object-cover">
                 <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-sm bg-dark-surface/90 border border-dark-accent/70 font-mono text-mono-sm uppercase text-dark-accent" data-i18n="inspect_overlay">PRATINJAU ↗</span>
               </button>
 
@@ -1959,6 +1959,7 @@
         const visualCard = document.getElementById('exhibit-visual-card');
         if (animate && nextIdx !== currentExhibit && window.gsap && visualCard && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           const dir = nextIdx > currentExhibit ? 1 : -1;
+          gsap.set(visualCard, { clearProps: 'transform,opacity' });
           gsap.killTweensOf(visualCard);
           gsap.to(visualCard, {
             opacity: 0.35,
@@ -2303,8 +2304,8 @@
       }
       document.getElementById('exhibit-cover-trigger').addEventListener('click', openProjectModal);
       document.getElementById('open-project-modal').addEventListener('click', openProjectModal);
-      document.getElementById('close-project-modal').addEventListener('click', () => { const v = document.getElementById('modal-video'); if (v) v.pause(); modalEl.hidden = true; });
-      modalEl.addEventListener('click', e => { if (e.target === modalEl) { const v = document.getElementById('modal-video'); if (v) v.pause(); modalEl.hidden = true; } });
+      document.getElementById('close-project-modal').addEventListener('click', () => { const v = document.getElementById('modal-video'); if (v) v.pause(); modalEl.hidden = true; setTimeout(() => { if (window.ScrollTrigger) ScrollTrigger.refresh(); }, 350); });
+      modalEl.addEventListener('click', e => { if (e.target === modalEl) { const v = document.getElementById('modal-video'); if (v) v.pause(); modalEl.hidden = true; setTimeout(() => { if (window.ScrollTrigger) ScrollTrigger.refresh(); }, 350); } });
       document.getElementById('modal-prev').addEventListener('click', () => { renderExhibit(currentExhibit - 1, true); populateModal(currentExhibit); });
       document.getElementById('modal-next').addEventListener('click', () => { renderExhibit(currentExhibit + 1, true); populateModal(currentExhibit); });
 
@@ -2427,6 +2428,22 @@
       });
 
       let toastTimer = null;
+// Setelah keluar fullscreen video: bersihkan sisa transform animasi exhibit
+      // dan sinkronkan ulang ScrollTrigger agar layout tidak tertinggal di tengah transisi.
+      document.addEventListener('fullscreenchange', () => {
+        if (document.fullscreenElement) return;
+        const v = document.getElementById('modal-video');
+        if (v) v.pause();
+        const visualCard = document.getElementById('exhibit-visual-card');
+        const specCard = document.getElementById('exhibit-spec-card');
+        const stage = document.getElementById('exhibit-stage');
+        if (window.gsap) {
+          gsap.set([stage, visualCard, specCard].filter(Boolean), { clearProps: 'transform,opacity,filter' });
+        }
+        if (typeof applyExhibitDom === 'function') applyExhibitDom(currentExhibit);
+        setTimeout(() => { if (window.ScrollTrigger) ScrollTrigger.refresh(); }, 300);
+      });
+
       // View Project untuk proyek comingSoon: jangan navigasi, tampilkan toast.
       ['exhibit-link', 'modal-link'].forEach(id => {
         document.getElementById(id)?.addEventListener('click', e => {
