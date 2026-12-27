@@ -2697,6 +2697,7 @@
       // dan sinkronkan ulang ScrollTrigger agar layout tidak tertinggal di tengah transisi.
             // Scroll-lock modal: bekukan posisi scroll selagi modal (terutama video fullscreen)
       // terbuka agar pin exhibit tidak bergeser di belakang modal.
+      let suppressPinExhibitSync = false;
       let modalSavedScrollY = null;
       function lockScrollForModal() {
         if (modalSavedScrollY !== null) return;
@@ -3057,9 +3058,14 @@
       function openVideoViaCatalog() {
         const idx = exhibits.findIndex(ex => ex.type === 'video');
         if (idx < 0) return;
+        suppressPinExhibitSync = true;
         renderExhibit(idx, false);
         switchView('work');
-        setTimeout(() => openProjectModal(), 450);
+        setTimeout(() => {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          renderExhibit(idx, false);
+          openProjectModal();
+        }, 450);
       }
       function openProjectModal() {
         if (!modalEl) return;
@@ -3086,6 +3092,7 @@
         if (!modalEl || modalEl.hidden) return;
         const modalVideoEl = document.getElementById('modal-video');
         if (modalVideoEl) modalVideoEl.pause();
+        suppressPinExhibitSync = false;
         unlockScrollForModal();
         settleExhibitCards();
         if (typeof applyExhibitDom === 'function') applyExhibitDom(currentExhibit);
@@ -3479,7 +3486,7 @@
               const rail = document.getElementById('work-scroll-rail');
               if (rail) rail.style.transform = `scaleX(${Math.max(0.2, p).toFixed(3)})`;
               const targetIdx = Math.min(exhibits.length - 1, Math.floor(p * exhibits.length));
-              if (targetIdx !== currentExhibit) renderExhibit(targetIdx, true);
+              if (targetIdx !== currentExhibit && !suppressPinExhibitSync) renderExhibit(targetIdx, true);
             }
           });
         });
