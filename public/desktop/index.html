@@ -2695,6 +2695,37 @@
 
 // Setelah keluar fullscreen video: bersihkan sisa transform animasi exhibit
       // dan sinkronkan ulang ScrollTrigger agar layout tidak tertinggal di tengah transisi.
+            // Scroll-lock modal: bekukan posisi scroll selagi modal (terutama video fullscreen)
+      // terbuka agar pin exhibit tidak bergeser di belakang modal.
+      let modalSavedScrollY = null;
+      function lockScrollForModal() {
+        if (modalSavedScrollY !== null) return;
+        modalSavedScrollY = window.scrollY;
+        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+        document.documentElement.style.overflow = 'hidden';
+        if (scrollbarWidth > 0) document.documentElement.style.paddingRight = scrollbarWidth + 'px';
+      }
+      function restoreModalScroll() {
+        if (modalSavedScrollY === null) return;
+        if (Math.abs(window.scrollY - modalSavedScrollY) > 1) {
+          window.scrollTo({ top: modalSavedScrollY, behavior: 'instant' });
+        }
+      }
+      function unlockScrollForModal() {
+        document.documentElement.style.overflow = '';
+        document.documentElement.style.paddingRight = '';
+        restoreModalScroll();
+        modalSavedScrollY = null;
+      }
+      function settleExhibitCards() {
+        const els = ['exhibit-stage', 'exhibit-visual-card', 'exhibit-spec-card']
+          .map(id => document.getElementById(id)).filter(Boolean);
+        if (window.gsap && els.length) {
+          gsap.killTweensOf(els);
+          gsap.set(els, { clearProps: 'transform,opacity,filter' });
+        }
+      }
+
       document.addEventListener('fullscreenchange', () => {
         if (document.fullscreenElement) return;
         const v = document.getElementById('modal-video');
@@ -2705,6 +2736,7 @@
         if (window.gsap) {
           gsap.set([stage, visualCard, specCard].filter(Boolean), { clearProps: 'transform,opacity,filter' });
         }
+        restoreModalScroll();
         if (typeof applyExhibitDom === 'function') applyExhibitDom(currentExhibit);
         scheduleSafeScrollRefresh();
       });
@@ -3021,6 +3053,8 @@
       }
       function openProjectModal() {
         if (!modalEl) return;
+        settleExhibitCards();
+        lockScrollForModal();
         populateModal(currentExhibit);
         modalEl.hidden = false;
         if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -3036,6 +3070,9 @@
         if (!modalEl || modalEl.hidden) return;
         const modalVideoEl = document.getElementById('modal-video');
         if (modalVideoEl) modalVideoEl.pause();
+        unlockScrollForModal();
+        settleExhibitCards();
+        if (typeof applyExhibitDom === 'function') applyExhibitDom(currentExhibit);
         scheduleSafeScrollRefresh();
         if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           gsap.to(modalCard, { opacity: 0, scale: 0.96, y: 10, duration: 0.18, ease: 'power2.in' });
