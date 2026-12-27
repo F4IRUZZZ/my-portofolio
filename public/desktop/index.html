@@ -930,7 +930,7 @@
               </div>
 
               <button type="button" id="exhibit-cover-trigger" aria-label="Inspect project showcase" class="relative flex-1 min-h-[220px] lg:min-h-[260px] w-full rounded-sm bg-dark-surface border border-dark-outline-variant overflow-hidden text-left cursor-crosshair focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-accent">
-                <img id="exhibit-cover" src="../images/projects/layanan-ktm-pengganti.webp" alt="Layanan KTM Pengganti" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]">
+                <img id="exhibit-cover" src="../images/projects/layanan-ktm-pengganti.webp" alt="Layanan KTM Pengganti" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]">
                 <span class="exhibit-lens-glow pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200" aria-hidden="true"></span>
                 <span class="exhibit-scanline pointer-events-none absolute left-0 right-0 h-[1.5px] opacity-0 transition-opacity duration-150" aria-hidden="true"></span>
                 <span class="exhibit-crosshair-v pointer-events-none absolute top-0 bottom-0 w-px opacity-0 transition-opacity duration-150" aria-hidden="true"></span>
@@ -2147,9 +2147,9 @@
                     <a href="${ex.repo}" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" class="btn-tactile inline-flex items-center justify-center w-8 h-8 rounded-sm bg-dark-surface border border-dark-outline-variant text-dark-on-surface-variant hover:border-dark-accent hover:text-dark-accent">
                       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
                     </a>
-                    <a href="${ex.url}" target="_blank" rel="noopener noreferrer" class="btn-tactile px-3 py-1.5 rounded-sm bg-dark-accent text-dark-on-accent font-mono text-mono-sm uppercase hover:opacity-90">
-                      ${i18n[currentLang][g.actionKey]}
-                    </a>
+                    ${ex.type === 'video'
+                      ? `<button type="button" data-wc-idx="${idx}" class="wc-inspect-btn btn-tactile px-3 py-1.5 rounded-sm bg-dark-accent text-dark-on-accent font-mono text-mono-sm uppercase hover:opacity-90">${i18n[currentLang][g.actionKey]}</button>`
+                      : `<a href="${ex.url}" target="_blank" rel="noopener noreferrer" class="btn-tactile px-3 py-1.5 rounded-sm bg-dark-accent text-dark-on-accent font-mono text-mono-sm uppercase hover:opacity-90">${i18n[currentLang][g.actionKey]}</a>`}
                   </div>
                 </div>
               </article>
@@ -2495,6 +2495,7 @@
           const stage = document.getElementById('exhibit-stage');
           const visualCard = document.getElementById('exhibit-visual-card');
           const specCard = document.getElementById('exhibit-spec-card');
+          gsap.set([visualCard, specCard], { clearProps: 'transform,opacity' });
           gsap.killTweensOf([stage, visualCard, specCard]);
 
           const visualBefore = visualCard ? visualCard.getBoundingClientRect().left : 0;
@@ -2665,6 +2666,82 @@
       });
 
       let toastTimer = null;
+      // Refresh ScrollTrigger yang aman: JANGAN pernah refresh saat modal terbuka,
+      // saat fullscreen, atau saat posisi scroll berada di dalam rentang pin #work —
+      // refresh di tengah pin menggeser pin-spacer dan menyisakan void saat scroll ke atas.
+      // Permintaan refresh ditunda (pending) dan dijalankan begitu kondisi aman.
+      let pendingScrollRefresh = false;
+      let scrollRefreshTimer = null;
+      function safeScrollRefresh() {
+        const modal = document.getElementById('project-modal');
+        if (modal && modal.hidden === false) return false;
+        if (document.fullscreenElement) return false;
+        const spacer = document.querySelector('.pin-spacer');
+        if (spacer) {
+          const pinStart = spacer.getBoundingClientRect().top + window.scrollY - 64;
+          if (window.scrollY > pinStart && window.scrollY < pinStart + 1600) return false;
+        }
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+        pendingScrollRefresh = false;
+        return true;
+      }
+      function scheduleSafeScrollRefresh() {
+        pendingScrollRefresh = true;
+        clearTimeout(scrollRefreshTimer);
+        scrollRefreshTimer = setTimeout(() => { if (pendingScrollRefresh) safeScrollRefresh(); }, 250);
+      }
+      window.addEventListener('resize', scheduleSafeScrollRefresh);
+      window.addEventListener('scroll', () => { if (pendingScrollRefresh) safeScrollRefresh(); }, { passive: true });
+
+// Setelah keluar fullscreen video: bersihkan sisa transform animasi exhibit
+      // dan sinkronkan ulang ScrollTrigger agar layout tidak tertinggal di tengah transisi.
+            // Scroll-lock modal: bekukan posisi scroll selagi modal (terutama video fullscreen)
+      // terbuka agar pin exhibit tidak bergeser di belakang modal.
+      let suppressPinExhibitSync = false;
+      let modalSavedScrollY = null;
+      function lockScrollForModal() {
+        if (modalSavedScrollY !== null) return;
+        modalSavedScrollY = window.scrollY;
+        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+        document.documentElement.style.overflow = 'hidden';
+        if (scrollbarWidth > 0) document.documentElement.style.paddingRight = scrollbarWidth + 'px';
+      }
+      function restoreModalScroll() {
+        if (modalSavedScrollY === null) return;
+        if (Math.abs(window.scrollY - modalSavedScrollY) > 1) {
+          window.scrollTo({ top: modalSavedScrollY, behavior: 'instant' });
+        }
+      }
+      function unlockScrollForModal() {
+        document.documentElement.style.overflow = '';
+        document.documentElement.style.paddingRight = '';
+        restoreModalScroll();
+        modalSavedScrollY = null;
+      }
+      function settleExhibitCards() {
+        const els = ['exhibit-stage', 'exhibit-visual-card', 'exhibit-spec-card']
+          .map(id => document.getElementById(id)).filter(Boolean);
+        if (window.gsap && els.length) {
+          gsap.killTweensOf(els);
+          gsap.set(els, { clearProps: 'transform,opacity,filter' });
+        }
+      }
+
+      document.addEventListener('fullscreenchange', () => {
+        if (document.fullscreenElement) return;
+        const v = document.getElementById('modal-video');
+        if (v) v.pause();
+        const visualCard = document.getElementById('exhibit-visual-card');
+        const specCard = document.getElementById('exhibit-spec-card');
+        const stage = document.getElementById('exhibit-stage');
+        if (window.gsap) {
+          gsap.set([stage, visualCard, specCard].filter(Boolean), { clearProps: 'transform,opacity,filter' });
+        }
+        restoreModalScroll();
+        if (typeof applyExhibitDom === 'function') applyExhibitDom(currentExhibit);
+        scheduleSafeScrollRefresh();
+      });
+
       // View Project untuk proyek comingSoon: jangan navigasi, tampilkan toast.
       ['exhibit-link', 'modal-link'].forEach(id => {
         document.getElementById(id)?.addEventListener('click', e => {
@@ -2975,8 +3052,31 @@
         document.getElementById('modal-highlights').innerHTML = ex.highlights[currentLang].map(h => `<li class="flex items-start gap-2"><span class="font-mono text-mono-sm text-dark-accent mt-0.5">—</span><span>${h}</span></li>`).join('');
         document.getElementById('modal-stack').innerHTML = ex.stack.map(s => `<span class="px-3 py-1 rounded-sm bg-dark-surface border border-dark-outline-variant font-mono text-mono-sm uppercase text-dark-on-surface-variant hover:border-dark-accent hover:text-dark-accent transition-colors">${s}</span>`).join('');
       }
+      // Video hanya diputar dari halaman katalog: jalur exhibit membuka modal
+      // selagi pin #work aktif dan terbukti merusak layout setelah fullscreen.
+      // Alihkan ke view katalog (overview hidden, pin tidak aktif), lalu buka modal di sana.
+      function openVideoViaCatalog() {
+        const idx = exhibits.findIndex(ex => ex.type === 'video');
+        if (idx < 0) return;
+        suppressPinExhibitSync = true;
+        renderExhibit(idx, false);
+        switchView('work');
+        setTimeout(() => {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          renderExhibit(idx, false);
+          openProjectModal();
+        }, 450);
+      }
       function openProjectModal() {
         if (!modalEl) return;
+        const overviewEl = document.getElementById('view-overview');
+        const currentEx = exhibits[currentExhibit];
+        if (currentEx && currentEx.type === 'video' && overviewEl && !overviewEl.hidden && typeof switchView === 'function') {
+          openVideoViaCatalog();
+          return;
+        }
+        settleExhibitCards();
+        lockScrollForModal();
         populateModal(currentExhibit);
         modalEl.hidden = false;
         if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -2992,6 +3092,11 @@
         if (!modalEl || modalEl.hidden) return;
         const modalVideoEl = document.getElementById('modal-video');
         if (modalVideoEl) modalVideoEl.pause();
+        suppressPinExhibitSync = false;
+        unlockScrollForModal();
+        settleExhibitCards();
+        if (typeof applyExhibitDom === 'function') applyExhibitDom(currentExhibit);
+        scheduleSafeScrollRefresh();
         if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           gsap.to(modalCard, { opacity: 0, scale: 0.96, y: 10, duration: 0.18, ease: 'power2.in' });
           gsap.to(modalEl, {
@@ -3330,6 +3435,7 @@
 
         if (!window.gsap || !window.ScrollTrigger || reduced) return;
         gsap.registerPlugin(ScrollTrigger);
+        if (window.ScrollTrigger) ScrollTrigger.config({ autoRefresh: false });
         gsap.from('#hero h1, #hero .spotlight-card', {
           y: 14,
           duration: 0.52,
@@ -3369,6 +3475,7 @@
         const mm = gsap.matchMedia();
         mm.add('(min-width: 1024px)', () => {
           ScrollTrigger.create({
+            id: 'workPin',
             trigger: '#work',
             pin: '#work',
             start: 'top 64px',
@@ -3379,7 +3486,7 @@
               const rail = document.getElementById('work-scroll-rail');
               if (rail) rail.style.transform = `scaleX(${Math.max(0.2, p).toFixed(3)})`;
               const targetIdx = Math.min(exhibits.length - 1, Math.floor(p * exhibits.length));
-              if (targetIdx !== currentExhibit) renderExhibit(targetIdx, true);
+              if (targetIdx !== currentExhibit && !suppressPinExhibitSync) renderExhibit(targetIdx, true);
             }
           });
         });

@@ -26,7 +26,8 @@ export default function HomePage() {
           src={`/${variant}/index.html`}
           title={`Fairuz portfolio ${variant}`}
           loading="eager"
-          allow="clipboard-write"
+          allow="clipboard-write; fullscreen"
+          allowFullScreen
         />
       )}
     </main>
