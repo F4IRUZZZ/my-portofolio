@@ -1,23 +1,56 @@
-# Alfairuz Atthariq Satria — Portfolio (Next.js)
+# Fairuz Portfolio · Next.js
 
-Konversi `code.html` terbaru ke Next.js (App Router), struktur sama dengan proyek sebelumnya.
+Proyek ini menggabungkan dua implementasi HTML asli ke dalam satu aplikasi Next.js:
 
-## Menjalankan
+- Desktop: `public/desktop/index.html`
+- Mobile: `public/mobile/index.html`
+
+Aplikasi memilih versi desktop mulai dari lebar 768px dan versi mobile pada lebar di bawah 768px. Hanya satu dokumen HTML yang dimuat pada satu waktu. Saat ukuran layar melewati breakpoint, aplikasi mengganti dokumen yang aktif.
+
+## Menjalankan proyek
+
+Gunakan Node.js 20.9 atau lebih baru.
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
-npm run build
+npm run dev
 ```
 
-## Struktur
+Buka http://localhost:3000.
 
-- `src/app/` — layout, halaman, dan `globals.css`
-- `src/components/portfolioMarkup.ts` — markup dari `code.html`
-- `src/components/PortfolioContent.tsx` — memasang markup dan menjalankan runtime
-- `src/lib/portfolio/runtime.ts` — interaksi (i18n, animasi GSAP, SFX, form, modal). Memakai `// @ts-nocheck`.
-- `public/images/` — cover proyek dan piagam
+## Build production
 
-## Yang dipertahankan dari proyek sebelumnya
+```bash
+npm run build
+npm run start
+```
 
-Section Proyek memakai sticky CSS (bukan pin GSAP), cover dan piagam lokal, istilah "Project/Proyek", dan preferensi SFX tersimpan.
+## Struktur folder
+
+```text
+portfolio_nextjs/
+├── app/
+│   ├── globals.css
+│   ├── layout.js
+│   └── page.js
+├── public/
+│   ├── desktop/
+│   │   ├── index.html
+│   │   └── images/
+│   └── mobile/
+│       ├── index.html
+│       └── images/
+├── package.json
+├── next.config.mjs
+└── README.md
+```
+
+## Catatan animasi, transisi, dan scroll
+
+HTML desktop dan mobile dipertahankan sebagai dokumen mandiri agar struktur DOM, CSS, JavaScript, GSAP, ScrollTrigger, transisi, dan interaksinya tetap sama dengan file sumber.
+
+Iframe sengaja selalu setinggi viewport (`100dvh`) dan menggulir kontennya sendiri. Jangan mengubah tinggi iframe mengikuti `scrollHeight` dokumen. GSAP ScrollTrigger, sticky/pin, elemen `position: fixed`, dan animasi berbasis viewport bergantung pada ukuran viewport yang sebenarnya. Menjadikan iframe setinggi seluruh halaman akan mengubah nilai viewport dan merusak perilaku tersebut.
+
+Hanya satu versi HTML yang dimuat. Ini juga mencegah versi yang sedang tersembunyi menginisialisasi animasi dengan ukuran viewport 0.
+
+Kedua dokumen sumber menggunakan Tailwind CDN, GSAP 3.12.5, ScrollTrigger, Google Fonts, dan font JetBrains Mono Nerd Font dari CDN. Koneksi internet diperlukan saat halaman memuat aset tersebut.
