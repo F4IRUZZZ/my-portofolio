@@ -34,7 +34,7 @@ import { useScrollAnimations } from '@/hooks/useScrollAnimations';
 import { useSfx } from '@/hooks/useSfx';
 import { useToast } from '@/hooks/useToast';
 import { prefersReducedMotion } from '@/lib/dom';
-import type { MilestoneFilter, View } from '@/types/portfolio';
+import type { Exhibit, MilestoneFilter, View } from '@/types/portfolio';
 
 export default function Portfolio() {
   const [lang, setLang] = useState<Lang>('id');
@@ -42,6 +42,7 @@ export default function Portfolio() {
   const [pending, setPending] = useState<Route | null>(null);
   const [exhibit, setExhibit] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
+  const [catalogExhibit, setCatalogExhibit] = useState<Exhibit | null>(null);
   const [certId, setCertId] = useState<string | null>(null);
   const [cvOpen, setCvOpen] = useState(false);
   // Reduced motion: boot dilewati via CSS + effect BootScreen (hindari mismatch hidrasi SSR).
@@ -130,11 +131,11 @@ export default function Portfolio() {
           <Connect />
         </main>
         <TimelineView filter={filter} selectedId={recordId} onFilterChange={changeFilter} onSelect={setRecordId} onOpenCert={setCertId} onOpenProject={openProject} />
-        <CatalogView onOpenProject={openProject} />
+        <CatalogView onOpenProject={openProject} onOpenExtra={setCatalogExhibit} />
         <GithubView />
         <Footer />
       </div>
-      <ProjectModal open={modalOpen} index={exhibit} onIndexChange={setExhibit} onClose={() => setModalOpen(false)} />
+      <ProjectModal open={modalOpen || catalogExhibit !== null} index={exhibit} onIndexChange={setExhibit} exhibitOverride={catalogExhibit} onClose={() => { setModalOpen(false); setCatalogExhibit(null); }} />
       <CertModal key={certId ?? 'none'} certId={certId} onClose={() => setCertId(null)} />
       <CvModal open={cvOpen} onClose={() => setCvOpen(false)} />
       <PageTransition route={pending} lang={lang} onCovered={(route) => go(route.view, route.anchor)} onDone={() => setPending(null)} />
