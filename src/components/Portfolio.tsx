@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import Archive from './Archive';
+import BootScreen from './BootScreen';
 import CatalogView from './CatalogView';
 import CertModal from './CertModal';
 import Connect from './Connect';
@@ -43,6 +44,8 @@ export default function Portfolio() {
   const [modalOpen, setModalOpen] = useState(false);
   const [certId, setCertId] = useState<string | null>(null);
   const [cvOpen, setCvOpen] = useState(false);
+  // Reduced motion: boot dilewati via CSS + effect BootScreen (hindari mismatch hidrasi SSR).
+  const [booted, setBooted] = useState(false);
   const [filter, setFilter] = useState<MilestoneFilter>('all');
   const [recordId, setRecordId] = useState(milestones[0].id);
   const { sfxEnabled, toggleSfx, playSfx } = useSfx();
@@ -63,6 +66,16 @@ export default function Portfolio() {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+
+  // Selama boot, halaman tidak bisa di-scroll.
+  useEffect(() => {
+    if (booted) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [booted]);
 
   // Gulir setelah view yang dituju benar-benar tampil.
   useEffect(() => {
@@ -107,7 +120,7 @@ export default function Portfolio() {
       <div className="min-h-screen flex flex-col bg-dark-surface">
         <Header />
         <main id="view-overview" className="flex-1" hidden={view !== 'overview'}>
-          <Hero onOpenCv={() => setCvOpen(true)} />
+          {booted && <Hero onOpenCv={() => setCvOpen(true)} />}
           <Marquee variant="tech" />
           <Person />
           <Craft />
@@ -125,6 +138,7 @@ export default function Portfolio() {
       <CertModal key={certId ?? 'none'} certId={certId} onClose={() => setCertId(null)} />
       <CvModal open={cvOpen} onClose={() => setCvOpen(false)} />
       <PageTransition route={pending} lang={lang} onCovered={(route) => go(route.view, route.anchor)} onDone={() => setPending(null)} />
+      {!booted && <BootScreen lang={lang} t={i18n[lang]} playSfx={playSfx} onDone={() => setBooted(true)} />}
       <FxOverlay playSfx={playSfx} />
       <Toast message={message} />
     </PortfolioContext.Provider>

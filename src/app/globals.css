@@ -678,6 +678,9 @@
 
 /* ---------- Tirai transisi halaman ---------- */
 .page-transition { display: none; position: fixed; inset: 0; z-index: 55; }
+  @media (prefers-reduced-motion: reduce) {
+    .boot-screen { display: none !important; }
+  }
 .pt-bar { background: #121316; border-right: 1px solid rgba(224,177,92,0.14); transform: scaleY(0); margin-right: -1px; }
 .pt-line { width: min(320px, 60vw); height: 2px; background: #e0b15c; transform-origin: left; }
 
