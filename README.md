@@ -1,56 +1,29 @@
-# Fairuz Portfolio · Next.js
-
-Proyek ini menggabungkan dua implementasi HTML asli ke dalam satu aplikasi Next.js:
-
-- Desktop: `public/desktop/index.html`
-- Mobile: `public/mobile/index.html`
-
-Aplikasi memilih versi desktop mulai dari lebar 768px dan versi mobile pada lebar di bawah 768px. Hanya satu dokumen HTML yang dimuat pada satu waktu. Saat ukuran layar melewati breakpoint, aplikasi mengganti dokumen yang aktif.
-
-## Menjalankan proyek
-
-Gunakan Node.js 20.9 atau lebih baru.
+# Portofolio Alfairuz (Next.js + React + TypeScript)
 
 ```bash
 npm install
-npm run dev
-```
-
-Buka http://localhost:3000.
-
-## Build production
-
-```bash
+npm run dev      # http://localhost:3000
 npm run build
-npm run start
 ```
 
-## Struktur folder
+## Yang perlu kamu lengkapi
 
-```text
-portfolio_nextjs/
-├── app/
-│   ├── globals.css
-│   ├── layout.js
-│   └── page.js
-├── public/
-│   ├── desktop/
-│   │   ├── index.html
-│   │   └── images/
-│   └── mobile/
-│       ├── index.html
-│       └── images/
-├── package.json
-├── next.config.mjs
-└── README.md
-```
+| Apa | Taruh di mana |
+|---|---|
+| CV (PDF) | `public/cv/alfairuz-atthariq-satria-2026.pdf` (tombol unduh muncul otomatis) |
+| Sertifikat PKL halaman 1 dan 2 | `public/images/awards/sertif-its-1.webp` dan `sertif-its-2.webp` |
+| Kunci formulir kontak | daftar di web3forms.com, isi `NEXT_PUBLIC_WEB3FORMS_KEY` di `.env.local` dan di Vercel, lalu deploy ulang |
 
-## Catatan animasi, transisi, dan scroll
+Selama belum dilengkapi: CV bisa dicetak/disimpan PDF dari popup, gambar PKL memakai link
+sementara lama, dan formulir membuka aplikasi email (tidak mengaku "terkirim").
 
-HTML desktop dan mobile dipertahankan sebagai dokumen mandiri agar struktur DOM, CSS, JavaScript, GSAP, ScrollTrigger, transisi, dan interaksinya tetap sama dengan file sumber.
+## Mengubah isi
 
-Iframe sengaja selalu setinggi viewport (`100dvh`) dan menggulir kontennya sendiri. Jangan mengubah tinggi iframe mengikuti `scrollHeight` dokumen. GSAP ScrollTrigger, sticky/pin, elemen `position: fixed`, dan animasi berbasis viewport bergantung pada ukuran viewport yang sebenarnya. Menjadikan iframe setinggi seluruh halaman akan mengubah nilai viewport dan merusak perilaku tersebut.
+- Proyek: `src/data/exhibits.ts`
+- Sertifikat: `src/data/certs.ts`
+- Linimasa: `src/data/milestones.ts`
+- Teks Indonesia/Inggris: `src/data/i18n.ts`
+- Keahlian: `src/data/domains.ts`
 
-Hanya satu versi HTML yang dimuat. Ini juga mencegah versi yang sedang tersembunyi menginisialisasi animasi dengan ukuran viewport 0.
-
-Kedua dokumen sumber menggunakan Tailwind CDN, GSAP 3.12.5, ScrollTrigger, Google Fonts, dan font JetBrains Mono Nerd Font dari CDN. Koneksi internet diperlukan saat halaman memuat aset tersebut.
+Saat menambah proyek, sesuaikan juga angka pada label filter katalog (`wc_f_*` di `i18n.ts`) dan
+tinggi scroll `#work` di `src/app/globals.css` (`7 * 55svh` = jumlah proyek dikurangi satu).
