@@ -78,6 +78,15 @@ export default function Portfolio() {
     };
   }, [booted]);
 
+  // Hero baru terpasang setelah boot, sehingga semua posisi ScrollTrigger yang
+  // dihitung saat mount menjadi basi (layout berubah ~satu viewport). Hitung
+  // ulang setelah boot selesai agar animasi scroll 00-05 akurat.
+  useEffect(() => {
+    if (!booted) return;
+    const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(frame);
+  }, [booted]);
+
   // Gulir setelah view yang dituju benar-benar tampil.
   useEffect(() => {
     if (!navigation.count) return;
