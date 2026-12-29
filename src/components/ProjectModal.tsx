@@ -1,29 +1,43 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import CloseButton from './CloseButton';
 import GithubIcon from './GithubIcon';
 import ModalShell from './ModalShell';
 import { usePortfolio } from '@/context/PortfolioContext';
 import { exhibits } from '@/data/exhibits';
+import type { Exhibit } from '@/types/portfolio';
 
 interface Props {
   open: boolean;
   index: number;
   onIndexChange: (index: number) => void;
   onClose: () => void;
+  exhibitOverride?: Exhibit | null;
 }
 
 const navButton =
   'btn-tactile inline-flex items-center justify-center w-9 h-9 rounded-sm bg-dark-surface border border-dark-outline-variant text-dark-primary hover:border-dark-accent hover:text-dark-accent';
 
-export default function ProjectModal({ open, index, onIndexChange, onClose }: Props) {
+export default function ProjectModal({ open, index, onIndexChange, onClose, exhibitOverride }: Props) {
   const { t, lang, showToast } = usePortfolio();
-  const exhibit = exhibits[index];
+  const exhibit = exhibitOverride ?? exhibits[index];
+  const isCatalogOnly = Boolean(exhibitOverride);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [versionChoice, setVersionChoice] = useState<{ title: string; id: string } | null>(null);
+  const activeVersion =
+    exhibit.videoVersions?.find((v) => versionChoice?.title === exhibit.title && v.id === versionChoice.id) ??
+    exhibit.videoVersions?.[exhibit.videoVersions.length - 1];
+  const activeVideoSrc = activeVersion?.src ?? exhibit.videoSrc;
+  const activePoster = activeVersion?.poster ?? exhibit.cover;
+  const switchVersion = (id: string) => {
+    videoRef.current?.pause();
+    setVersionChoice({ title: exhibit.title, id });
+  };
   const step = (delta: number) => onIndexChange((index + delta + exhibits.length) % exhibits.length);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || isCatalogOnly) return;
     const onKey = (event: KeyboardEvent) => {
       if ((event.target as HTMLElement).tagName === 'VIDEO') return;
       const delta = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
@@ -31,7 +45,7 @@ export default function ProjectModal({ open, index, onIndexChange, onClose }: Pr
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [open, index, onIndexChange]);
+  }, [open, index, onIndexChange, isCatalogOnly]);
 
   const caseStudy = [
     { label: t.case_problem, text: exhibit.caseStudy.problem[lang] },
@@ -49,11 +63,27 @@ export default function ProjectModal({ open, index, onIndexChange, onClose }: Pr
         <CloseButton onClick={onClose} />
       </div>
 
-      <div key={index} className="view-enter flex flex-col gap-5">
+      <div key={isCatalogOnly ? exhibit.title : index} className="view-enter flex flex-col gap-5">
         <div className={exhibit.videoSrc ? 'flex flex-col gap-4' : 'grid grid-cols-1 md:grid-cols-2 gap-5 items-start'}>
+          {exhibit.videoVersions && exhibit.videoVersions.length > 1 && (
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-label={lang === 'id' ? 'Pilih versi video' : 'Choose video version'}>
+              <span className="font-mono text-[11px] uppercase text-dark-outline mr-1">Before / After</span>
+              {exhibit.videoVersions.map((version) => (
+                <button
+                  key={version.id}
+                  type="button"
+                  aria-pressed={activeVersion?.id === version.id}
+                  className={`btn-tactile px-3 py-1.5 rounded-sm font-mono text-mono-sm uppercase ${activeVersion?.id === version.id ? 'bg-dark-accent text-dark-on-accent' : 'bg-dark-surface border border-dark-outline-variant text-dark-on-surface-variant hover:border-dark-accent hover:text-dark-accent'}`}
+                  onClick={() => switchVersion(version.id)}
+                >
+                  {version.label[lang]}
+                </button>
+              ))}
+            </div>
+          )}
           <div className="w-full aspect-video rounded-sm bg-black border border-dark-outline-variant overflow-hidden">
-            {exhibit.videoSrc ? (
-              <video id="modal-video" src={exhibit.videoSrc} poster={exhibit.cover} controls playsInline preload="none" className="w-full h-full object-contain" />
+            {activeVideoSrc ? (
+              <video key={activeVideoSrc} id="modal-video" ref={videoRef} src={activeVideoSrc} poster={activePoster} controls playsInline preload="none" className="w-full h-full object-contain" />
             ) : (
               <img src={exhibit.cover} alt={exhibit.title} className="w-full h-full object-cover object-top" />
             )}
@@ -94,11 +124,15 @@ export default function ProjectModal({ open, index, onIndexChange, onClose }: Pr
       </div>
 
       <div className="pt-4 border-t border-dark-outline-variant flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-2">
-          <button type="button" id="modal-prev" aria-label="Previous project" className={navButton} onClick={() => step(-1)}>←</button>
+        {isCatalogOnly ? (
           <span className="font-mono text-mono-sm text-dark-outline tabular-nums px-1">{exhibit.counter}</span>
-          <button type="button" id="modal-next" aria-label="Next project" className={navButton} onClick={() => step(1)}>→</button>
-        </div>
+        ) : (
+          <div className="flex items-center gap-2">
+            <button type="button" id="modal-prev" aria-label="Previous project" className={navButton} onClick={() => step(-1)}>←</button>
+            <span className="font-mono text-mono-sm text-dark-outline tabular-nums px-1">{exhibit.counter}</span>
+            <button type="button" id="modal-next" aria-label="Next project" className={navButton} onClick={() => step(1)}>→</button>
+          </div>
+        )}
         <div className="flex flex-wrap items-center gap-2">
           {exhibit.repo && (
             <a href={exhibit.repo} target="_blank" rel="noopener noreferrer" className="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-dark-surface border border-dark-outline-variant font-mono text-mono-sm uppercase text-dark-primary hover:border-dark-accent">

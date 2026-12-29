@@ -343,12 +343,16 @@ export const exhibits: Exhibit[] = [
     "year": "2026",
     "category": "3D ANIMATION · 2026",
     "status": "PROTOTYPE",
-    "videoSrc": "/videos/rancang-mall.mp4",
-    "cover": "/images/projects/rancang-mall.webp",
+    "videoSrc": "/videos/rancang-mall-v2.mp4",
+    "videoVersions": [
+      { "id": "v1", "label": { "en": "First prototype", "id": "Prototipe awal" }, "src": "/videos/rancang-mall.mp4", "poster": "/images/projects/thumbnail-3d-mall.webp" },
+      { "id": "v2", "label": { "en": "Final version", "id": "Versi final" }, "src": "/videos/rancang-mall-v2.mp4", "poster": "/images/projects/thumbnail-3d-mall.webp" }
+    ],
+    "cover": "/images/projects/thumbnail-3d-mall.webp",
     "title": "Prototype Animasi 3D — Motion Reel",
     "summary": {
-      "en": "3D animation prototype exploring camera pacing, lighting mood, and keyframe motion sequences (54-second video, playable right on this page).",
-      "id": "Prototype animasi 3D yang mengeksplorasi ritme kamera, pencahayaan, dan sekuens gerak keyframe (video 54 detik, dapat diputar langsung di halaman ini)."
+      "en": "3D animation of a mall rooftop redesign: an empty top floor is turned into a lively food court, told with narrative captions (89-second video, playable right on this page). Switch to the first prototype to see the before/after.",
+      "id": "Animasi 3D redesign rooftop mall: lantai atas yang sepi diubah menjadi food court yang hidup, diceritakan dengan caption naratif (video 89 detik, dapat diputar langsung di halaman ini). Beralih ke prototipe awal untuk melihat before/after."
     },
     "caseStudy": {
       "problem": {
@@ -356,8 +360,8 @@ export const exhibits: Exhibit[] = [
         "id": "Menguji ritme adegan 3D, kontras pencahayaan, dan transisi kamera yang halus sebelum tahap render produksi penuh."
       },
       "solution": {
-        "en": "Assembled a prototype 3D motion sequence with staged lighting and exported a high-bitrate preview reel.",
-        "id": "Menyusun sekuens gerak 3D prototype dengan tata cahaya bertahap dan mengekspor video pratinjau beresolusi jernih."
+        "en": "Rebuilt the scene into a richer environment with denser surroundings, staged daylight, and a problem-to-solution narrative across a longer camera move.",
+        "id": "Membangun ulang adegan menjadi lingkungan yang lebih kaya dengan latar bangunan lebih padat, pencahayaan siang bertahap, dan narasi masalah-ke-solusi dalam satu gerakan kamera panjang."
       },
       "impact": {
         "en": "Established a repeatable 3D visual storytelling pipeline alongside web and AI engineering.",
@@ -367,21 +371,68 @@ export const exhibits: Exhibit[] = [
     "highlights": {
       "en": [
         "3D prototype animation focusing on lighting & camera motion",
-        "54-second video playable inline — no external redirects",
+        "89-second final cut playable inline, with the first prototype available as a before/after toggle",
         "Expands technical craft into 3D visual prototyping"
       ],
       "id": [
         "Animasi 3D prototype dengan fokus pencahayaan & gerak kamera",
-        "Video 54 detik dapat diputar langsung di halaman ini",
+        "Video final 89 detik dapat diputar langsung, dengan prototipe awal sebagai toggle before/after",
         "Memperluas eksplorasi teknis ke prototyping visual 3D"
       ]
     },
     "stack": [
       "3D Animation",
       "Motion",
-      "Prototype"
+      "Storytelling"
     ],
     "repo": "https://github.com/F4IRUZZZ",
     "short": "Animasi 3D"
+  }
+];
+
+/** Item khusus katalog (tidak masuk exhibit Projek/Work). */
+export const catalogExtras: Exhibit[] = [
+  {
+    "type": "video",
+    "index": "CATALOG // VIDEO",
+    "counter": "KATALOG",
+    "year": "2026",
+    "category": "3D ANIMATION · INTERIOR",
+    "status": "PROTOTYPE",
+    "videoSrc": "/videos/apartemen-30m.mp4",
+    "cover": "/images/projects/apartemen-30m.webp",
+    "title": "Apartemen 30m — Animasi Interior 3D",
+    "summary": {
+      "en": "3D interior animation of a 30-meter apartment exploring daylight-to-dusk lighting transitions inside the bedroom (79-second video, playable right on this page).",
+      "id": "Animasi interior 3D apartemen selebar 30 meter yang mengeksplorasi transisi pencahayaan siang hingga senja di kamar tidur (video 79 detik, dapat diputar langsung di halaman ini)."
+    },
+    "caseStudy": {
+      "problem": {
+        "en": "Showing how a compact 30-meter apartment feels across the day needed interior lighting that shifts naturally over time.",
+        "id": "Menunjukkan suasana apartemen 30 meter yang ringkas sepanjang hari membutuhkan pencahayaan interior yang berubah alami seiring waktu."
+      },
+      "solution": {
+        "en": "Built a stylized low-poly bedroom scene and animated the sun path through the windows, from bright midday to warm dusk, with narrative captions.",
+        "id": "Membangun adegan kamar low-poly bergaya dan menggerakkan jalur matahari melalui jendela, dari siang terang hingga senja hangat, dengan caption naratif."
+      },
+      "impact": {
+        "en": "Extends the 3D craft from exterior scenes into interior visualization and lighting studies.",
+        "id": "Memperluas keahlian 3D dari adegan eksterior ke visualisasi interior dan studi pencahayaan."
+      }
+    },
+    "highlights": {
+      "en": [
+        "Day-to-dusk lighting transition inside a 30-meter apartment",
+        "Stylized low-poly interior with narrative captions",
+        "79-second video playable inline — no external redirects"
+      ],
+      "id": [
+        "Transisi pencahayaan siang ke senja di dalam apartemen 30 meter",
+        "Interior low-poly bergaya dengan caption naratif",
+        "Video 79 detik dapat diputar langsung di halaman ini"
+      ]
+    },
+    "stack": ["3D Animation", "Interior", "Lighting"],
+    "short": "Apartemen 30m"
   }
 ];

@@ -14,6 +14,13 @@ export interface SkillDomain {
   items: SkillItem[];
 }
 
+export interface VideoVersion {
+  id: string;
+  label: Localized;
+  src: string;
+  poster: string;
+}
+
 export interface Exhibit {
   index: string;
   counter: string;
@@ -30,6 +37,7 @@ export interface Exhibit {
   url?: string;
   repo?: string;
   videoSrc?: string;
+  videoVersions?: VideoVersion[];
   comingSoon?: boolean;
   caseStudy: { problem: Localized; solution: Localized; impact: Localized };
 }
