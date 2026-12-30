@@ -539,7 +539,7 @@
        JS (portfolio.js) hanya membaca progres scroll untuk mengganti exhibit
        dan memperbarui rail — tidak ada elemen fixed/pin-spacer. */
     @media (min-width: 1024px) {
-      #work { height: calc((100svh - 64px) + 7 * 55svh); }
+      #work { height: calc((100svh - 64px) + 4 * 55svh); }
       #work-pin-wrap {
         position: sticky;
         top: 64px;

@@ -1,58 +1,10 @@
 import type { Exhibit } from '@/types/portfolio';
 
 export const exhibits: Exhibit[] = [
-  {
+{
     "type": "web",
     "index": "EXHIBIT // 01",
-    "counter": "01 / 08",
-    "year": "2026",
-    "category": "WEB · 2026",
-    "status": "IN PROGRESS",
-    "comingSoon": true,
-    "cover": "/images/projects/layanan-ktm-pengganti.webp",
-    "title": "Layanan KTM Pengganti",
-    "summary": {
-      "en": "Replacement student ID requests (lost/damaged) for ITS academic services — no login required, just the student number.",
-      "id": "Layanan permohonan KTM pengganti (hilang/rusak) untuk layanan akademik ITS — tanpa login, cukup masukkan NRP mahasiswa."
-    },
-    "caseStudy": {
-      "problem": {
-        "en": "Lost/damaged student ID requests relied on manual intake and multi-step logins that slowed academic service queues.",
-        "id": "Pengajuan KTM hilang/rusak sebelumnya manual dan mewajibkan login berlapis yang memperlambat antrean layanan akademik."
-      },
-      "solution": {
-        "en": "Built a zero-login student ID (NRP) lookup flow with validated PHP handlers and a structured MySQL schema.",
-        "id": "Merancang alur pencarian NRP langsung tanpa login dengan validasi input PHP & skema MySQL terstruktur."
-      },
-      "impact": {
-        "en": "Cut student submission friction and streamlined request verification for ITS Directorate of Academic Services staff.",
-        "id": "Memangkas waktu pengajuan mahasiswa dan mempermudah verifikasi data oleh staf Direktorat Pendidikan ITS."
-      }
-    },
-    "highlights": {
-      "en": [
-        "Built during ITS internship for Directorate of Academic Services",
-        "Zero-friction student lookup via student ID number",
-        "Validated PHP & MySQL CRUD pipeline"
-      ],
-      "id": [
-        "Dibangun saat PKL di Direktorat Pendidikan ITS",
-        "Pencarian mahasiswa langsung menggunakan NRP tanpa login",
-        "Alur CRUD PHP & MySQL yang tervalidasi"
-      ]
-    },
-    "stack": [
-      "PHP",
-      "CRUD",
-      "MySQL"
-    ],
-    "repo": "https://github.com/F4IRUZZZ/projek_ktm_v.2.5.0",
-    "short": "KTM ITS"
-  },
-  {
-    "type": "web",
-    "index": "EXHIBIT // 02",
-    "counter": "02 / 08",
+    "counter": "01 / 09",
     "year": "2026",
     "category": "WEB · 2026",
     "status": "RELEASED",
@@ -97,10 +49,10 @@ export const exhibits: Exhibit[] = [
     "repo": "https://github.com/F4IRUZZZ/keuangan-next",
     "short": "FamVault"
   },
-  {
+{
     "type": "web",
-    "index": "EXHIBIT // 03",
-    "counter": "03 / 08",
+    "index": "EXHIBIT // 02",
+    "counter": "02 / 09",
     "year": "2026",
     "category": "WEB · 2026",
     "status": "RELEASED",
@@ -144,106 +96,10 @@ export const exhibits: Exhibit[] = [
     "url": "https://izinsatset.com",
     "short": "Izin Satset"
   },
-  {
-    "type": "web",
-    "index": "EXHIBIT // 04",
-    "counter": "04 / 08",
-    "year": "2026",
-    "category": "AI & WEB · 2026",
-    "status": "PROTOTYPE",
-    "cover": "/images/projects/project-develop-center.webp",
-    "title": "Project Develop Center — AI Command",
-    "summary": {
-      "en": "A personal command center for monitoring AI agents across multiple GitHub projects in one dashboard.",
-      "id": "Command center pribadi untuk memantau agen AI di banyak proyek GitHub dalam satu dashboard."
-    },
-    "caseStudy": {
-      "problem": {
-        "en": "Checking multiple AI agents across separate GitHub repositories slowed down triage and debugging.",
-        "id": "Memantau status beberapa agen AI di banyak repositori GitHub secara terpisah memakan waktu saat debugging."
-      },
-      "solution": {
-        "en": "Built a modular Next.js & TypeScript command center to centralize agent status across repositories.",
-        "id": "Membangun command center modular berbasis Next.js & TypeScript untuk memusatkan status agen lintas repo."
-      },
-      "impact": {
-        "en": "Enabled single-screen agent triage and project monitoring without switching across tabs.",
-        "id": "Triase status agen dan pemantauan proyek berjalan dalam satu layar tanpa berpindah-pindah tab."
-      }
-    },
-    "highlights": {
-      "en": [
-        "Centralized multi-repo agent status monitoring",
-        "Designed for rapid developer triage",
-        "Modular Next.js & TypeScript component architecture"
-      ],
-      "id": [
-        "Pemantauan status agen lintas repositori GitHub secara terpusat",
-        "Dirancang untuk triase pengembang yang cepat",
-        "Arsitektur komponen Next.js & TypeScript modular"
-      ]
-    },
-    "stack": [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS"
-    ],
-    "url": "https://www.project-develop-center.my.id",
-    "repo": "https://github.com/F4IRUZZZ/Project-Develop-Center",
-    "short": "Dev Center"
-  },
-  {
-    "type": "web",
-    "index": "EXHIBIT // 05",
-    "counter": "05 / 08",
-    "year": "2025",
-    "category": "WEB · 2025",
-    "status": "PROTOTYPE",
-    "comingSoon": true,
-    "cover": "/images/projects/kedai-seruni.webp",
-    "title": "Kedai Seruni — Website Kopi Surabaya",
-    "summary": {
-      "en": "Migrated from native HTML/CSS/JS to Next.js — data-driven menu, interactive cart, and WhatsApp checkout.",
-      "id": "Website Kedai Seruni dimigrasi dari HTML/CSS/JS ke Next.js — berbasis data, dengan keranjang dan checkout WhatsApp."
-    },
-    "caseStudy": {
-      "problem": {
-        "en": "The legacy static site was hard to update and lacked a practical cart-to-order flow.",
-        "id": "Website statis lama sulit diperbarui menunya dan belum memiliki alur pemesanan keranjang yang praktis."
-      },
-      "solution": {
-        "en": "Migrated to data-driven Next.js with interactive cart state and direct WhatsApp order formatting.",
-        "id": "Migrasi penuh ke Next.js berbasis data dengan state keranjang interaktif dan format checkout langsung ke WhatsApp."
-      },
-      "impact": {
-        "en": "Sped up menu updates and let customers send structured order summaries in a single tap.",
-        "id": "Pembaruan menu lebih cepat dan pelanggan dapat mengirim ringkasan pesanan langsung dalam satu klik."
-      }
-    },
-    "highlights": {
-      "en": [
-        "Full migration from static HTML to data-driven Next.js",
-        "Interactive cart state with direct WhatsApp order summary",
-        "Built for local Surabaya coffee shop brand"
-      ],
-      "id": [
-        "Migrasi penuh dari HTML statis ke Next.js berbasis data",
-        "Keranjang interaktif dengan ringkasan pesanan langsung ke WhatsApp",
-        "Dirancang untuk kedai kopi lokal Surabaya"
-      ]
-    },
-    "stack": [
-      "Next.js",
-      "React",
-      "TypeScript"
-    ],
-    "repo": "https://github.com/F4IRUZZZ/kedai-seruni",
-    "short": "Kedai Seruni"
-  },
-  {
+{
     "type": "game",
-    "index": "EXHIBIT // 06",
-    "counter": "06 / 08",
+    "index": "EXHIBIT // 03",
+    "counter": "03 / 09",
     "year": "2026",
     "category": "3D GAME · 2026",
     "status": "LIVE DEMO",
@@ -288,58 +144,58 @@ export const exhibits: Exhibit[] = [
     "repo": "https://github.com/F4IRUZZZ",
     "short": "Benteng 3D"
   },
-  {
+{
     "type": "game",
-    "index": "EXHIBIT // 07",
-    "counter": "07 / 08",
+    "index": "EXHIBIT // 04",
+    "counter": "04 / 09",
     "year": "2026",
     "category": "3D GAME · 2026",
     "status": "LIVE DEMO",
-    "cover": "/images/projects/ular-tangga-3d.webp",
-    "title": "Ular Tangga 3D — Board Game",
+    "cover": "/images/projects/delivery-rush-3d.webp",
+    "title": "Delivery Rush 3D — Kurir Sunny Town",
     "summary": {
-      "en": "Classic Indonesian snakes & ladders reimagined in 3D HTML & JavaScript with animated dice rolls and board traversal.",
-      "id": "Permainan klasik Ular Tangga dalam tampilan 3D berbasis HTML & JavaScript dengan animasi dadu dan perpindahan pion di papan."
+      "en": "3D scooter delivery game in Sunny Town: pick up parcels at the depot and deliver them across town before the timer runs out, earning stars and coins to unlock new missions.",
+      "id": "Game kurir scooter 3D di Sunny Town: ambil paket di depot dan antar melintasi kota sebelum waktu habis, kumpulkan bintang dan koin untuk membuka misi baru."
     },
     "caseStudy": {
       "problem": {
-        "en": "Translating classic turn-based board game rules into an engaging 3D spatial experience with clear camera framing.",
-        "id": "Mengubah aturan permainan papan klasik berbasis giliran menjadi pengalaman 3D yang seru dengan sudut kamera yang jelas."
+        "en": "A delivery loop needs readable goals, forgiving arcade driving, and progression that keeps players retrying for a better star rating.",
+        "id": "Loop pengantaran membutuhkan tujuan yang terbaca jelas, berkendara arcade yang memaafkan, dan progres yang membuat pemain ingin mengulang demi rating bintang lebih baik."
       },
       "solution": {
-        "en": "Built 3D board tile mapping, animated dice physics, and automatic ladder/snake traversal in pure HTML & JavaScript.",
-        "id": "Merancang pemetaan petak papan 3D, animasi lemparan dadu, serta perpindahan otomatis tangga dan ular dengan HTML & JS."
+        "en": "Built a data-driven Three.js town (game-data.json) with validated missions, collision-aware scooter physics, a guidance arrow and marker, synthesized Web Audio engine/SFX, and localStorage progress.",
+        "id": "Membangun kota Three.js berbasis data (game-data.json) dengan misi tervalidasi, fisika scooter sadar-tabrakan, panah pemandu dan penanda tujuan, suara mesin/SFX Web Audio tersintesis, dan progres localStorage."
       },
       "impact": {
-        "en": "Shipped as an instant-play 3D web demo on Vercel for casual multiplayer sessions.",
-        "id": "Dirilis sebagai demo web 3D siap main di Vercel untuk sesi bermain santai langsung dari browser."
+        "en": "A complete, playable 3D game loop — menu, mission board, driving, delivery, scoring, and unlocks — shipped as a single-page build.",
+        "id": "Loop game 3D lengkap dan dapat dimainkan — menu, papan misi, berkendara, pengantaran, skor, dan unlock — terkemas sebagai build satu halaman."
       }
     },
     "highlights": {
       "en": [
-        "3D board grid with animated dice & pawn movement",
-        "Automated snake & ladder tile jump logic",
-        "Instant browser play deployed on Vercel"
+        "Mission board with star ratings, coins, and unlockable deliveries",
+        "Data-driven Sunny Town world generated from game-data.json",
+        "Arcade scooter physics, camera handling, and synthesized engine audio"
       ],
       "id": [
-        "Papan 3D dengan animasi dadu dan pergerakan pion",
-        "Logika otomatis naik tangga & turun ular",
-        "Langsung bisa dimainkan via browser di Vercel"
+        "Papan misi dengan rating bintang, koin, dan pengantaran yang dapat dibuka",
+        "Dunia Sunny Town berbasis data yang dihasilkan dari game-data.json",
+        "Fisika scooter arcade, penanganan kamera, dan audio mesin tersintesis"
       ]
     },
     "stack": [
-      "HTML5",
-      "JavaScript",
-      "3D Canvas"
+      "Three.js",
+      "WebGL",
+      "JavaScript"
     ],
-    "url": "https://snake-ladders-3d-demo.vercel.app/",
-    "repo": "https://github.com/F4IRUZZZ",
-    "short": "Ular Tangga 3D"
+    "url": "https://delivery-rush-3d.vercel.app",
+    "repo": "https://github.com/F4IRUZZZ/Delivery-Rush-3D",
+    "short": "Delivery Rush"
   },
-  {
+{
     "type": "video",
-    "index": "EXHIBIT // 08",
-    "counter": "08 / 08",
+    "index": "EXHIBIT // 05",
+    "counter": "05 / 09",
     "year": "2026",
     "category": "3D ANIMATION · 2026",
     "status": "PROTOTYPE",
@@ -387,7 +243,200 @@ export const exhibits: Exhibit[] = [
     ],
     "repo": "https://github.com/F4IRUZZZ",
     "short": "Animasi 3D"
+  },
+{
+    "type": "web",
+    "index": "EXHIBIT // 06",
+    "counter": "06 / 09",
+    "year": "2026",
+    "category": "WEB · 2026",
+    "status": "IN PROGRESS",
+    "comingSoon": true,
+    "cover": "/images/projects/layanan-ktm-pengganti.webp",
+    "title": "Layanan KTM Pengganti",
+    "summary": {
+      "en": "Replacement student ID requests (lost/damaged) for ITS academic services — no login required, just the student number.",
+      "id": "Layanan permohonan KTM pengganti (hilang/rusak) untuk layanan akademik ITS — tanpa login, cukup masukkan NRP mahasiswa."
+    },
+    "caseStudy": {
+      "problem": {
+        "en": "Lost/damaged student ID requests relied on manual intake and multi-step logins that slowed academic service queues.",
+        "id": "Pengajuan KTM hilang/rusak sebelumnya manual dan mewajibkan login berlapis yang memperlambat antrean layanan akademik."
+      },
+      "solution": {
+        "en": "Built a zero-login student ID (NRP) lookup flow with validated PHP handlers and a structured MySQL schema.",
+        "id": "Merancang alur pencarian NRP langsung tanpa login dengan validasi input PHP & skema MySQL terstruktur."
+      },
+      "impact": {
+        "en": "Cut student submission friction and streamlined request verification for ITS Directorate of Academic Services staff.",
+        "id": "Memangkas waktu pengajuan mahasiswa dan mempermudah verifikasi data oleh staf Direktorat Pendidikan ITS."
+      }
+    },
+    "highlights": {
+      "en": [
+        "Built during ITS internship for Directorate of Academic Services",
+        "Zero-friction student lookup via student ID number",
+        "Validated PHP & MySQL CRUD pipeline"
+      ],
+      "id": [
+        "Dibangun saat PKL di Direktorat Pendidikan ITS",
+        "Pencarian mahasiswa langsung menggunakan NRP tanpa login",
+        "Alur CRUD PHP & MySQL yang tervalidasi"
+      ]
+    },
+    "stack": [
+      "PHP",
+      "CRUD",
+      "MySQL"
+    ],
+    "repo": "https://github.com/F4IRUZZZ/projek_ktm_v.2.5.0",
+    "short": "KTM ITS"
+  },
+{
+    "type": "web",
+    "index": "EXHIBIT // 07",
+    "counter": "07 / 09",
+    "year": "2026",
+    "category": "AI & WEB · 2026",
+    "status": "PROTOTYPE",
+    "cover": "/images/projects/project-develop-center.webp",
+    "title": "Project Develop Center — AI Command",
+    "summary": {
+      "en": "A personal command center for monitoring AI agents across multiple GitHub projects in one dashboard.",
+      "id": "Command center pribadi untuk memantau agen AI di banyak proyek GitHub dalam satu dashboard."
+    },
+    "caseStudy": {
+      "problem": {
+        "en": "Checking multiple AI agents across separate GitHub repositories slowed down triage and debugging.",
+        "id": "Memantau status beberapa agen AI di banyak repositori GitHub secara terpisah memakan waktu saat debugging."
+      },
+      "solution": {
+        "en": "Built a modular Next.js & TypeScript command center to centralize agent status across repositories.",
+        "id": "Membangun command center modular berbasis Next.js & TypeScript untuk memusatkan status agen lintas repo."
+      },
+      "impact": {
+        "en": "Enabled single-screen agent triage and project monitoring without switching across tabs.",
+        "id": "Triase status agen dan pemantauan proyek berjalan dalam satu layar tanpa berpindah-pindah tab."
+      }
+    },
+    "highlights": {
+      "en": [
+        "Centralized multi-repo agent status monitoring",
+        "Designed for rapid developer triage",
+        "Modular Next.js & TypeScript component architecture"
+      ],
+      "id": [
+        "Pemantauan status agen lintas repositori GitHub secara terpusat",
+        "Dirancang untuk triase pengembang yang cepat",
+        "Arsitektur komponen Next.js & TypeScript modular"
+      ]
+    },
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "url": "https://www.project-develop-center.my.id",
+    "repo": "https://github.com/F4IRUZZZ/Project-Develop-Center",
+    "short": "Dev Center"
+  },
+{
+    "type": "web",
+    "index": "EXHIBIT // 08",
+    "counter": "08 / 09",
+    "year": "2025",
+    "category": "WEB · 2025",
+    "status": "PROTOTYPE",
+    "comingSoon": true,
+    "cover": "/images/projects/kedai-seruni.webp",
+    "title": "Kedai Seruni — Website Kopi Surabaya",
+    "summary": {
+      "en": "Migrated from native HTML/CSS/JS to Next.js — data-driven menu, interactive cart, and WhatsApp checkout.",
+      "id": "Website Kedai Seruni dimigrasi dari HTML/CSS/JS ke Next.js — berbasis data, dengan keranjang dan checkout WhatsApp."
+    },
+    "caseStudy": {
+      "problem": {
+        "en": "The legacy static site was hard to update and lacked a practical cart-to-order flow.",
+        "id": "Website statis lama sulit diperbarui menunya dan belum memiliki alur pemesanan keranjang yang praktis."
+      },
+      "solution": {
+        "en": "Migrated to data-driven Next.js with interactive cart state and direct WhatsApp order formatting.",
+        "id": "Migrasi penuh ke Next.js berbasis data dengan state keranjang interaktif dan format checkout langsung ke WhatsApp."
+      },
+      "impact": {
+        "en": "Sped up menu updates and let customers send structured order summaries in a single tap.",
+        "id": "Pembaruan menu lebih cepat dan pelanggan dapat mengirim ringkasan pesanan langsung dalam satu klik."
+      }
+    },
+    "highlights": {
+      "en": [
+        "Full migration from static HTML to data-driven Next.js",
+        "Interactive cart state with direct WhatsApp order summary",
+        "Built for local Surabaya coffee shop brand"
+      ],
+      "id": [
+        "Migrasi penuh dari HTML statis ke Next.js berbasis data",
+        "Keranjang interaktif dengan ringkasan pesanan langsung ke WhatsApp",
+        "Dirancang untuk kedai kopi lokal Surabaya"
+      ]
+    },
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript"
+    ],
+    "repo": "https://github.com/F4IRUZZZ/kedai-seruni",
+    "short": "Kedai Seruni"
+  },
+{
+    "type": "game",
+    "index": "EXHIBIT // 09",
+    "counter": "09 / 09",
+    "year": "2026",
+    "category": "3D GAME · 2026",
+    "status": "LIVE DEMO",
+    "cover": "/images/projects/ular-tangga-3d.webp",
+    "title": "Ular Tangga 3D — Board Game",
+    "summary": {
+      "en": "Classic Indonesian snakes & ladders reimagined in 3D HTML & JavaScript with animated dice rolls and board traversal.",
+      "id": "Permainan klasik Ular Tangga dalam tampilan 3D berbasis HTML & JavaScript dengan animasi dadu dan perpindahan pion di papan."
+    },
+    "caseStudy": {
+      "problem": {
+        "en": "Translating classic turn-based board game rules into an engaging 3D spatial experience with clear camera framing.",
+        "id": "Mengubah aturan permainan papan klasik berbasis giliran menjadi pengalaman 3D yang seru dengan sudut kamera yang jelas."
+      },
+      "solution": {
+        "en": "Built 3D board tile mapping, animated dice physics, and automatic ladder/snake traversal in pure HTML & JavaScript.",
+        "id": "Merancang pemetaan petak papan 3D, animasi lemparan dadu, serta perpindahan otomatis tangga dan ular dengan HTML & JS."
+      },
+      "impact": {
+        "en": "Shipped as an instant-play 3D web demo on Vercel for casual multiplayer sessions.",
+        "id": "Dirilis sebagai demo web 3D siap main di Vercel untuk sesi bermain santai langsung dari browser."
+      }
+    },
+    "highlights": {
+      "en": [
+        "3D board grid with animated dice & pawn movement",
+        "Automated snake & ladder tile jump logic",
+        "Instant browser play deployed on Vercel"
+      ],
+      "id": [
+        "Papan 3D dengan animasi dadu dan pergerakan pion",
+        "Logika otomatis naik tangga & turun ular",
+        "Langsung bisa dimainkan via browser di Vercel"
+      ]
+    },
+    "stack": [
+      "HTML5",
+      "JavaScript",
+      "3D Canvas"
+    ],
+    "url": "https://snake-ladders-3d-demo.vercel.app/",
+    "repo": "https://github.com/F4IRUZZZ",
+    "short": "Ular Tangga 3D"
   }
+
 ];
 
 /** Item khusus katalog (tidak masuk exhibit Projek/Work). */

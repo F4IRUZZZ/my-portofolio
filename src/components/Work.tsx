@@ -26,12 +26,15 @@ export default function Work({ index, modalOpen, onIndexChange, onInspect }: Pro
   const hudRef = useRef<HTMLSpanElement>(null);
   const [focus, setFocus] = useState<{ exhibit: number; tech: string } | null>(null);
 
-  const { shown, title } = useExhibitTransition(index, visualRef, specRef);
+  // Section Projek hanya menampilkan 5 exhibit inti pertama; sisanya penuh di katalog.
+  const featured = exhibits.slice(0, 5);
+  const featuredIndex = Math.min(index, featured.length - 1);
+  const { shown, title } = useExhibitTransition(featuredIndex, visualRef, specRef);
   const exhibit = exhibits[shown];
   const reversed = shown % 2 === 1;
   const goTo = useStickyWork({
     sectionRef, coverRef, railRef,
-    total: exhibits.length, current: index, paused: modalOpen, onChange: onIndexChange,
+    total: featured.length, current: featuredIndex, paused: modalOpen, onChange: onIndexChange,
   });
 
   const focused = focus?.exhibit === shown ? focus.tech : null;
@@ -40,8 +43,8 @@ export default function Work({ index, modalOpen, onIndexChange, onInspect }: Pro
     if (view !== 'overview' || modalOpen) return;
     const handleKey = (event: KeyboardEvent) => {
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes((event.target as HTMLElement).tagName)) return;
-      if (event.key === 'ArrowRight') goTo(index + 1);
-      if (event.key === 'ArrowLeft') goTo(index - 1);
+      if (event.key === 'ArrowRight') goTo(featuredIndex + 1);
+      if (event.key === 'ArrowLeft') goTo(featuredIndex - 1);
     };
     document.addEventListener('keydown', handleKey);
     return () => document.removeEventListener('keydown', handleKey);
@@ -164,7 +167,7 @@ export default function Work({ index, modalOpen, onIndexChange, onInspect }: Pro
         <div className="min-w-0 flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-dark-outline-variant">
           <div className="min-w-0 flex flex-wrap items-center gap-2" role="tablist" aria-label="Project sequence">
             <span className="font-mono text-mono-sm uppercase text-dark-outline mr-1">SEQUENCE:</span>
-            {exhibits.map((item, i) => (
+            {featured.map((item, i) => (
               <button
                 key={item.title}
                 type="button"
@@ -184,15 +187,15 @@ export default function Work({ index, modalOpen, onIndexChange, onInspect }: Pro
             <div className="flex items-center gap-2 font-mono text-mono-sm uppercase tabular-nums text-dark-outline">
               <span id="seq-current" className="text-dark-primary">{String(shown + 1).padStart(2, '0')}</span>
               <div className="w-16 h-1 bg-dark-outline-variant rounded-full overflow-hidden">
-                <div id="seq-bar" className="h-full w-1/5 bg-dark-accent transition-all duration-300" style={{ width: `${((shown + 1) / exhibits.length) * 100}%` }} />
+                <div id="seq-bar" className="h-full w-1/5 bg-dark-accent transition-all duration-300" style={{ width: `${((shown + 1) / featured.length) * 100}%` }} />
               </div>
-              <span>{String(exhibits.length).padStart(2, '0')}</span>
+              <span>{String(featured.length).padStart(2, '0')}</span>
             </div>
             <div className="flex items-center gap-2">
-              <button type="button" id="exhibit-prev" aria-label="Previous project" className="btn-tactile inline-flex items-center justify-center w-9 h-9 rounded-sm bg-dark-surface-low border border-dark-outline-variant text-dark-primary hover:border-dark-accent hover:text-dark-accent" onClick={() => goTo(index - 1)}>
+              <button type="button" id="exhibit-prev" aria-label="Previous project" className="btn-tactile inline-flex items-center justify-center w-9 h-9 rounded-sm bg-dark-surface-low border border-dark-outline-variant text-dark-primary hover:border-dark-accent hover:text-dark-accent" onClick={() => goTo(featuredIndex - 1)}>
                 ←
               </button>
-              <button type="button" id="exhibit-next" aria-label="Next project" className="btn-tactile inline-flex items-center justify-center w-9 h-9 rounded-sm bg-dark-surface-low border border-dark-outline-variant text-dark-primary hover:border-dark-accent hover:text-dark-accent" onClick={() => goTo(index + 1)}>
+              <button type="button" id="exhibit-next" aria-label="Next project" className="btn-tactile inline-flex items-center justify-center w-9 h-9 rounded-sm bg-dark-surface-low border border-dark-outline-variant text-dark-primary hover:border-dark-accent hover:text-dark-accent" onClick={() => goTo(featuredIndex + 1)}>
                 →
               </button>
             </div>
