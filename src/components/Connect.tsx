@@ -4,6 +4,7 @@ import NoteForm from './NoteForm';
 import { usePortfolio } from '@/context/PortfolioContext';
 import { useCopiedFlag } from '@/hooks/useCopiedFlag';
 import { useJakartaClock } from '@/hooks/useJakartaClock';
+import { CV_PATH } from '@/data/contact';
 
 export default function Connect() {
   const { t } = usePortfolio();
@@ -39,7 +40,7 @@ export default function Connect() {
                 </button>
               </div>
               <div className="pt-3 border-t border-dark-outline-variant flex flex-wrap items-center gap-3">
-                <a href="https://alfairuz-portofolio.vercel.app/cv/alfairuz-atthariq-satria-2026.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-dark-accent text-dark-on-accent font-mono text-mono-sm uppercase hover:opacity-90 transition-opacity">
+                <a href={CV_PATH} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-dark-accent text-dark-on-accent font-mono text-mono-sm uppercase hover:opacity-90 transition-opacity">
                   <span>{t.hero_cta_cv}</span>
                   <span>↓</span>
                 </a>
