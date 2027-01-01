@@ -6,7 +6,7 @@ import { useNoteForm } from '@/hooks/useNoteForm';
 import { cx } from '@/lib/dom';
 
 export default function NoteForm() {
-  const { t } = usePortfolio();
+  const { t, lang } = usePortfolio();
   const {
     values, errors, filled, length, score, complete, topic, setTopic, placeholder,
     sending, sent, change, blur, submit, reset, addPreset,
@@ -22,7 +22,7 @@ export default function NoteForm() {
       <div className="flex flex-col gap-3 border-b border-dark-outline-variant pb-4">
         <div className="flex items-center justify-between gap-4">
           <h3 className="font-title text-title-lg text-dark-primary">{t.form_title}</h3>
-          <span id="form-readiness-label" className={cx("font-mono text-mono-sm uppercase tabular-nums", complete ? 'text-status-active' : 'text-dark-outline')}>{complete ? '100% // READY TO TRANSMIT' : `${score}% // REPLY IN 24–48H`}</span>
+          <span id="form-readiness-label" className={cx("font-mono text-mono-sm uppercase tabular-nums", complete ? 'text-status-active' : 'text-dark-outline')}>{complete ? `100% // ${t.form_ready}` : `${score}% // ${t.form_eta}`}</span>
         </div>
         <div className="h-0.5 w-full bg-dark-outline-variant/50 rounded-full overflow-hidden">
           <div id="form-readiness-bar" className={cx("h-full w-full origin-left transition-transform duration-300 ease-out", complete ? 'bg-status-active' : 'bg-dark-accent')} style={{ transform: `scaleX(${score / 100})` }} />
@@ -31,8 +31,8 @@ export default function NoteForm() {
       <form id="note-form" className="flex flex-col gap-5" onSubmit={submit} noValidate hidden={sent !== null}>
         <div className="flex flex-col gap-2">
           <span className="font-mono text-mono-sm uppercase text-dark-outline">{t.form_topic}</span>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Message topic">
-            {topics.map(({ value }) => (
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t.form_topic_aria}>
+            {topics.map(({ value, label }) => (
               <button
                 key={value}
                 type="button"
@@ -45,7 +45,7 @@ export default function NoteForm() {
                     : 'bg-dark-surface border-dark-outline-variant text-dark-on-surface-variant hover:border-dark-accent',
                 )}
               >
-                {value}
+                {label[lang]}
               </button>
             ))}
           </div>
@@ -56,7 +56,7 @@ export default function NoteForm() {
               <span className="font-mono text-mono-sm uppercase text-dark-outline transition-colors">{t.form_name}</span>
               <span id="dot-name" className={cx("w-1.5 h-1.5 rounded-full transition-colors", filled.name ? 'bg-status-active' : 'bg-dark-outline-variant')} aria-hidden="true" />
             </div>
-            <input type="text" id="note-name" required autoComplete="name" className={cx("w-full rounded-sm bg-dark-surface border px-4 py-3 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-accent focus:ring-0 transition-colors", errors.name ? 'border-red-400' : 'border-dark-outline-variant')} ref={nameRef} value={values.name} onChange={(event) => change('name', event.target.value)} onBlur={() => blur('name')} aria-invalid={Boolean(errors.name)} placeholder="Your name or team" />
+            <input type="text" id="note-name" required autoComplete="name" className={cx("w-full rounded-sm bg-dark-surface border px-4 py-3 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-accent focus:ring-0 transition-colors", errors.name ? 'border-red-400' : 'border-dark-outline-variant')} ref={nameRef} value={values.name} onChange={(event) => change('name', event.target.value)} onBlur={() => blur('name')} aria-invalid={Boolean(errors.name)} placeholder={t.form_name_placeholder} />
             <span id="err-name" className="font-mono text-mono-sm text-red-400" hidden={!errors.name}>{errors.name && t[errors.name]}</span>
           </label>
           <label className="flex flex-col gap-2">
@@ -90,7 +90,7 @@ export default function NoteForm() {
           <textarea id="note-message" rows={4} required className={cx("w-full rounded-sm bg-dark-surface border px-4 py-3 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-accent focus:ring-0 transition-colors", errors.message ? 'border-red-400' : 'border-dark-outline-variant')} ref={messageRef} value={values.message} onChange={(event) => change('message', event.target.value)} onBlur={() => blur('message')} aria-invalid={Boolean(errors.message)} placeholder={placeholder} />
           <span id="err-message" className="font-mono text-mono-sm text-red-400" hidden={!errors.message}>{errors.message && t[errors.message]}</span>
         </label>
-        <div id="connect-packet-preview" className={cx("rounded-sm bg-dark-surface/70 border border-dark-outline-variant/70 px-3.5 py-2 font-mono text-[11px] uppercase truncate tabular-nums", complete ? 'text-status-active border-status-active/40' : 'text-dark-outline')}>PACKET // {topic.toUpperCase()} · {filled.name ? values.name.trim().toUpperCase().slice(0, 18) : 'ANON'} · {complete ? 'READY' : `${score}%`}</div>
+        <div id="connect-packet-preview" className={cx("rounded-sm bg-dark-surface/70 border border-dark-outline-variant/70 px-3.5 py-2 font-mono text-[11px] uppercase truncate tabular-nums", complete ? 'text-status-active border-status-active/40' : 'text-dark-outline')}>PACKET // {(topics.find((item) => item.value === topic)?.label[lang] ?? topic).toUpperCase()} · {filled.name ? values.name.trim().toUpperCase().slice(0, 18) : 'ANON'} · {complete ? 'READY' : `${score}%`}</div>
         <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
           <span className="font-mono text-mono-sm text-dark-outline">{t.form_direct}</span>
           <button type="submit" id="form-submit-btn" className="btn-tactile inline-flex items-center gap-2 px-6 py-3 rounded-sm bg-dark-accent text-dark-on-accent font-mono text-mono-md uppercase hover:opacity-90 transition-opacity disabled:opacity-60" disabled={sending} style={complete ? { boxShadow: '0 0 22px rgba(224, 177, 92, 0.32)' } : undefined}>

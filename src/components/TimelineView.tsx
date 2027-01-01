@@ -42,7 +42,7 @@ export default function TimelineView({ filter, selectedId, onFilterChange, onSel
                 <span>{t.back_home}</span>
               </button>
               <span className="font-mono text-mono-sm text-dark-outline">/</span>
-              <span data-scramble className="font-mono text-mono-sm uppercase text-dark-accent">04 // EXPERIENCE & TIMELINE</span>
+              <span data-scramble className="font-mono text-mono-sm uppercase text-dark-accent">{t.sec_timeline}</span>
             </div>
             <span className="font-mono text-mono-sm uppercase text-dark-outline tabular-nums">SURABAYA · 2024 – 2026</span>
           </div>

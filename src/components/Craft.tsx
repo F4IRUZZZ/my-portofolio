@@ -28,7 +28,7 @@ export default function Craft() {
     <section id="craft" className="border-b border-dark-outline-variant bg-dark-surface-low scroll-mt-16">
       <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 md:py-20 flex flex-col gap-8">
         <div className="scroll-fade-item flex flex-wrap items-baseline justify-between gap-4 border-b border-dark-outline-variant pb-4">
-          <span data-scramble className="font-mono text-mono-sm uppercase text-dark-accent">02 // CRAFT</span>
+          <span data-scramble className="font-mono text-mono-sm uppercase text-dark-accent">{t.sec_craft}</span>
           <span className="font-mono text-mono-sm uppercase text-dark-outline tabular-nums">18 SKILLS · 5 DOMAINS</span>
         </div>
         <div className="scroll-fade-item flex flex-col lg:flex-row lg:items-end justify-between gap-6">

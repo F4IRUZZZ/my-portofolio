@@ -151,7 +151,20 @@ export const i18n = {
     "gh_lang_title": "Primary Repository Languages",
     "gh_month_hint": "Click or hover a month bar to inspect its share",
     "open_github": "GitHub activity",
-    "view_record": "View project"
+    "view_record": "View project",
+    "sec_person": "01 // THE PERSON",
+    "sec_craft": "02 // CRAFT",
+    "sec_archive": "04 // ARCHIVE",
+    "sec_connect": "05 // CONNECT",
+    "sec_timeline": "04 // EXPERIENCE & TIMELINE",
+    "form_name_placeholder": "Your name or team",
+    "form_ready": "READY TO TRANSMIT",
+    "form_eta": "REPLY IN 24–48H",
+    "form_topic_aria": "Message topic",
+    "seq_label": "SEQUENCE:",
+    "prev_project": "Previous project",
+    "next_project": "Next project",
+    "inspect_showcase": "Inspect project showcase"
   },
   "id": {
     "nav_person": "Profil",
@@ -305,7 +318,20 @@ export const i18n = {
     "gh_lang_title": "Bahasa Utama Repositori",
     "gh_month_hint": "Klik atau arahkan ke batang bulan untuk melihat porsinya",
     "open_github": "Aktivitas GitHub",
-    "view_record": "Lihat proyek"
+    "view_record": "Lihat proyek",
+    "sec_person": "01 // PROFIL",
+    "sec_craft": "02 // KEAHLIAN",
+    "sec_archive": "04 // ARSIP",
+    "sec_connect": "05 // KONTAK",
+    "sec_timeline": "04 // PENGALAMAN & LINIMASA",
+    "form_name_placeholder": "Nama atau tim Anda",
+    "form_ready": "SIAP DIKIRIM",
+    "form_eta": "BALAS DALAM 24–48 JAM",
+    "form_topic_aria": "Topik pesan",
+    "seq_label": "URUTAN:",
+    "prev_project": "Proyek sebelumnya",
+    "next_project": "Proyek berikutnya",
+    "inspect_showcase": "Periksa showcase proyek"
   }
 } as const;
 

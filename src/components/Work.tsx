@@ -89,7 +89,7 @@ export default function Work({ index, modalOpen, onIndexChange, onInspect }: Pro
       <div id="work-pin-wrap" className="max-w-[1200px] mx-auto px-5 md:px-8 py-7 md:py-9 flex flex-col gap-5">
         <div className="gsap-reveal flex flex-col gap-2.5 border-b border-dark-outline-variant pb-3">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <span data-scramble className="font-mono text-mono-sm uppercase text-dark-accent">03 // THE PROJECT</span>
+            <span data-scramble className="font-mono text-mono-sm uppercase text-dark-accent">{t.work_heading}</span>
             <div className="flex flex-wrap items-center gap-4">
               <span className="hidden lg:inline font-mono text-mono-sm uppercase text-dark-outline tabular-nums">{t.work_scroll_hint}</span>
               <button type="button" id="open-work-catalog-cta" className="btn-tactile font-mono text-mono-sm uppercase text-dark-accent hover:underline" onClick={() => navigate('catalog')}>{t.open_work_catalog} →</button>
@@ -111,7 +111,7 @@ export default function Work({ index, modalOpen, onIndexChange, onInspect }: Pro
                 <span id="exhibit-year" className="font-mono text-mono-sm text-dark-outline tabular-nums">{exhibit.year}</span>
               </div>
             </div>
-            <button type="button" id="exhibit-cover-trigger" aria-label="Inspect project showcase" className="relative aspect-video w-full rounded-sm bg-dark-surface border border-dark-outline-variant overflow-hidden text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-accent" ref={triggerRef} onClick={onInspect} onPointerMove={scan} onPointerLeave={stopScan}>
+            <button type="button" id="exhibit-cover-trigger" aria-label={t.inspect_showcase} className="relative aspect-video w-full rounded-sm bg-dark-surface border border-dark-outline-variant overflow-hidden text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-accent" ref={triggerRef} onClick={onInspect} onPointerMove={scan} onPointerLeave={stopScan}>
               <img key={shown} id="exhibit-cover" src={exhibit.cover} alt={exhibit.title} style={{ objectPosition: exhibit.coverPosition ?? 'top' }} className="exhibit-reveal w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]" ref={coverRef} />
               <span className="exhibit-lens-glow pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200" aria-hidden="true" />
               <span className="exhibit-scanline pointer-events-none absolute left-0 right-0 h-[1.5px] opacity-0 transition-opacity duration-150" aria-hidden="true" />
@@ -178,7 +178,7 @@ export default function Work({ index, modalOpen, onIndexChange, onInspect }: Pro
         </div>
         <div className="min-w-0 flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-dark-outline-variant">
           <div className="min-w-0 flex flex-wrap items-center gap-2" role="tablist" aria-label="Project sequence">
-            <span className="font-mono text-mono-sm uppercase text-dark-outline mr-1">SEQUENCE:</span>
+            <span className="font-mono text-mono-sm uppercase text-dark-outline mr-1">{t.seq_label}</span>
             {featured.map((item, i) => (
               <button
                 key={item.title}
@@ -204,10 +204,10 @@ export default function Work({ index, modalOpen, onIndexChange, onInspect }: Pro
               <span>{String(featured.length).padStart(2, '0')}</span>
             </div>
             <div className="flex items-center gap-2">
-              <button type="button" id="exhibit-prev" aria-label="Previous project" className="btn-tactile inline-flex items-center justify-center w-9 h-9 rounded-sm bg-dark-surface-low border border-dark-outline-variant text-dark-primary hover:border-dark-accent hover:text-dark-accent" onClick={() => goTo(featuredIndex - 1)}>
+              <button type="button" id="exhibit-prev" aria-label={t.prev_project} className="btn-tactile inline-flex items-center justify-center w-9 h-9 rounded-sm bg-dark-surface-low border border-dark-outline-variant text-dark-primary hover:border-dark-accent hover:text-dark-accent" onClick={() => goTo(featuredIndex - 1)}>
                 ←
               </button>
-              <button type="button" id="exhibit-next" aria-label="Next project" className="btn-tactile inline-flex items-center justify-center w-9 h-9 rounded-sm bg-dark-surface-low border border-dark-outline-variant text-dark-primary hover:border-dark-accent hover:text-dark-accent" onClick={() => goTo(featuredIndex + 1)}>
+              <button type="button" id="exhibit-next" aria-label={t.next_project} className="btn-tactile inline-flex items-center justify-center w-9 h-9 rounded-sm bg-dark-surface-low border border-dark-outline-variant text-dark-primary hover:border-dark-accent hover:text-dark-accent" onClick={() => goTo(featuredIndex + 1)}>
                 →
               </button>
             </div>

@@ -14,7 +14,7 @@ export default function Connect() {
     <section id="connect" className="border-b border-dark-outline-variant scroll-mt-16">
       <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 md:py-20 flex flex-col gap-10">
         <div className="connect-fade-item flex flex-wrap items-baseline justify-between gap-4 border-b border-dark-outline-variant pb-4">
-          <span data-scramble className="font-mono text-mono-sm uppercase text-dark-accent">05 // CONNECT</span>
+          <span data-scramble className="font-mono text-mono-sm uppercase text-dark-accent">{t.sec_connect}</span>
           <span className="font-mono text-mono-sm uppercase text-dark-outline">{t.connect_tag}</span>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">

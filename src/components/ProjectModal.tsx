@@ -133,9 +133,9 @@ export default function ProjectModal({ open, index, onIndexChange, onClose, exhi
           <span className="font-mono text-mono-sm text-dark-outline tabular-nums px-1">{counterLabel}</span>
         ) : (
           <div className="flex items-center gap-2">
-            <button type="button" id="modal-prev" aria-label="Previous project" className={navButton} onClick={() => step(-1)}>←</button>
+            <button type="button" id="modal-prev" aria-label={t.prev_project} className={navButton} onClick={() => step(-1)}>←</button>
             <span className="font-mono text-mono-sm text-dark-outline tabular-nums px-1">{counterLabel}</span>
-            <button type="button" id="modal-next" aria-label="Next project" className={navButton} onClick={() => step(1)}>→</button>
+            <button type="button" id="modal-next" aria-label={t.next_project} className={navButton} onClick={() => step(1)}>→</button>
           </div>
         )}
         <div className="flex flex-wrap items-center gap-2">
