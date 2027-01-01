@@ -8,6 +8,9 @@ import { useExhibitTransition } from '@/hooks/useExhibitTransition';
 import { useStickyWork } from '@/hooks/useStickyWork';
 import { clamp, cx, prefersReducedMotion } from '@/lib/dom';
 
+/** 5 exhibit inti untuk section Projek; sisanya penuh di katalog. */
+const featuredExhibits = exhibits.slice(0, 5);
+
 interface Props {
   index: number;
   modalOpen: boolean;
@@ -26,8 +29,7 @@ export default function Work({ index, modalOpen, onIndexChange, onInspect }: Pro
   const hudRef = useRef<HTMLSpanElement>(null);
   const [focus, setFocus] = useState<{ exhibit: number; tech: string } | null>(null);
 
-  // Section Projek hanya menampilkan 5 exhibit inti pertama; sisanya penuh di katalog.
-  const featured = exhibits.slice(0, 5);
+  const featured = featuredExhibits;
   const featuredIndex = Math.min(index, featured.length - 1);
   const { shown, title } = useExhibitTransition(featuredIndex, visualRef, specRef);
   const exhibit = exhibits[shown];
@@ -48,7 +50,15 @@ export default function Work({ index, modalOpen, onIndexChange, onInspect }: Pro
     };
     document.addEventListener('keydown', handleKey);
     return () => document.removeEventListener('keydown', handleKey);
-  }, [view, modalOpen, index, goTo]);
+  }, [view, modalOpen, featuredIndex, goTo]);
+
+  // F0-2: preload cover exhibit berikutnya agar area gambar tidak sempat hitam.
+  useEffect(() => {
+    const next = featured[(featuredIndex + 1) % featured.length];
+    if (!next) return;
+    const img = new Image();
+    img.src = next.cover;
+  }, [featuredIndex, featured]);
 
   const scan = useCallback((event: PointerEvent<HTMLButtonElement>) => {
     const trigger = triggerRef.current;

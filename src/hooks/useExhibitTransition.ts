@@ -28,8 +28,10 @@ export function useExhibitTransition(
       return;
     }
     gsap.killTweensOf(cards);
+    // F0-2: kartu lama keluar penuh (bukan 0.35) sebelum isi diganti, sehingga
+    // tidak pernah ada dua teks semi-transparan bertumpuk di posisi yang sama.
     const tween = gsap.to(cards, {
-      opacity: 0.35, scale: 0.98, duration: 0.16, ease: 'power2.in',
+      opacity: 0, y: index > shown ? -10 : 10, scale: 0.985, duration: 0.16, ease: 'power2.in',
       onComplete: () => {
         before.current = {
           visual: visual.getBoundingClientRect().left,
@@ -56,8 +58,8 @@ export function useExhibitTransition(
     const swapped = Math.abs(dxVisual) > 40;
     const slide = (element: HTMLElement, dx: number) =>
       gsap.fromTo(element,
-        { x: swapped ? dx : from.direction * 24, opacity: 0.35, scale: 0.98 },
-        { x: 0, opacity: 1, scale: 1, duration: swapped ? 0.56 : 0.34, ease: 'power3.out', clearProps: 'transform,opacity' });
+        { x: swapped ? dx : from.direction * 20, y: 10, opacity: 0, scale: 0.99 },
+        { x: 0, y: 0, opacity: 1, scale: 1, duration: swapped ? 0.4 : 0.28, ease: 'power3.out', clearProps: 'transform,opacity' });
     slide(visual, dxVisual);
     slide(spec, dxSpec);
     gsap.fromTo(spec.querySelectorAll('.exhibit-highlight-item, .exhibit-stack-chip'),
