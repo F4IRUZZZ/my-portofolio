@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react';
 import TimelineRow from './TimelineRow';
 import { usePortfolio } from '@/context/PortfolioContext';
-import { certificates } from '@/data/certs';
+import { certificates, preloadCertificateImage } from '@/data/certs';
 import { milestones } from '@/data/milestones';
 import { useTimelineProgress } from '@/hooks/useTimelineProgress';
 import { cx } from '@/lib/dom';
@@ -60,7 +60,7 @@ export default function Archive({ onOpenRecord, onOpenCert }: { onOpenRecord: (i
               </div>
               <footer className="pt-4 border-t border-dark-outline-variant flex flex-wrap items-center justify-between gap-3">
                 <span className="font-mono text-mono-sm text-dark-outline">{card.issuer}</span>
-                <button type="button" data-cert-id={card.id} onClick={() => onOpenCert(card.id)} className="btn-tactile py-1.5 font-mono text-mono-sm uppercase text-dark-accent hover:underline">{t.view_cert} ⤢</button>
+                <button type="button" data-cert-id={card.id} onMouseEnter={() => preloadCertificateImage(card.id)} onFocus={() => preloadCertificateImage(card.id)} onClick={() => onOpenCert(card.id)} className="btn-tactile py-1.5 font-mono text-mono-sm uppercase text-dark-accent hover:underline">{t.view_cert} ⤢</button>
               </footer>
             </article>
           ))}
