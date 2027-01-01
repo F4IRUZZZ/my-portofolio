@@ -90,7 +90,7 @@ export default function ProjectModal({ open, index, onIndexChange, onClose, exhi
             {activeVideoSrc ? (
               <video key={activeVideoSrc} id="modal-video" ref={videoRef} src={activeVideoSrc} poster={activePoster} controls playsInline preload="none" className="w-full h-full object-contain" />
             ) : (
-              <img src={exhibit.cover} alt={exhibit.title} className="w-full h-full object-cover object-top" />
+              <img src={exhibit.cover} alt={exhibit.title} style={{ objectPosition: exhibit.coverPosition ?? 'top' }} className="w-full h-full object-cover" />
             )}
           </div>
           <div className="flex flex-col gap-2.5">

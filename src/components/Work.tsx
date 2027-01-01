@@ -112,7 +112,7 @@ export default function Work({ index, modalOpen, onIndexChange, onInspect }: Pro
               </div>
             </div>
             <button type="button" id="exhibit-cover-trigger" aria-label="Inspect project showcase" className="relative aspect-video w-full rounded-sm bg-dark-surface border border-dark-outline-variant overflow-hidden text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-accent" ref={triggerRef} onClick={onInspect} onPointerMove={scan} onPointerLeave={stopScan}>
-              <img key={shown} id="exhibit-cover" src={exhibit.cover} alt={exhibit.title} className="exhibit-reveal w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.05]" ref={coverRef} />
+              <img key={shown} id="exhibit-cover" src={exhibit.cover} alt={exhibit.title} style={{ objectPosition: exhibit.coverPosition ?? 'top' }} className="exhibit-reveal w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]" ref={coverRef} />
               <span className="exhibit-lens-glow pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200" aria-hidden="true" />
               <span className="exhibit-scanline pointer-events-none absolute left-0 right-0 h-[1.5px] opacity-0 transition-opacity duration-150" aria-hidden="true" />
               <span className="exhibit-crosshair-v pointer-events-none absolute top-0 bottom-0 w-px opacity-0 transition-opacity duration-150" aria-hidden="true" />

@@ -28,6 +28,8 @@ export interface Exhibit {
   category: string;
   status: string;
   cover: string;
+  /** Posisi fokus cover (object-position). Default 'top'. */
+  coverPosition?: string;
   title: string;
   summary: Localized;
   highlights: Localized<string[]>;

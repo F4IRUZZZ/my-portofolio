@@ -33,7 +33,7 @@ export default function CatalogView({ onOpenProject, onOpenExtra }: Props) {
   const renderCard = (exhibit: Exhibit, open: () => void, delayIndex: number, groupAction: string) => (
     <article key={exhibit.title} style={{ animationDelay: `${(delayIndex % 3) * 110}ms` }} className="catalog-card spotlight-card group rounded-sm bg-dark-surface-low border border-dark-outline-variant overflow-hidden flex flex-col">
       <button type="button" onClick={open} className="aspect-video overflow-hidden border-b border-dark-outline-variant" aria-label={`${t.wc_detail_btn}: ${exhibit.title}`}>
-        <img src={exhibit.cover} alt="" loading="lazy" className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" />
+        <img src={exhibit.cover} alt="" loading="lazy" style={{ objectPosition: exhibit.coverPosition ?? 'top' }} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
       </button>
       <div className="flex-1 p-5 flex flex-col gap-2.5">
         <div className="flex justify-between gap-2 font-mono text-mono-sm uppercase text-dark-outline">
