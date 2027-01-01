@@ -12,6 +12,7 @@ export default function CertModal({ certId, onClose }: { certId: string | null; 
   const [page, setPage] = useState(0);
   const [failed, setFailed] = useState<Record<number, boolean>>({});
   const [broken, setBroken] = useState<Record<number, boolean>>({});
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
   const cert = certId ? certificates[certId] : null;
   if (!cert) return null;
 
@@ -30,8 +31,11 @@ export default function CertModal({ certId, onClose }: { certId: string | null; 
           {lang === 'id' ? 'Gambar sertifikat belum tersedia.' : 'Certificate image is not available yet.'}
         </p>
       ) : (
-        <a href={src} target="_blank" rel="noopener noreferrer" className="rounded-sm bg-dark-surface border border-dark-outline-variant p-2 flex justify-center" title={lang === 'id' ? 'Buka ukuran penuh' : 'Open full size'}>
-          <img src={src} alt={cert.title[lang]} className="w-full max-h-[55vh] min-h-[180px] object-contain" onError={() => (failed[page] || !current?.fallback ? (setFailed((value) => ({ ...value, [page]: true })), setBroken((value) => ({ ...value, [page]: true }))) : setFailed((value) => ({ ...value, [page]: true })))} />
+        <a href={src} target="_blank" rel="noopener noreferrer" className="relative rounded-sm bg-dark-surface border border-dark-outline-variant p-2 flex justify-center overflow-hidden" title={lang === 'id' ? 'Buka ukuran penuh' : 'Open full size'}>
+          {loadedSrc !== src && (
+            <span className="absolute inset-0 animate-pulse bg-dark-outline-variant/25" aria-hidden="true" />
+          )}
+          <img src={src} alt={cert.title[lang]} className="relative w-full max-h-[55vh] min-h-[180px] object-contain" onLoad={() => setLoadedSrc(src)} onError={() => (failed[page] || !current?.fallback ? (setFailed((value) => ({ ...value, [page]: true })), setBroken((value) => ({ ...value, [page]: true }))) : setFailed((value) => ({ ...value, [page]: true })))} />
         </a>
       )}
       {cert.pages && (

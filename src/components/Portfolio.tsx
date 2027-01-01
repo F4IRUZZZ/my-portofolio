@@ -50,7 +50,7 @@ export default function Portfolio() {
   const [filter, setFilter] = useState<MilestoneFilter>('all');
   const [recordId, setRecordId] = useState(milestones[0].id);
   const { sfxEnabled, toggleSfx, playSfx } = useSfx();
-  const { message, showToast } = useToast();
+  const { message, showToast, dismissToast } = useToast();
   const { view } = navigation;
 
   usePointerEffects();
@@ -67,6 +67,17 @@ export default function Portfolio() {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+
+  // F0-1: cegah browser memulihkan posisi scroll lama saat reload di balik
+  // loader. Posisikan ke atas (atau ke anchor hash bila ada) sebelum boot dibuka.
+  useEffect(() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const anchor = window.location.hash && !window.location.hash.startsWith('#/')
+      ? document.querySelector(window.location.hash)
+      : null;
+    if (anchor) anchor.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
 
   // Selama boot, halaman tidak bisa di-scroll.
   useEffect(() => {
@@ -150,7 +161,7 @@ export default function Portfolio() {
       <PageTransition route={pending} lang={lang} onCovered={(route) => go(route.view, route.anchor)} onDone={() => setPending(null)} />
       {!booted && <BootScreen lang={lang} t={i18n[lang]} playSfx={playSfx} onDone={() => setBooted(true)} />}
       <FxOverlay playSfx={playSfx} />
-      <Toast message={message} />
+      <Toast message={message} onDismiss={dismissToast} />
     </PortfolioContext.Provider>
   );
 }

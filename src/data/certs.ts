@@ -1,5 +1,19 @@
 import type { Certificate } from '@/types/portfolio';
 
+/** F0-6: preload gambar sertifikat saat kartu di-hover/difokus, agar modal tidak kosong saat dibuka. */
+const preloaded = new Set<string>();
+export function preloadCertificateImage(certId: string): void {
+  if (preloaded.has(certId) || typeof Image === 'undefined') return;
+  preloaded.add(certId);
+  const cert = certificates[certId];
+  if (!cert) return;
+  const sources = cert.pages ? cert.pages.map((page) => page.img) : cert.img ? [cert.img] : [];
+  sources.forEach((source) => {
+    const img = new Image();
+    img.src = source;
+  });
+}
+
 export const certificates: Record<string, Certificate> = {
   "lks-dec-2026": {
     "eyebrow": "VERIFIED CERTIFICATE // LKS DIKMEN 2026",

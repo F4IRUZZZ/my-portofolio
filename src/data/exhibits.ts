@@ -9,6 +9,7 @@ export const exhibits: Exhibit[] = [
     "category": "WEB · 2026",
     "status": "RELEASED",
     "cover": "/images/projects/famvault.webp",
+    "coverPosition": "center",
     "title": "FamVault — Keuangan Keluarga",
     "summary": {
       "en": "Family finance dashboard: transactions, products, debts, and weekly balance in one unified view.",

@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react';
 import TimelineRow from './TimelineRow';
 import { usePortfolio } from '@/context/PortfolioContext';
-import { certificates } from '@/data/certs';
+import { certificates, preloadCertificateImage } from '@/data/certs';
 import { milestones } from '@/data/milestones';
 import { useTimelineProgress } from '@/hooks/useTimelineProgress';
 import { cx } from '@/lib/dom';
@@ -40,7 +40,7 @@ export default function Archive({ onOpenRecord, onOpenCert }: { onOpenRecord: (i
     <section id="archive" className="overflow-x-clip border-b border-dark-outline-variant bg-dark-surface-low scroll-mt-16">
       <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 md:py-20 flex flex-col gap-10">
         <div className="scroll-fade-item flex flex-wrap items-baseline justify-between gap-4 border-b border-dark-outline-variant pb-4">
-          <span data-scramble className="font-mono text-mono-sm uppercase text-dark-accent">04 // ARCHIVE</span>
+          <span data-scramble className="font-mono text-mono-sm uppercase text-dark-accent">{t.sec_archive}</span>
           <button type="button" id="open-timeline-cta" className="btn-tactile inline-flex items-center gap-1.5 font-mono text-mono-sm uppercase text-dark-accent hover:underline" onClick={() => navigate('timeline')}>
             <span>{t.open_timeline}</span>
             <span>→</span>
@@ -60,7 +60,7 @@ export default function Archive({ onOpenRecord, onOpenCert }: { onOpenRecord: (i
               </div>
               <footer className="pt-4 border-t border-dark-outline-variant flex flex-wrap items-center justify-between gap-3">
                 <span className="font-mono text-mono-sm text-dark-outline">{card.issuer}</span>
-                <button type="button" data-cert-id={card.id} onClick={() => onOpenCert(card.id)} className="btn-tactile py-1.5 font-mono text-mono-sm uppercase text-dark-accent hover:underline">{t.view_cert} ⤢</button>
+                <button type="button" data-cert-id={card.id} onMouseEnter={() => preloadCertificateImage(card.id)} onFocus={() => preloadCertificateImage(card.id)} onClick={() => onOpenCert(card.id)} className="btn-tactile py-1.5 font-mono text-mono-sm uppercase text-dark-accent hover:underline">{t.view_cert} ⤢</button>
               </footer>
             </article>
           ))}

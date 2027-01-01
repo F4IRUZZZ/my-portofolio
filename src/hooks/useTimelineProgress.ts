@@ -68,8 +68,8 @@ export function useTimelineProgress({ listRef, trackRef, railRef, beaconRef, per
           { scaleX: 0, transformOrigin: 'left center' },
           { scaleX: 1, ease: 'power2.out', scrollTrigger: { trigger: row, start: 'top 92%', end: 'top 70%', scrub: 0.35 } });
         gsap.fromTo(row.querySelector('.ov-tl-card'),
-          { opacity: 0, x: 34, y: 22, scale: 0.975, filter: 'blur(3px)' },
-          { opacity: 1, x: 0, y: 0, scale: 1, filter: 'blur(0px)', ease: 'power2.out', scrollTrigger: { trigger: row, start: 'top 94%', end: 'top 66%', scrub: 0.42 } });
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out', clearProps: 'transform', scrollTrigger: { trigger: row, start: 'top 90%', toggleActions: 'play none none none' } });
         ScrollTrigger.create({
           trigger: row, start: 'top 64%', end: 'bottom 34%',
           onToggle: (self) => {

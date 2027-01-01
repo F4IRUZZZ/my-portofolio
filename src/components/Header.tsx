@@ -69,7 +69,7 @@ export default function Header() {
             <span className="text-dark-accent/80 mr-1">03</span>
             <span>{t.nav_work}</span>
           </button>
-          <button type="button" id="nav-timeline-btn" className={cx("nav-link px-3 py-1.5 rounded-sm font-mono text-mono-sm uppercase text-dark-outline hover:text-dark-primary", view === 'timeline' && 'is-active')} onClick={() => go('timeline')} onMouseEnter={(event) => movePill(event.currentTarget)} onFocus={(event) => movePill(event.currentTarget)}>
+          <button type="button" id="nav-timeline-btn" className={cx("nav-link px-3 py-1.5 rounded-sm font-mono text-mono-sm uppercase text-dark-outline hover:text-dark-primary", (view === 'timeline' || (view === 'overview' && active === '#archive')) && 'is-active')} onClick={() => go('timeline')} onMouseEnter={(event) => movePill(event.currentTarget)} onFocus={(event) => movePill(event.currentTarget)}>
             <span className="text-dark-accent/80 mr-1">04</span>
             <span>{t.nav_timeline}</span>
           </button>
@@ -129,7 +129,7 @@ export default function Header() {
             03.{' '}
             <span>{t.nav_work}</span>
           </button>
-          <button type="button" className={cx("nav-link mobile-nav-item px-3 py-1.5 rounded-sm border border-dark-outline-variant/60 bg-dark-surface/60 font-mono text-mono-sm uppercase text-dark-outline hover:text-dark-accent", view === 'timeline' && 'is-active')} onClick={() => go('timeline')} onMouseEnter={(event) => movePill(event.currentTarget)} onFocus={(event) => movePill(event.currentTarget)}>
+          <button type="button" className={cx("nav-link mobile-nav-item px-3 py-1.5 rounded-sm border border-dark-outline-variant/60 bg-dark-surface/60 font-mono text-mono-sm uppercase text-dark-outline hover:text-dark-accent", (view === 'timeline' || (view === 'overview' && active === '#archive')) && 'is-active')} onClick={() => go('timeline')} onMouseEnter={(event) => movePill(event.currentTarget)} onFocus={(event) => movePill(event.currentTarget)}>
             04.{' '}
             <span>{t.nav_timeline}</span>
           </button>

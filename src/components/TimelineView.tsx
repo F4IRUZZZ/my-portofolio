@@ -2,6 +2,7 @@
 
 import { usePortfolio } from '@/context/PortfolioContext';
 import { milestones } from '@/data/milestones';
+import { preloadCertificateImage } from '@/data/certs';
 import { cx } from '@/lib/dom';
 import type { MilestoneFilter } from '@/types/portfolio';
 
@@ -41,7 +42,7 @@ export default function TimelineView({ filter, selectedId, onFilterChange, onSel
                 <span>{t.back_home}</span>
               </button>
               <span className="font-mono text-mono-sm text-dark-outline">/</span>
-              <span data-scramble className="font-mono text-mono-sm uppercase text-dark-accent">04 // EXPERIENCE & TIMELINE</span>
+              <span data-scramble className="font-mono text-mono-sm uppercase text-dark-accent">{t.sec_timeline}</span>
             </div>
             <span className="font-mono text-mono-sm uppercase text-dark-outline tabular-nums">SURABAYA · 2024 – 2026</span>
           </div>
@@ -153,7 +154,7 @@ export default function TimelineView({ filter, selectedId, onFilterChange, onSel
                     <span id="insp-counter" className="font-mono text-mono-sm text-dark-outline tabular-nums pl-2">0{position + 1} / 0{list.length}</span>
                   </div>
                   {(record.certId || record.exhibitIndex !== undefined) && (
-                    <button type="button" id="insp-link" onClick={() => (record.certId ? onOpenCert(record.certId) : onOpenProject(record.exhibitIndex!))} className="btn-tactile inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-dark-accent text-dark-on-accent font-mono text-mono-sm uppercase hover:opacity-90">
+                    <button type="button" id="insp-link" onMouseEnter={() => record.certId && preloadCertificateImage(record.certId)} onFocus={() => record.certId && preloadCertificateImage(record.certId)} onClick={() => (record.certId ? onOpenCert(record.certId) : onOpenProject(record.exhibitIndex!))} className="btn-tactile inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-dark-accent text-dark-on-accent font-mono text-mono-sm uppercase hover:opacity-90">
                       {record.certId ? t.view_cert : t.view_record} ⤢
                     </button>
                   )}

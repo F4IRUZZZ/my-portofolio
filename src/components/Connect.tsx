@@ -4,6 +4,7 @@ import NoteForm from './NoteForm';
 import { usePortfolio } from '@/context/PortfolioContext';
 import { useCopiedFlag } from '@/hooks/useCopiedFlag';
 import { useJakartaClock } from '@/hooks/useJakartaClock';
+import { CV_PATH } from '@/data/contact';
 
 export default function Connect() {
   const { t } = usePortfolio();
@@ -14,7 +15,7 @@ export default function Connect() {
     <section id="connect" className="border-b border-dark-outline-variant scroll-mt-16">
       <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 md:py-20 flex flex-col gap-10">
         <div className="connect-fade-item flex flex-wrap items-baseline justify-between gap-4 border-b border-dark-outline-variant pb-4">
-          <span data-scramble className="font-mono text-mono-sm uppercase text-dark-accent">05 // CONNECT</span>
+          <span data-scramble className="font-mono text-mono-sm uppercase text-dark-accent">{t.sec_connect}</span>
           <span className="font-mono text-mono-sm uppercase text-dark-outline">{t.connect_tag}</span>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -39,7 +40,7 @@ export default function Connect() {
                 </button>
               </div>
               <div className="pt-3 border-t border-dark-outline-variant flex flex-wrap items-center gap-3">
-                <a href="https://alfairuz-portofolio.vercel.app/cv/alfairuz-atthariq-satria-2026.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-dark-accent text-dark-on-accent font-mono text-mono-sm uppercase hover:opacity-90 transition-opacity">
+                <a href={CV_PATH} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-dark-accent text-dark-on-accent font-mono text-mono-sm uppercase hover:opacity-90 transition-opacity">
                   <span>{t.hero_cta_cv}</span>
                   <span>↓</span>
                 </a>
