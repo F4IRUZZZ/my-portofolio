@@ -23,6 +23,11 @@ export default function ProjectModal({ open, index, onIndexChange, onClose, exhi
   const { t, lang, showToast } = usePortfolio();
   const exhibit = exhibitOverride ?? exhibits[index];
   const isCatalogOnly = Boolean(exhibitOverride);
+  // F0-3: counter dihitung dari data. Lima exhibit pertama adalah sequence
+  // unggulan Work (/ 05); sisanya memakai total seluruh exhibit.
+  const counterLabel = isCatalogOnly
+    ? exhibit.counter
+    : `${String(index + 1).padStart(2, '0')} / ${String(index < 5 ? 5 : exhibits.length).padStart(2, '0')}`;
   const videoRef = useRef<HTMLVideoElement>(null);
   const [versionChoice, setVersionChoice] = useState<{ title: string; id: string } | null>(null);
   const activeVersion =
@@ -125,11 +130,11 @@ export default function ProjectModal({ open, index, onIndexChange, onClose, exhi
 
       <div className="pt-4 border-t border-dark-outline-variant flex flex-wrap items-center justify-between gap-4">
         {isCatalogOnly ? (
-          <span className="font-mono text-mono-sm text-dark-outline tabular-nums px-1">{exhibit.counter}</span>
+          <span className="font-mono text-mono-sm text-dark-outline tabular-nums px-1">{counterLabel}</span>
         ) : (
           <div className="flex items-center gap-2">
             <button type="button" id="modal-prev" aria-label="Previous project" className={navButton} onClick={() => step(-1)}>←</button>
-            <span className="font-mono text-mono-sm text-dark-outline tabular-nums px-1">{exhibit.counter}</span>
+            <span className="font-mono text-mono-sm text-dark-outline tabular-nums px-1">{counterLabel}</span>
             <button type="button" id="modal-next" aria-label="Next project" className={navButton} onClick={() => step(1)}>→</button>
           </div>
         )}

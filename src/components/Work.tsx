@@ -33,6 +33,8 @@ export default function Work({ index, modalOpen, onIndexChange, onInspect }: Pro
   const featuredIndex = Math.min(index, featured.length - 1);
   const { shown, title } = useExhibitTransition(featuredIndex, visualRef, specRef);
   const exhibit = exhibits[shown];
+  // F0-3: counter dihitung dari sequence unggulan (5), bukan string manual "01 / 09".
+  const featuredCounter = `${String(shown + 1).padStart(2, '0')} / ${String(featured.length).padStart(2, '0')}`;
   const reversed = shown % 2 === 1;
   const goTo = useStickyWork({
     sectionRef, coverRef, railRef,
@@ -121,14 +123,14 @@ export default function Work({ index, modalOpen, onIndexChange, onInspect }: Pro
             </button>
             <div className="flex items-center justify-between gap-4">
               <span id="exhibit-category" className="font-mono text-mono-sm uppercase text-dark-accent">{exhibit.category}</span>
-              <span id="exhibit-counter" className="font-mono text-mono-sm text-dark-outline tabular-nums">{exhibit.counter}</span>
+              <span id="exhibit-counter" className="font-mono text-mono-sm text-dark-outline tabular-nums">{featuredCounter}</span>
             </div>
           </div>
           <div id="exhibit-spec-card" className={cx("spotlight-card lg:col-span-4 rounded-sm bg-dark-surface-low border border-dark-outline-variant p-5 md:p-6 flex flex-col justify-between gap-4", reversed ? 'lg:order-1' : 'lg:order-2')} ref={specRef}>
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2 border-b border-dark-outline-variant pb-2.5">
                 <span className="font-mono text-mono-sm uppercase text-dark-outline">{t.exhibit_spec_label}</span>
-                <span id="exhibit-counter-right" className="font-mono text-mono-sm text-dark-accent tabular-nums">{exhibit.counter}</span>
+                <span id="exhibit-counter-right" className="font-mono text-mono-sm text-dark-accent tabular-nums">{featuredCounter}</span>
               </div>
               <h3 id="exhibit-display-title" className="font-display text-display-md-mobile text-dark-primary text-balance">{title}</h3>
               <p id="exhibit-summary" className="font-body text-body-md text-dark-on-surface-variant text-pretty">{exhibit.summary[lang]}</p>
