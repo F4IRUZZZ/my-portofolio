@@ -50,7 +50,7 @@ export default function Portfolio() {
   const [filter, setFilter] = useState<MilestoneFilter>('all');
   const [recordId, setRecordId] = useState(milestones[0].id);
   const { sfxEnabled, toggleSfx, playSfx } = useSfx();
-  const { message, showToast } = useToast();
+  const { message, showToast, dismissToast } = useToast();
   const { view } = navigation;
 
   usePointerEffects();
@@ -161,7 +161,7 @@ export default function Portfolio() {
       <PageTransition route={pending} lang={lang} onCovered={(route) => go(route.view, route.anchor)} onDone={() => setPending(null)} />
       {!booted && <BootScreen lang={lang} t={i18n[lang]} playSfx={playSfx} onDone={() => setBooted(true)} />}
       <FxOverlay playSfx={playSfx} />
-      <Toast message={message} />
+      <Toast message={message} onDismiss={dismissToast} />
     </PortfolioContext.Provider>
   );
 }

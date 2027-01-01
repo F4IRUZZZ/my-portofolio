@@ -8,8 +8,13 @@ export function useToast() {
   const showToast = useCallback((text: string) => {
     setMessage(text);
     window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setMessage(null), 2400);
+    timer.current = window.setTimeout(() => setMessage(null), 2500);
   }, []);
 
-  return { message, showToast };
+  const dismissToast = useCallback(() => {
+    window.clearTimeout(timer.current);
+    setMessage(null);
+  }, []);
+
+  return { message, showToast, dismissToast };
 }
