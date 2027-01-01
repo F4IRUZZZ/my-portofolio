@@ -678,6 +678,7 @@
 
 /* ---------- Tirai transisi halaman ---------- */
 .page-transition { display: none; position: fixed; inset: 0; z-index: 55; }
+.boot-screen { background: #121316; }
   @media (prefers-reduced-motion: reduce) {
     .boot-screen { display: none !important; }
   }

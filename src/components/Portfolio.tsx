@@ -68,6 +68,17 @@ export default function Portfolio() {
     document.documentElement.lang = lang;
   }, [lang]);
 
+  // F0-1: cegah browser memulihkan posisi scroll lama saat reload di balik
+  // loader. Posisikan ke atas (atau ke anchor hash bila ada) sebelum boot dibuka.
+  useEffect(() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const anchor = window.location.hash && !window.location.hash.startsWith('#/')
+      ? document.querySelector(window.location.hash)
+      : null;
+    if (anchor) anchor.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
   // Selama boot, halaman tidak bisa di-scroll.
   useEffect(() => {
     if (booted) return;
